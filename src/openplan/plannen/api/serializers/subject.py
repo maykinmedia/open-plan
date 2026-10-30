@@ -10,6 +10,20 @@ from .plan import PlanSerializer
 from .validators import IsImmutableValidator, SubjectVeldenValidator
 
 
+class NestedSubjectSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Subject
+        fields = [
+            "uuid",
+            "profiel",
+            "klant",
+            "bsn",
+        ]
+        extra_kwargs = {
+            "uuid": {"read_only": True},
+        }
+
+
 class SubjectSerializer(serializers.ModelSerializer):
     plan = PlanSerializer(
         read_only=True,
