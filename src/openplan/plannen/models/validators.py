@@ -197,7 +197,7 @@ def validate_newly_linked_type_active(instance: models.Model, field_name: str) -
 
 def validate_configuraties_zelfde_domein(positietype, domein_ids):
     """
-    domein_ids: the domein_ids of the configuraties the positietype WILL have.
+    domein_ids: the domein_ids of the configuraties the positietype will have.
     """
     domein_ids = set(domein_ids)
 
