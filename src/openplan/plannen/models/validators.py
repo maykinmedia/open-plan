@@ -195,6 +195,35 @@ def validate_newly_linked_type_active(instance: models.Model, field_name: str) -
     validate_type_actief(getattr(instance, field_name, None), field_name)
 
 
+def validate_configuraties_zelfde_domein(positietype, domein_ids):
+    """
+    domein_ids: the domein_ids of the configuraties the positietype WILL have.
+    """
+    domein_ids = set(domein_ids)
+
+    if len(domein_ids) > 1:
+        raise ValidationError(
+            {
+                "configuraties": _(
+                    "Alle configuraties van een positietype moeten bij hetzelfde domein horen."
+                )
+            }
+        )
+
+    if not domein_ids or positietype._state.adding:
+        return
+
+    (domein_id,) = domein_ids
+    if positietype.posities.exclude(domein_id=domein_id).exists():
+        raise ValidationError(
+            {
+                "configuraties": _(
+                    "Dit positietype heeft al posities in een ander domein."
+                )
+            }
+        )
+
+
 nummer_validatie = RegexValidator(
     regex=r"^[0-9]+\Z",
     message=_("Dit veld mag alleen nummers bevatten."),
