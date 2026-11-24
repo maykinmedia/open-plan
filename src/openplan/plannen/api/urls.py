@@ -16,6 +16,8 @@ from .viewsets.evaluatietype import EvaluatietypeViewSet
 from .viewsets.plan import PlanViewSet
 from .viewsets.positie import PositieViewSet
 from .viewsets.positietype import PositietypeViewSet
+from .viewsets.subdoel import SubdoelViewSet
+from .viewsets.subdoeltype import SubdoelTypeViewSet
 from .viewsets.subject import SubjectViewSet
 
 app_name = "plannen"
@@ -32,6 +34,8 @@ router.register("domein", DomeinViewSet)
 router.register("configuratie", ConfiguratieViewSet)
 router.register("positie", PositieViewSet)
 router.register("positietype", PositietypeViewSet)
+router.register("subdoel", SubdoelViewSet)
+router.register("subdoeltype", SubdoelTypeViewSet)
 
 urlpatterns = [
     path("", include(router.urls)),
