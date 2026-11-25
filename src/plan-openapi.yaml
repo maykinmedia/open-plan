@@ -1803,8 +1803,8 @@ paths:
           description: ''
     post:
       operationId: positietype_create
-      description: Voeg een nieuwe positietype toe aan het systeem.
-      summary: Nieuwe positietype aanmaken.
+      description: Voeg een nieuw positietype toe aan het systeem.
+      summary: Nieuw positietype aanmaken.
       tags:
       - Positietype
       requestBody:
@@ -1834,8 +1834,8 @@ paths:
   /positietype/{uuid}:
     get:
       operationId: positietype_retrieve
-      description: Een specifieke positietype opvragen via UUID.
-      summary: Een specifieke positietype opvragen.
+      description: Een specifiek positietype opvragen via UUID.
+      summary: Een specifiek positietype opvragen.
       parameters:
       - in: path
         name: uuid
@@ -2515,6 +2515,11 @@ components:
           format: uuid
           writeOnly: true
           description: UUID van het type evaluatie.
+        posities:
+          type: array
+          items:
+            $ref: '#/components/schemas/NestedPositie'
+          readOnly: true
         positieUuids:
           type: array
           items:
@@ -2596,6 +2601,34 @@ components:
       - evaluatietypeUuid
       - naam
       - plan
+      - posities
+      - uuid
+    NestedConfiguratie:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        naam:
+          type: string
+          description: Naam van de configuratie.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van de configuratie.
+          maxLength: 1000
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Typestatus'
+          description: |-
+            Status van de configuratie.
+
+            * `actief` - Actief
+            * `niet_actief` - Niet actief
+      required:
+      - naam
       - uuid
     NestedDoel:
       type: object
@@ -2695,6 +2728,135 @@ components:
           maxLength: 255
       required:
       - naam
+      - uuid
+    NestedPositie:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        algoritme:
+          type: string
+          description: Algoritme van de positie.
+          pattern: ^[0-9]+$
+          maxLength: 20
+        naam:
+          type: string
+          description: Naam van de positie.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van de postitie.
+          maxLength: 1000
+        gewijzigdOp:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Datum en tijd waarop de positie voor het laatst is gewijzigd.
+        redenWijziging:
+          allOf:
+          - $ref: '#/components/schemas/RedenWijzigingEnum'
+          description: |-
+            Reden waarom de positie gewijzigd is.
+
+            * `registreren` - Registreren
+            * `wijzigen` - Wijzigen
+            * `corrigeren` - Corrigeren
+            * `herzien` - Herzien
+            * `ongedaan_maken` - Ongedaan maken
+            * `vernietigen` - Vernietigen
+            * `overbrengen_depot` - Overbrengen depot
+        toelichtingReden:
+          type: string
+          description: Toelichting reden wijziging van de positie.
+          maxLength: 1000
+      required:
+      - gewijzigdOp
+      - naam
+      - uuid
+    NestedPositietype:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        naam:
+          type: string
+          description: Naam van het positietype.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van het positietype.
+          maxLength: 1000
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Typestatus'
+          description: |-
+            Status van het positietype.
+
+            * `actief` - Actief
+            * `niet_actief` - Niet actief
+        startpositie:
+          type: string
+          description: Startpositie van het positietype.
+          maxLength: 1000
+        eindpositie:
+          type: string
+          description: Eindpositie van het positietype.
+          maxLength: 1000
+        toelichtingInwoner:
+          type: string
+          description: Toelichting inwoner van het positietype.
+        toelichtingMedewerker:
+          type: string
+          description: Toelichting medewerker van het positietype.
+        doelpositie:
+          type: string
+          format: uuid
+          description: Doelpositie van het positietype.
+          nullable: true
+      required:
+      - naam
+      - uuid
+    NestedSubject:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        profiel:
+          type: string
+          example: urn:namespace:component:resource:uuid
+          description: URN naar het profiel.
+          pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
+          maxLength: 255
+        klant:
+          type: string
+          example: urn:namespace:component:resource:uuid
+          description: URN naar de Klant. Verplicht bij subjecttype `persoon` als
+            er geen `bsn` is opgegeven. Niet toegestaan bij subjecttype `fysiek_object`.
+          pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
+          maxLength: 255
+        bsn:
+          type: string
+          description: BSN voor BRP-koppeling. Verplicht bij subjecttype `persoon`
+            als er geen `klant` is opgegeven. Niet toegestaan bij subjecttype `fysiek_object`.
+          maxLength: 9
+          minLength: 9
+        ruimtelijkObject:
+          type: string
+          example: urn:namespace:component:resource:uuid
+          description: URN naar een ruimtelijk object. Verplicht bij subjecttype `fysiek_object`.
+            Niet toegestaan bij subjecttype `persoon`.
+          pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
+          maxLength: 255
+      required:
       - uuid
     PaginatedConfiguratieList:
       type: object
@@ -3273,6 +3435,123 @@ components:
           type: string
           description: Toelichting reden wijziging van het plan.
           maxLength: 1000
+    PatchedPositie:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        subject:
+          allOf:
+          - $ref: '#/components/schemas/NestedSubject'
+          readOnly: true
+        subjectUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          description: UUID van het subject.
+        positietype:
+          allOf:
+          - $ref: '#/components/schemas/NestedPositietype'
+          readOnly: true
+        positietypeUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          description: UUID van de gekoppelde positietype.
+        algoritme:
+          type: string
+          description: Algoritme van de positie.
+          pattern: ^[0-9]+$
+          maxLength: 20
+        naam:
+          type: string
+          description: Naam van de positie.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van de postitie.
+          maxLength: 1000
+        gewijzigdOp:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Datum en tijd waarop de positie voor het laatst is gewijzigd.
+        redenWijziging:
+          allOf:
+          - $ref: '#/components/schemas/RedenWijzigingEnum'
+          description: |-
+            Reden waarom de positie gewijzigd is.
+
+            * `registreren` - Registreren
+            * `wijzigen` - Wijzigen
+            * `corrigeren` - Corrigeren
+            * `herzien` - Herzien
+            * `ongedaan_maken` - Ongedaan maken
+            * `vernietigen` - Vernietigen
+            * `overbrengen_depot` - Overbrengen depot
+        toelichtingReden:
+          type: string
+          description: Toelichting reden wijziging van de positie.
+          maxLength: 1000
+    PatchedPositietype:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        configuraties:
+          type: array
+          items:
+            $ref: '#/components/schemas/NestedConfiguratie'
+          readOnly: true
+        configuratieUuids:
+          type: array
+          items:
+            type: string
+            format: uuid
+            writeOnly: true
+          writeOnly: true
+        naam:
+          type: string
+          description: Naam van het positietype.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van het positietype.
+          maxLength: 1000
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Typestatus'
+          description: |-
+            Status van het positietype.
+
+            * `actief` - Actief
+            * `niet_actief` - Niet actief
+        startpositie:
+          type: string
+          description: Startpositie van het positietype.
+          maxLength: 1000
+        eindpositie:
+          type: string
+          description: Eindpositie van het positietype.
+          maxLength: 1000
+        toelichtingInwoner:
+          type: string
+          description: Toelichting inwoner van het positietype.
+        toelichtingMedewerker:
+          type: string
+          description: Toelichting medewerker van het positietype.
+        doelpositie:
+          type: string
+          format: uuid
+          nullable: true
+          description: UUID van het positietype dat met de uitvoering van het plan
+            bereikt moet worden (optioneel).
     PatchedSubjectUpdate:
       type: object
       properties:
@@ -3550,7 +3829,8 @@ components:
           type: string
           format: uuid
           nullable: true
-          description: UUID van het bovenliggende doeltype (optioneel).
+          description: UUID van het positietype dat met de uitvoering van het plan
+            bereikt moet worden (optioneel).
       required:
       - configuratieUuids
       - configuraties
