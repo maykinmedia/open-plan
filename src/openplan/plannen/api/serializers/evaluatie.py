@@ -12,8 +12,7 @@ from openplan.utils.fields import UUIDRelatedField
 from openplan.utils.serializers import URNSerializer
 
 from .doel import NestedDoelSerializer
-
-# from .evaluatietype import NestedEvaluatieSerializer
+from .evaluatietype import NestedEvaluatietypeSerializer
 from .plan import PlanSerializer
 from .positie import NestedPositieSerializer
 from .validators import IsImmutableValidator, UniqueURNsValidator
@@ -32,9 +31,9 @@ class EvaluatieSerializer(serializers.ModelSerializer):
         validators=[IsImmutableValidator()],
     )
 
-    # evaluatietype = NestedEvaluatieSerializer(
-    #     read_only=True,
-    # )
+    evaluatietype = NestedEvaluatietypeSerializer(
+        read_only=True,
+    )
     evaluatietype_uuid = UUIDRelatedField(
         queryset=Evaluatietype.objects.all(),
         write_only=True,
@@ -93,7 +92,7 @@ class EvaluatieSerializer(serializers.ModelSerializer):
             "uuid",
             "plan",
             "plan_uuid",
-            # "evaluatietype",
+            "evaluatietype",
             "evaluatietype_uuid",
             "posities",
             "positie_uuids",
