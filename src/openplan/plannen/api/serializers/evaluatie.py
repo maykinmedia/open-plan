@@ -15,7 +15,7 @@ from .doel import NestedDoelSerializer
 from .evaluatietype import NestedEvaluatietypeSerializer
 from .plan import PlanSerializer
 from .positie import NestedPositieSerializer
-from .validators import IsImmutableValidator, UniqueURNsValidator
+from .validators import IsActiveValidator, IsImmutableValidator, UniqueURNsValidator
 
 
 # TODO: Remove comments when other api's are implemented
@@ -39,6 +39,9 @@ class EvaluatieSerializer(serializers.ModelSerializer):
         write_only=True,
         source="evaluatietype",
         help_text=_("UUID van het type evaluatie."),
+        validators=[
+            IsActiveValidator(),
+        ],
     )
     posities = NestedPositieSerializer(
         read_only=True,
