@@ -1,16 +1,34 @@
 from django.utils.translation import gettext_lazy as _
 
 from rest_framework import serializers
+from vng_api_common.serializers import URNField
 
 from openplan.plannen.models import Doel, Subdoel, SubdoelType
 from openplan.utils.fields import UUIDRelatedField
 
 from .doel import NestedDoelSerializer
 from .subdoeltype import NestedSubdoeltypeSerializer
-from .validators import IsActiveValidator, IsImmutableValidator, StartBeforeEndValidator
+from .validators import (
+    IsActiveValidator,
+    IsImmutableValidator,
+    StartBeforeEndValidator,
+    UniqueURNsValidator,
+)
+
+
+class ProductSerializer(serializers.Serializer):
+    urn = URNField(
+        required=True,
+        help_text=_(
+            "URN naar het PRODUCT. Bijvoorbeeld: "
+            "`urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`"
+        ),
+    )
 
 
 class NestedSubdoelSerializer(serializers.ModelSerializer):
+    producten = ProductSerializer(many=True, required=False)
+
     class Meta:
         model = Subdoel
         fields = [
@@ -26,6 +44,7 @@ class NestedSubdoelSerializer(serializers.ModelSerializer):
             "beoogde_einddatum",
             "gewijzigd_op",
             "voortgang",
+            "producten",
             "reden_wijziging",
             "toelichting_reden",
         ]
@@ -59,6 +78,8 @@ class SubdoelSerializer(serializers.ModelSerializer):
         help_text=_("UUID van het doel."),
     )
 
+    producten = ProductSerializer(many=True, required=False)
+
     class Meta:
         model = Subdoel
         fields = [
@@ -67,9 +88,10 @@ class SubdoelSerializer(serializers.ModelSerializer):
             "doel_uuid",
             "subdoeltype",
             "subdoeltype_uuid",
-            "status",
+            "producten",
             "naam",
             "omschrijving",
+            "status",
             "notitie_intern",
             "notitie_extern",
             "startdatum",
@@ -88,6 +110,7 @@ class SubdoelSerializer(serializers.ModelSerializer):
         validators = [
             StartBeforeEndValidator("startdatum", "einddatum"),
             StartBeforeEndValidator("beoogde_startdatum", "beoogde_einddatum"),
+            UniqueURNsValidator("producten"),
         ]
 
     def get_fields(self):

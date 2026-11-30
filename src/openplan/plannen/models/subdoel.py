@@ -10,7 +10,7 @@ from .validators import (
     validate_dates,
     validate_immutable_field,
     validate_jsonschema,
-    validate_type_actief_bij_aanmaken,
+    validate_type_actief,
 )
 
 
@@ -134,4 +134,4 @@ class Subdoel(models.Model):
             label="producten",
             schema=URN_SCHEMA,
         )
-        validate_type_actief_bij_aanmaken(self, "subdoeltype")
+        validate_type_actief(self, "subdoeltype")
