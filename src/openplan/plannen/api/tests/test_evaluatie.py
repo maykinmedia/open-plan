@@ -440,3 +440,170 @@ class EvaluatieRelatiesAPITests(APITestCase):
         self.assertEqual(list(evaluatie.posities.all()), [positie])
         self.assertEqual(list(evaluatie.doelen.all()), [doel])
         self.assertEqual(list(evaluatie.subdoelen.all()), [subdoel])
+
+
+class EvaluatieURNAPITests(APITestCase):
+    URN_ERROR = (
+        "Voer een geldige URN in. Juiste indeling: ‘urn:<namespace>:<resource>’ "
+        "(bijv., urn:isbn:9780143127796)."
+    )
+
+    ZAAK_URN_1 = "urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3"
+    ZAAK_URN_2 = "urn:nld:gemeente:zaak:uuid:9b1e2c4a-7d3f-4e8a-b6c1-2f5d8e9a0b17"
+
+    def setUp(self):
+        super().setUp()
+        self.plan = PlanFactory.create()
+        self.evaluatietype = EvaluatieTypeFactory.create()
+        self.list_url = reverse("plannen:evaluatie-list")
+
+    def _base_data(self, **extra):
+        data = {
+            "plan_uuid": str(self.plan.uuid),
+            "evaluatietype_uuid": str(self.evaluatietype.uuid),
+            "naam": "Evaluatie met URN's",
+            "datum": date.today().isoformat(),
+        }
+        data.update(extra)
+        return data
+
+    def _detail_url(self, evaluatie):
+        return reverse("plannen:evaluatie-detail", kwargs={"uuid": evaluatie.uuid})
+
+    def test_create_with_zaken(self):
+        zaken = [{"urn": self.ZAAK_URN_1}, {"urn": self.ZAAK_URN_2}]
+
+        response = self.client.post(
+            self.list_url, self._base_data(zaken=zaken), format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(response.json()["zaken"], zaken)
+        evaluatie = Evaluatie.objects.get(uuid=response.data["uuid"])
+        self.assertEqual(evaluatie.zaken, zaken)
+
+    def test_create_without_zaken_defaults_to_empty_list(self):
+        response = self.client.post(self.list_url, self._base_data(), format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(response.json()["zaken"], [])
+        evaluatie = Evaluatie.objects.get(uuid=response.data["uuid"])
+        self.assertEqual(evaluatie.zaken, [])
+
+    def test_retrieve_includes_zaken(self):
+        evaluatie = EvaluatieFactory.create(zaken=[{"urn": self.ZAAK_URN_1}])
+
+        response = self.client.get(self._detail_url(evaluatie))
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["zaken"], [{"urn": self.ZAAK_URN_1}])
+
+    def test_partial_update_zaken(self):
+        evaluatie = EvaluatieFactory.create(zaken=[{"urn": self.ZAAK_URN_1}])
+
+        response = self.client.patch(
+            self._detail_url(evaluatie),
+            {"zaken": [{"urn": self.ZAAK_URN_2}]},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        evaluatie.refresh_from_db()
+        self.assertEqual(evaluatie.zaken, [{"urn": self.ZAAK_URN_2}])
+
+    def test_partial_update_zaken_to_empty_list(self):
+        evaluatie = EvaluatieFactory.create(zaken=[{"urn": self.ZAAK_URN_1}])
+
+        response = self.client.patch(
+            self._detail_url(evaluatie), {"zaken": []}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        evaluatie.refresh_from_db()
+        self.assertEqual(evaluatie.zaken, [])
+
+    def test_create_with_urn_fields(self):
+        data = self._base_data(
+            contactmoment="urn:nld:gemeente:contactmoment:1",
+            eigenaar="urn:nld:gemeente:medewerker:1",
+            verslag="urn:nld:gemeente:document:1",
+        )
+
+        response = self.client.post(self.list_url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        evaluatie = Evaluatie.objects.get(uuid=response.data["uuid"])
+        self.assertEqual(evaluatie.contactmoment, "urn:nld:gemeente:contactmoment:1")
+        self.assertEqual(evaluatie.eigenaar, "urn:nld:gemeente:medewerker:1")
+        self.assertEqual(evaluatie.verslag, "urn:nld:gemeente:document:1")
+
+    def test_invalid_create_urn_fields_evaluatie(self):
+        data = self._base_data(
+            zaken=[{"urn": "invalid"}],
+            contactmoment="invalid",
+            eigenaar="test:maykin:organisatie:medewerker:1234567892",
+            verslag="urn:1",
+        )
+
+        response = self.client.post(self.list_url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        for name in ("zaken.0.urn", "contactmoment", "eigenaar", "verslag"):
+            with self.subTest(name=name):
+                self.assertEqual(
+                    get_validation_errors(response, name),
+                    {
+                        "name": name,
+                        "code": "invalid_urn",
+                        "reason": self.URN_ERROR,
+                    },
+                )
+        self.assertFalse(Evaluatie.objects.exists())
+
+    def test_filter_zaken(self):
+        evaluatie1 = EvaluatieFactory.create(
+            zaken=[{"urn": self.ZAAK_URN_1}, {"urn": self.ZAAK_URN_2}]
+        )
+        EvaluatieFactory.create(zaken=[{"urn": self.ZAAK_URN_2}])
+
+        response = self.client.get(self.list_url, {"zaken": self.ZAAK_URN_1})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(evaluatie1.uuid))
+
+    def test_filter_zaken_on_urn_segment(self):
+        evaluatie1 = EvaluatieFactory.create(zaken=[{"urn": self.ZAAK_URN_1}])
+        EvaluatieFactory.create(zaken=[{"urn": self.ZAAK_URN_2}])
+
+        segment = self.ZAAK_URN_1.rsplit(":", 1)[-1]
+
+        with self.subTest("full segment"):
+            response = self.client.get(self.list_url, {"zaken": segment})
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 1)
+            self.assertEqual(response.data["results"][0]["uuid"], str(evaluatie1.uuid))
+
+        with self.subTest("partial segment"):
+            response = self.client.get(self.list_url, {"zaken": segment[:8]})
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 0)
+
+    def test_filter_urn_fields(self):
+        for field in ("contactmoment", "eigenaar", "verslag"):
+            with self.subTest(field=field):
+                Evaluatie.objects.all().delete()
+                evaluatie1 = EvaluatieFactory.create(
+                    **{field: f"urn:example:{field}:1"}
+                )
+                EvaluatieFactory.create(**{field: f"urn:example:{field}:2"})
+
+                response = self.client.get(
+                    self.list_url, {field: f"urn:example:{field}:1"}
+                )
+
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(response.data["count"], 1)
+                self.assertEqual(
+                    response.data["results"][0]["uuid"], str(evaluatie1.uuid)
+                )

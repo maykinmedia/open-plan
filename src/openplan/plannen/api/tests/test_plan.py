@@ -29,6 +29,19 @@ class PlanAPITests(APITestCase):
         "De beoogde_einddatum mag niet op een eerdere of dezelfde dag vallen "
         "als de beoogde_startdatum."
     )
+    URN_ERROR = (
+        "Voer een geldige URN in. Juiste indeling: ‘urn:<namespace>:<resource>’ "
+        "(bijv., urn:isbn:9780143127796)."
+    )
+
+    ZAAK_URN_1 = "urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3"
+    ZAAK_URN_2 = "urn:nld:gemeente:zaak:uuid:9b1e2c4a-7d3f-4e8a-b6c1-2f5d8e9a0b17"
+    CONTACTMOMENT_URN_1 = (
+        "urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"
+    )
+    CONTACTMOMENT_URN_2 = (
+        "urn:nld:gemeente:contactmoment:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5"
+    )
 
     def setUp(self):
         super().setUp()
@@ -202,6 +215,122 @@ class PlanAPITests(APITestCase):
         plan.refresh_from_db()
         self.assertEqual(plan.einddatum, date(2026, 1, 20))
 
+    def test_create_plan_with_zaken_and_contactmomenten(self):
+        url = reverse("plannen:plan-list")
+        zaken = [{"urn": self.ZAAK_URN_1}, {"urn": self.ZAAK_URN_2}]
+        contactmomenten = [{"urn": self.CONTACTMOMENT_URN_1}]
+        data = {**self.data, "zaken": zaken, "contactmomenten": contactmomenten}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(response.json()["zaken"], zaken)
+        self.assertEqual(response.json()["contactmomenten"], contactmomenten)
+        plan = Plan.objects.get(uuid=response.data["uuid"])
+        self.assertEqual(plan.zaken, zaken)
+        self.assertEqual(plan.contactmomenten, contactmomenten)
+
+    def test_create_plan_without_zaken_and_contactmomenten_defaults_to_empty_list(
+        self,
+    ):
+        url = reverse("plannen:plan-list")
+        response = self.client.post(url, self.data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(response.json()["zaken"], [])
+        self.assertEqual(response.json()["contactmomenten"], [])
+
+    def test_retrieve_plan_includes_zaken_and_contactmomenten(self):
+        plan = PlanFactory.create(
+            zaken=[{"urn": self.ZAAK_URN_1}],
+            contactmomenten=[{"urn": self.CONTACTMOMENT_URN_1}],
+        )
+
+        url = reverse("plannen:plan-detail", kwargs={"uuid": plan.uuid})
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["zaken"], [{"urn": self.ZAAK_URN_1}])
+        self.assertEqual(
+            response.json()["contactmomenten"], [{"urn": self.CONTACTMOMENT_URN_1}]
+        )
+
+    def test_partial_update_zaken(self):
+        plan = PlanFactory.create(zaken=[{"urn": self.ZAAK_URN_1}])
+
+        url = reverse("plannen:plan-detail", kwargs={"uuid": plan.uuid})
+        response = self.client.patch(
+            url, {"zaken": [{"urn": self.ZAAK_URN_2}]}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        plan.refresh_from_db()
+        self.assertEqual(plan.zaken, [{"urn": self.ZAAK_URN_2}])
+
+    def test_partial_update_zaken_to_empty_list(self):
+        plan = PlanFactory.create(zaken=[{"urn": self.ZAAK_URN_1}])
+
+        url = reverse("plannen:plan-detail", kwargs={"uuid": plan.uuid})
+        response = self.client.patch(url, {"zaken": []}, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        plan.refresh_from_db()
+        self.assertEqual(plan.zaken, [])
+
+    def test_partial_update_contactmomenten(self):
+        plan = PlanFactory.create(contactmomenten=[{"urn": self.CONTACTMOMENT_URN_1}])
+
+        url = reverse("plannen:plan-detail", kwargs={"uuid": plan.uuid})
+        response = self.client.patch(
+            url,
+            {"contactmomenten": [{"urn": self.CONTACTMOMENT_URN_2}]},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        plan.refresh_from_db()
+        self.assertEqual(plan.contactmomenten, [{"urn": self.CONTACTMOMENT_URN_2}])
+
+    def test_invalid_create_urn_fields_plan(self):
+        self.assertFalse(Plan.objects.exists())
+
+        data = {
+            **self.data,
+            "zaken": [{"urn": "invalid"}],
+            "contactmomenten": [{"urn": "urn:1"}],
+            "eigenaar": "test:maykin:organisatie:medewerker:1234567892",
+        }
+
+        url = reverse("plannen:plan-list")
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+        self.assertEqual(
+            get_validation_errors(response, "zaken.0.urn"),
+            {
+                "name": "zaken.0.urn",
+                "code": "invalid_urn",
+                "reason": self.URN_ERROR,
+            },
+        )
+        self.assertEqual(
+            get_validation_errors(response, "contactmomenten.0.urn"),
+            {
+                "name": "contactmomenten.0.urn",
+                "code": "invalid_urn",
+                "reason": self.URN_ERROR,
+            },
+        )
+        self.assertEqual(
+            get_validation_errors(response, "eigenaar"),
+            {
+                "name": "eigenaar",
+                "code": "invalid_urn",
+                "reason": self.URN_ERROR,
+            },
+        )
+        self.assertFalse(Plan.objects.exists())
+
     def test_authentication_required(self):
         client = APIClient()
         url = reverse("plannen:plan-list")
@@ -247,24 +376,42 @@ class PlanAPITests(APITestCase):
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(plan1.uuid))
 
-    def test_filter_zaak(self):
-        plan1 = PlanFactory.create(zaak="urn:example:zaak:1")
-        PlanFactory.create(zaak="urn:example:zaak:2")
+    def test_filter_zaken(self):
+        plan1 = PlanFactory.create(
+            zaken=[{"urn": self.ZAAK_URN_1}, {"urn": self.ZAAK_URN_2}]
+        )
+        PlanFactory.create(zaken=[{"urn": self.ZAAK_URN_2}])
 
         url = reverse("plannen:plan-list")
-        response = self.client.get(url, {"zaak": "urn:example:zaak:1"})
+        response = self.client.get(url, {"zaken": self.ZAAK_URN_1})
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(plan1.uuid))
 
-    def test_filter_contactmoment(self):
-        plan1 = PlanFactory.create(contactmoment="urn:example:contactmoment:1")
-        PlanFactory.create(contactmoment="urn:example:contactmoment:2")
+    def test_filter_zaken_on_urn_segment(self):
+        plan1 = PlanFactory.create(zaken=[{"urn": self.ZAAK_URN_1}])
+        PlanFactory.create(zaken=[{"urn": self.ZAAK_URN_2}])
 
         url = reverse("plannen:plan-list")
-        response = self.client.get(
-            url, {"contactmoment": "urn:example:contactmoment:1"}
-        )
+        segment = self.ZAAK_URN_1.rsplit(":", 1)[-1]
+
+        with self.subTest("full segment"):
+            response = self.client.get(url, {"zaken": segment})
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 1)
+            self.assertEqual(response.data["results"][0]["uuid"], str(plan1.uuid))
+
+        with self.subTest("partial segment"):
+            response = self.client.get(url, {"zaken": segment[:8]})
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 0)
+
+    def test_filter_contactmomenten(self):
+        plan1 = PlanFactory.create(contactmomenten=[{"urn": self.CONTACTMOMENT_URN_1}])
+        PlanFactory.create(contactmomenten=[{"urn": self.CONTACTMOMENT_URN_2}])
+
+        url = reverse("plannen:plan-list")
+        response = self.client.get(url, {"contactmomenten": self.CONTACTMOMENT_URN_1})
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(plan1.uuid))
@@ -316,47 +463,6 @@ class PlanAPITests(APITestCase):
             response = self.client.get(url, {"einddatum__gte": "2026-02-01"})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             self.assertEqual(response.data["count"], 1)
-
-    def test_invalid_create_urn_fields_plan(self):
-        self.assertFalse(Plan.objects.exists())
-
-        data = {
-            "naam": "Test Plan",
-            "zaak": "invalid",
-            "contactmoment": "urn:maykinmaykinmaykinmaykinmaykinmaykinmaykinmaykinmaykin:1",
-            "eigenaar": "test:maykin:organisatie:medewerker:1234567892",
-        }
-
-        url = reverse("plannen:plan-list")
-        response = self.client.post(url, data)
-
-        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-
-        self.assertEqual(
-            get_validation_errors(response, "zaak"),
-            {
-                "name": "zaak",
-                "code": "invalid_urn",
-                "reason": "Voer een geldige URN in. Juiste indeling: ‘urn:<namespace>:<resource>’ (bijv., urn:isbn:9780143127796).",
-            },
-        )
-        self.assertEqual(
-            get_validation_errors(response, "contactmoment"),
-            {
-                "name": "contactmoment",
-                "code": "invalid_urn",
-                "reason": "Voer een geldige URN in. Juiste indeling: ‘urn:<namespace>:<resource>’ (bijv., urn:isbn:9780143127796).",
-            },
-        )
-        self.assertEqual(
-            get_validation_errors(response, "eigenaar"),
-            {
-                "name": "eigenaar",
-                "code": "invalid_urn",
-                "reason": "Voer een geldige URN in. Juiste indeling: ‘urn:<namespace>:<resource>’ (bijv., urn:isbn:9780143127796).",
-            },
-        )
-        self.assertFalse(Plan.objects.exists())
 
     @patch.object(plannen_create_counter, "add", wraps=plannen_create_counter.add)
     def test_create_plan_increments_metric(self, mock_add: MagicMock):
