@@ -5,7 +5,7 @@ from rest_framework import serializers
 from openplan.plannen.models.plan import Plan
 from openplan.utils.serializers import URNSerializer
 
-from .validators import StartBeforeEndValidator
+from .validators import StartBeforeEndValidator, UniqueURNsValidator
 
 
 class PlanSerializer(serializers.ModelSerializer):
@@ -53,4 +53,6 @@ class PlanSerializer(serializers.ModelSerializer):
         validators = [
             StartBeforeEndValidator("startdatum", "einddatum"),
             StartBeforeEndValidator("beoogde_startdatum", "beoogde_einddatum"),
+            UniqueURNsValidator("zaken"),
+            UniqueURNsValidator("contactmomenten"),
         ]

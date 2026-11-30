@@ -18,6 +18,7 @@ from openplan.plannen.metrics import (
 from openplan.plannen.models.factories.plan import PlanFactory
 
 from ...models.plan import Plan
+from ..serializers.validators import UniqueURNsValidator
 from .api_testcase import APITestCase
 
 
@@ -239,6 +240,35 @@ class PlanAPITests(APITestCase):
         self.assertEqual(response.json()["zaken"], [])
         self.assertEqual(response.json()["contactmomenten"], [])
 
+    def test_create_plan_duplicate_zaken_does_not_write(self):
+        url = reverse("plannen:plan-list")
+        data = {
+            **self.data,
+            "zaken": [{"urn": self.ZAAK_URN_2}, {"urn": self.ZAAK_URN_2}],
+        }
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "zaken")
+        self.assertEqual(error["code"], UniqueURNsValidator.code)
+        self.assertFalse(Plan.objects.exists())
+
+    def test_create_contactmomenten_duplicate_zaken_does_not_write(self):
+        url = reverse("plannen:plan-list")
+        data = {
+            **self.data,
+            "contactmomenten": [
+                {"urn": self.CONTACTMOMENT_URN_2},
+                {"urn": self.CONTACTMOMENT_URN_2},
+            ],
+        }
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "contactmomenten")
+        self.assertEqual(error["code"], UniqueURNsValidator.code)
+        self.assertFalse(Plan.objects.exists())
+
     def test_retrieve_plan_includes_zaken_and_contactmomenten(self):
         plan = PlanFactory.create(
             zaken=[{"urn": self.ZAAK_URN_1}],
@@ -393,16 +423,17 @@ class PlanAPITests(APITestCase):
         PlanFactory.create(zaken=[{"urn": self.ZAAK_URN_2}])
 
         url = reverse("plannen:plan-list")
-        segment = self.ZAAK_URN_1.rsplit(":", 1)[-1]
 
         with self.subTest("full segment"):
-            response = self.client.get(url, {"zaken": segment})
+            response = self.client.get(
+                url, {"zaken": "45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3"}
+            )
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             self.assertEqual(response.data["count"], 1)
             self.assertEqual(response.data["results"][0]["uuid"], str(plan1.uuid))
 
         with self.subTest("partial segment"):
-            response = self.client.get(url, {"zaken": segment[:8]})
+            response = self.client.get(url, {"zaken": "45c8e3f0"})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             self.assertEqual(response.data["count"], 0)
 

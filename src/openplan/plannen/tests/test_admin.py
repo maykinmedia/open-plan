@@ -101,25 +101,6 @@ class SubDoelAdminTests(WebTest):
             self._producten_meldingen(response),
             [
                 "producten.1.urn: 'geen-geldige-urn' is geen geldige URN.",
-                "producten.1.urn: 'geen-geldige-urn' moet eindigen op een UUID.",
-            ],
-        )
-
-    def test_create_subdoel_urn_without_uuid(self):
-        response = self.app.get(self.url)
-        form = response.forms.get("subdoel_form")
-        self._fill_required_fields(form)
-
-        form["producten"] = json.dumps([{"urn": "urn:nld:gemeente:product:12345"}])
-        response = form.submit()
-
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(Subdoel.objects.count(), 0)
-        self.assertEqual(
-            self._producten_meldingen(response),
-            [
-                "producten.0.urn: 'urn:nld:gemeente:product:12345' "
-                "moet eindigen op een UUID.",
             ],
         )
 

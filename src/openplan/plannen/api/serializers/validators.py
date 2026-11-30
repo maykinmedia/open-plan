@@ -98,3 +98,28 @@ class IsImmutableValidator:
 
         if new_value != current_value:
             raise serializers.ValidationError(self.message, code=self.code)
+
+
+class UniqueURNsValidator:
+    """
+    Validate that every URN in a list of objects occurs only once
+    """
+
+    code = "unique"
+    message = _("Elke URN mag maar één keer voorkomen in de lijst.")
+
+    def __init__(self, field, urn_key="urn"):
+        self.field = field
+        self.urn_key = urn_key
+
+    def __call__(self, attrs):
+        items = attrs.get(self.field)
+        if not items:
+            return
+
+        urns = [item[self.urn_key] for item in items]
+        if len(urns) != len(set(urns)):
+            raise serializers.ValidationError(
+                {self.field: self.message},
+                code=self.code,
+            )

@@ -1,11 +1,9 @@
 from jsonschema import Draft202012Validator
 from vng_api_common.validators import URNValidator
 
-from openplan.utils.validators import UUID_REGEX
-
 URN_SCHEMA = {
     "$schema": Draft202012Validator.META_SCHEMA["$id"],
-    "title": "isGerelateerdAanSchema",
+    "title": "UrnSchema",
     "type": "array",
     "items": {
         "type": "object",
@@ -13,16 +11,8 @@ URN_SCHEMA = {
         "properties": {
             "urn": {
                 "type": "string",
-                "allOf": [
-                    {
-                        "pattern": URNValidator.urn_pattern,
-                        "errorMessage": "'{value}' is geen geldige URN.",
-                    },
-                    {
-                        "pattern": rf":uuid:{UUID_REGEX}$",
-                        "errorMessage": "'{value}' moet eindigen op een UUID.",
-                    },
-                ],
+                "pattern": URNValidator.urn_pattern,
+                "errorMessage": "'{value}' is geen geldige URN.",
             },
         },
         "required": ["urn"],

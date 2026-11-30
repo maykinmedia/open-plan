@@ -16,7 +16,7 @@ from .doel import NestedDoelSerializer
 # from .evaluatietype import NestedEvaluatieSerializer
 from .plan import PlanSerializer
 from .positie import NestedPositieSerializer
-from .validators import IsImmutableValidator
+from .validators import IsImmutableValidator, UniqueURNsValidator
 
 
 # TODO: Remove comments when other api's are implemented
@@ -113,6 +113,9 @@ class EvaluatieSerializer(serializers.ModelSerializer):
         extra_kwargs = {
             "uuid": {"read_only": True},
         }
+        validators = [
+            UniqueURNsValidator("zaken"),
+        ]
 
 
 class EvaluatieUpdateSerializer(EvaluatieSerializer):
