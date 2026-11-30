@@ -3449,6 +3449,18 @@ components:
           format: uuid
           writeOnly: true
           description: UUID van het gekoppelde subdoeltype.
+        producten:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+        naam:
+          type: string
+          description: Naam van het subdoel.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van het subdoel.
+          maxLength: 1000
         status:
           allOf:
           - $ref: '#/components/schemas/Doelstatus'
@@ -3459,14 +3471,6 @@ components:
             * `gestart` - Gestart
             * `behaald` - Behaald
             * `afgebroken` - Afgebroken
-        naam:
-          type: string
-          description: Naam van het subdoel.
-          maxLength: 255
-        omschrijving:
-          type: string
-          description: Omschrijving van het subdoel.
-          maxLength: 1000
         notitieIntern:
           type: string
           description: Notitie intern.
@@ -3724,6 +3728,17 @@ components:
         * `pauze` - Pauze
         * `afgerond` - Afgerond
         * `afgebroken` - Afgebroken
+    Product:
+      type: object
+      properties:
+        urn:
+          type: string
+          format: urn
+          example: urn:namespace:component:resource:uuid
+          description: 'URN naar het PRODUCT. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
+          pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
+      required:
+      - urn
     RedenWijzigingEnum:
       enum:
       - registreren
@@ -3768,6 +3783,18 @@ components:
           format: uuid
           writeOnly: true
           description: UUID van het gekoppelde subdoeltype.
+        producten:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+        naam:
+          type: string
+          description: Naam van het subdoel.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van het subdoel.
+          maxLength: 1000
         status:
           allOf:
           - $ref: '#/components/schemas/Doelstatus'
@@ -3778,14 +3805,6 @@ components:
             * `gestart` - Gestart
             * `behaald` - Behaald
             * `afgebroken` - Afgebroken
-        naam:
-          type: string
-          description: Naam van het subdoel.
-          maxLength: 255
-        omschrijving:
-          type: string
-          description: Omschrijving van het subdoel.
-          maxLength: 1000
         notitieIntern:
           type: string
           description: Notitie intern.

@@ -124,3 +124,28 @@ class IsActiveValidator:
             raise serializers.ValidationError(
                 error.message_dict[field_name], code=self.code
             ) from error
+
+
+class UniqueURNsValidator:
+    """
+    Validate that every URN in a list of objects occurs only once
+    """
+
+    code = "unique"
+    message = _("Elk product mag maar één keer voorkomen.")
+
+    def __init__(self, field, urn_key="urn"):
+        self.field = field
+        self.urn_key = urn_key
+
+    def __call__(self, attrs):
+        items = attrs.get(self.field)
+        if not items:
+            return
+
+        urns = [item[self.urn_key] for item in items]
+        if len(urns) != len(set(urns)):
+            raise serializers.ValidationError(
+                {self.field: self.message},
+                code=self.code,
+            )

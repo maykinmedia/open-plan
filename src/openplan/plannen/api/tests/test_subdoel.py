@@ -25,6 +25,9 @@ class SubdoelAPITests(APITestCase):
         "als de beoogde_startdatum."
     )
     TYPE_NIET_ACTIEF_ERROR = _("Het gekozen type is niet actief. Kies een actief type.")
+    PRODUCT_URN_1 = "urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3"
+    PRODUCT_URN_2 = "urn:nld:gemeente:product:uuid:9b1e2c4a-7d3f-4e8a-b6c1-2f5d8e9a0b17"
+    PRODUCT_DUBBEL_ERROR = _("Elk product mag maar één keer voorkomen.")
 
     def setUp(self):
         super().setUp()
@@ -379,6 +382,100 @@ class SubdoelAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
         subdoel.refresh_from_db()
         self.assertEqual(subdoel.naam, "Volledige update")
+
+    def test_create_subdoel_with_producten(self):
+        url = reverse("plannen:subdoel-list")
+        producten = [{"urn": self.PRODUCT_URN_1}, {"urn": self.PRODUCT_URN_2}]
+        data = {**self.data, "producten": producten}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(response.json()["producten"], producten)
+        subdoel = Subdoel.objects.get(uuid=response.data["uuid"])
+        self.assertEqual(subdoel.producten, producten)
+
+    def test_create_subdoel_without_producten_defaults_to_empty_list(self):
+        url = reverse("plannen:subdoel-list")
+        response = self.client.post(url, self.data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(response.json()["producten"], [])
+        subdoel = Subdoel.objects.get(uuid=response.data["uuid"])
+        self.assertEqual(subdoel.producten, [])
+
+    def test_retrieve_subdoel_includes_producten(self):
+        subdoel = SubdoelFactory.create(producten=[{"urn": self.PRODUCT_URN_1}])
+
+        url = reverse("plannen:subdoel-detail", kwargs={"uuid": subdoel.uuid})
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["producten"], [{"urn": self.PRODUCT_URN_1}])
+
+    def test_create_subdoel_with_duplicate_producten(self):
+        url = reverse("plannen:subdoel-list")
+        data = {
+            **self.data,
+            "producten": [{"urn": self.PRODUCT_URN_1}, {"urn": self.PRODUCT_URN_1}],
+        }
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "producten")
+        self.assertEqual(error["reason"], self.PRODUCT_DUBBEL_ERROR)
+        self.assertFalse(Subdoel.objects.exists())
+
+    def test_create_subdoel_with_invalid_product_urn(self):
+        url = reverse("plannen:subdoel-list")
+        data = {**self.data, "producten": [{"urn": "geen-geldige-urn"}]}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "producten.0.urn")
+        self.assertIsNotNone(error, response.json())
+        self.assertFalse(Subdoel.objects.exists())
+
+    def test_create_subdoel_with_product_without_urn(self):
+        url = reverse("plannen:subdoel-list")
+        data = {**self.data, "producten": [{}]}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "producten.0.urn")
+        self.assertEqual(error["code"], "required")
+        self.assertFalse(Subdoel.objects.exists())
+
+    def test_create_subdoel_with_flat_producten_list_is_rejected(self):
+        url = reverse("plannen:subdoel-list")
+        data = {**self.data, "producten": [self.PRODUCT_URN_1]}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "producten.0.nonFieldErrors")
+        self.assertEqual(error["code"], "invalid")
+        self.assertFalse(Subdoel.objects.exists())
+
+    def test_partial_update_producten(self):
+        subdoel = SubdoelFactory.create(producten=[{"urn": self.PRODUCT_URN_1}])
+
+        url = reverse("plannen:subdoel-detail", kwargs={"uuid": subdoel.uuid})
+        response = self.client.patch(
+            url, {"producten": [{"urn": self.PRODUCT_URN_2}]}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        subdoel.refresh_from_db()
+        self.assertEqual(subdoel.producten, [{"urn": self.PRODUCT_URN_2}])
+
+    def test_partial_update_producten_to_empty_list(self):
+        subdoel = SubdoelFactory.create(producten=[{"urn": self.PRODUCT_URN_1}])
+
+        url = reverse("plannen:subdoel-detail", kwargs={"uuid": subdoel.uuid})
+        response = self.client.patch(url, {"producten": []}, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        subdoel.refresh_from_db()
+        self.assertEqual(subdoel.producten, [])
 
     def test_authentication_required(self):
         client = APIClient()
