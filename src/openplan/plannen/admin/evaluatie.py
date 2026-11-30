@@ -41,7 +41,7 @@ class EvaluatieAdmin(admin.ModelAdmin):
                 "fields": (
                     "eigenaar",
                     "contactmoment",
-                    "zaak",
+                    "zaken",
                     "verslag",
                 ),
             },

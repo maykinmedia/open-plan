@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy as _
 
 from openplan.plannen.enums.status import Doelstatus, RedenWijziging
 
-from ..schemas import PRODUCTEN_SCHEMA
+from ..schemas import URN_SCHEMA
 from .validators import validate_dates, validate_immutable_field, validate_jsonschema
 
 
@@ -127,5 +127,5 @@ class Subdoel(models.Model):
         validate_jsonschema(
             instance=self.producten,
             label="producten",
-            schema=PRODUCTEN_SCHEMA,
+            schema=URN_SCHEMA,
         )

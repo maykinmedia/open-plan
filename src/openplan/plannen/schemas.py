@@ -3,7 +3,7 @@ from vng_api_common.validators import URNValidator
 
 from openplan.utils.validators import UUID_REGEX
 
-PRODUCTEN_SCHEMA = {
+URN_SCHEMA = {
     "$schema": Draft202012Validator.META_SCHEMA["$id"],
     "title": "isGerelateerdAanSchema",
     "type": "array",

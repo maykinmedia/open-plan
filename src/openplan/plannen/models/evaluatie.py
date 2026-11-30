@@ -75,9 +75,11 @@ class Evaluatie(models.Model):
         blank=True,
         help_text=_("URN naar de eigenaar."),
     )
-    zaak = URNField(
-        help_text=_("URN naar de bijbehorende zaak in het zaaksysteem."),
+    zaken = models.JSONField(
+        _("zaken"),
+        default=list,
         blank=True,
+        help_text=_("URN's naar de bijbehorende zaak in het zaaksysteem."),
     )
     verslag = URNField(
         help_text=_("URN naar een bijbehorende document in een DRC."),

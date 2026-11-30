@@ -9,6 +9,7 @@ from openplan.plannen.models.plan import Plan
 from openplan.plannen.models.positie import Positie
 from openplan.plannen.models.subdoel import Subdoel
 from openplan.utils.fields import UUIDRelatedField
+from openplan.utils.serializers import URNSerializer
 
 from .doel import NestedDoelSerializer
 
@@ -77,6 +78,15 @@ class EvaluatieSerializer(serializers.ModelSerializer):
         help_text=_("UUID's van de subdoelen die bij deze evaluatie horen."),
     )
 
+    zaken = URNSerializer(
+        many=True,
+        required=False,
+        help_text=_(
+            "Lijst met URN's naar ZAAKen. Bijvoorbeeld: "
+            "`urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`"
+        ),
+    )
+
     class Meta:
         model = Evaluatie
         fields = [
@@ -97,7 +107,7 @@ class EvaluatieSerializer(serializers.ModelSerializer):
             "datum",
             "contactmoment",
             "eigenaar",
-            "zaak",
+            "zaken",
             "verslag",
         ]
         extra_kwargs = {

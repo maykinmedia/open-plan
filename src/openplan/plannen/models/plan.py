@@ -6,7 +6,8 @@ from django.utils.translation import gettext_lazy as _
 from vng_api_common.fields import URNField
 
 from ..enums.status import Planstatus
-from .validators import validate_dates
+from ..schemas import URN_SCHEMA
+from .validators import validate_dates, validate_jsonschema
 
 
 class Plan(models.Model):
@@ -74,15 +75,17 @@ class Plan(models.Model):
         ),
         blank=True,
     )
-    # TODO:
-    # Multiple uri's???
-    zaak = URNField(
-        help_text=_("URN naar de bijbehorende zaak in het zaaksysteem."),
+    zaken = models.JSONField(
+        _("zaken"),
+        default=list,
         blank=True,
+        help_text=_("URN's naar de bijbehorende zaak in het zaaksysteem."),
     )
-    contactmoment = URNField(
-        help_text=_("URN naar het contactmoment in Open Klant."),
+    contactmomenten = models.JSONField(
+        _("contactmomenten"),
+        default=list,
         blank=True,
+        help_text=_("URN naar het contactmoment in Open Klant."),
     )
     eigenaar = URNField(
         help_text=_("URN naar de eigenaar in het HR-systeem."),
@@ -101,3 +104,14 @@ class Plan(models.Model):
         super().clean()
         validate_dates(self.startdatum, self.einddatum)
         validate_dates(self.beoogde_startdatum, self.beoogde_einddatum)
+
+        validate_jsonschema(
+            instance=self.zaken,
+            label="zaken",
+            schema=URN_SCHEMA,
+        )
+        validate_jsonschema(
+            instance=self.contactmomenten,
+            label="contactmomenten",
+            schema=URN_SCHEMA,
+        )
