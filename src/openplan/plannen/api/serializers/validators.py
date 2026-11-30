@@ -7,7 +7,11 @@ from rest_framework import fields as drf_fields, serializers
 from rest_framework.fields import get_attribute
 from rest_framework.serializers import Serializer
 
-from openplan.plannen.models.validators import validate_dates, validate_subject_velden
+from openplan.plannen.models.validators import (
+    validate_dates,
+    validate_subject_velden,
+    validate_type_actief,
+)
 
 
 def get_from_serializer_data_or_instance(
@@ -98,3 +102,50 @@ class IsImmutableValidator:
 
         if new_value != current_value:
             raise serializers.ValidationError(self.message, code=self.code)
+
+
+class IsActiveValidator:
+    """
+    Validate that a new object is not linked to an inactive type
+    """
+
+    code = "niet-actief"
+    requires_context = True
+
+    def __call__(self, value, serializer_field):
+        serializer = serializer_field.parent
+        if serializer.instance:
+            return
+
+        field_name = serializer_field.source
+        try:
+            validate_type_actief(value, field_name)
+        except ValidationError as error:
+            raise serializers.ValidationError(
+                error.message_dict[field_name], code=self.code
+            ) from error
+
+
+class UniqueURNsValidator:
+    """
+    Validate that every URN in a list of objects occurs only once
+    """
+
+    code = "unique"
+    message = _("Elk product mag maar één keer voorkomen.")
+
+    def __init__(self, field, urn_key="urn"):
+        self.field = field
+        self.urn_key = urn_key
+
+    def __call__(self, attrs):
+        items = attrs.get(self.field)
+        if not items:
+            return
+
+        urns = [item[self.urn_key] for item in items]
+        if len(urns) != len(set(urns)):
+            raise serializers.ValidationError(
+                {self.field: self.message},
+                code=self.code,
+            )
