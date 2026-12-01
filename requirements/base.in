@@ -14,7 +14,7 @@ django-hijack
 django-redis
 django-rosetta
 maykin-2fa
-maykin-common[axes,mfa,otel]  # other extras: pdf
+maykin-common[axes,mfa,otel,health-checks]  
 mozilla-django-oidc-db
 django-capture-tag
 

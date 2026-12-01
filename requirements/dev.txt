@@ -169,6 +169,7 @@ django==5.2.18
     #   django-extensions
     #   django-filter
     #   django-formtools
+    #   django-health-check
     #   django-hijack
     #   django-jsonform
     #   django-log-outgoing-requests
@@ -244,6 +245,10 @@ django-formtools==2.5.1
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   django-two-factor-auth
+django-health-check==4.8.0
+    # via
+    #   -c requirements/ci.txt
+    #   -r requirements/ci.txt
 django-hijack==3.7.4
     # via
     #   -c requirements/ci.txt
@@ -273,11 +278,12 @@ django-ordered-model==3.7.4
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   django-admin-index
-django-otp==1.6.3
+django-otp==1.7.5
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   django-two-factor-auth
+    #   maykin-2fa
 django-phonenumber-field==8.4.0
     # via
     #   -c requirements/ci.txt
@@ -338,7 +344,7 @@ django-structlog==10.0.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-django-two-factor-auth==1.17.0
+django-two-factor-auth==1.18.1
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -377,6 +383,11 @@ djangorestframework-inclusions==1.2.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
+dnspython==2.9.2
+    # via
+    #   -c requirements/ci.txt
+    #   -r requirements/ci.txt
+    #   django-health-check
 docutils==0.22.3
     # via
     #   -c requirements/ci.txt
@@ -535,12 +546,12 @@ markupsafe==3.0.3
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   jinja2
-maykin-2fa==1.0.2
+maykin-2fa==3.0.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   open-api-framework
-maykin-common==0.22.0
+maykin-common==0.23.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -697,11 +708,6 @@ packaging==25.0
     #   kombu
     #   opentelemetry-instrumentation
     #   sphinx
-phonenumberslite==8.13.55
-    # via
-    #   -c requirements/ci.txt
-    #   -r requirements/ci.txt
-    #   django-two-factor-auth
 pillow==13.0.0
     # via
     #   -c requirements/ci.txt
