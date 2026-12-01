@@ -13,13 +13,21 @@ Available environment variables
 Required
 --------
 
-* ``SECRET_KEY``: 
-* ``URN_NAMESPACE``: Namespace used in URNs schemas.
+* ``SECRET_KEY``: Secret key that's used for certain cryptographic utilities. .
+* ``ALLOWED_HOSTS``: a comma separated (without spaces!) list of domains that serve the installation. Used to protect against Host header attacks. Defaults to: ``(empty string)``.
+* ``CACHE_DEFAULT``: redis cache address for the default cache (this **MUST** be set when using Docker). Defaults to: ``localhost:6379/0``.
+* ``CACHE_AXES``: redis cache address for the brute force login protection cache (this **MUST** be set when using Docker). Defaults to: ``localhost:6379/0``.
+* ``EMAIL_HOST``: hostname for the outgoing e-mail server (this **MUST** be set when using Docker). Defaults to: ``localhost``.
 
 
 Database
 --------
 
+* ``DB_NAME``: name of the PostgreSQL database. Defaults to: ``openplan``.
+* ``DB_USER``: username of the database user. Defaults to: ``openplan``.
+* ``DB_PASSWORD``: password of the database user. Defaults to: ``openplan``.
+* ``DB_HOST``: hostname of the PostgreSQL database. Defaults to ``db`` for the docker environment, otherwise defaults to ``localhost``.
+* ``DB_PORT``: port number of the database. Defaults to: ``5432``.
 * ``DB_CONN_MAX_AGE``: The lifetime of a database connection, as an integer of seconds. Use 0 to close database connections at the end of each request — Django’s historical behavior. This setting is ignored if connection pooling is used. Defaults to: ``60``.
 * ``DB_POOL_ENABLED``: **Experimental:** Whether to use connection pooling. This feature is not yet recommended for production use. See the documentation for details: https://open-api-framework.readthedocs.io/en/latest/connection_pooling.html. Defaults to: ``False``.
 * ``DB_POOL_MIN_SIZE``: The minimum number of connection the pool will hold. The pool will actively try to create new connections if some are lost (closed, broken) and will try to never go below min_size. Defaults to: ``4``.
@@ -68,6 +76,7 @@ Elastic APM
 
 * ``ELASTIC_APM_SERVER_URL``: URL where Elastic APM is hosted. Defaults to: ``None``.
 * ``ELASTIC_APM_SERVICE_NAME``: Name of the service for this application in Elastic APM. Defaults to ``openplan - <environment>``.
+* ``ELASTIC_APM_SECRET_TOKEN``: Token used to communicate with Elastic APM. Defaults to: ``default``.
 * ``ELASTIC_APM_TRANSACTION_SAMPLE_RATE``: By default, the agent will sample every transaction (e.g. request to your service). To reduce overhead and storage requirements, set the sample rate to a value between 0.0 and 1.0. Defaults to: ``0.1``.
 
 
@@ -87,41 +96,26 @@ Optional
 --------
 
 * ``SITE_ID``: The database ID of the site object. You usually won't have to touch this. Defaults to: ``1``.
-* ``DEBUG``:  Defaults to: ``False``.
-* ``ALLOWED_HOSTS``:  Defaults to: ``(empty string)``.
-* ``USE_X_FORWARDED_HOST``:  Defaults to: ``False``.
-* ``IS_HTTPS``:  Defaults to: ``False``.
-* ``DB_NAME``:  Defaults to: ``openplan``.
-* ``DB_USER``:  Defaults to: ``openplan``.
-* ``DB_PASSWORD``:  Defaults to: ``openplan``.
-* ``DB_HOST``:  Defaults to: ``localhost``.
-* ``DB_PORT``:  Defaults to: ``5432``.
-* ``CACHE_DEFAULT``:  Defaults to: ``localhost:6379/0``.
-* ``CACHE_AXES``:  Defaults to: ``localhost:6379/0``.
-* ``EMAIL_HOST``:  Defaults to: ``localhost``.
-* ``EMAIL_PORT``:  Defaults to: ``25``.
-* ``EMAIL_HOST_USER``:  Defaults to: ``(empty string)``.
-* ``EMAIL_HOST_PASSWORD``:  Defaults to: ``(empty string)``.
-* ``EMAIL_USE_TLS``:  Defaults to: ``False``.
-* ``DEFAULT_FROM_EMAIL``:  Defaults to: ``openplan@example.com``.
+* ``DEBUG``: Only set this to ``True`` on a local development environment. Various other security settings are derived from this setting!. Defaults to: ``False``.
+* ``USE_X_FORWARDED_HOST``: whether to grab the domain/host from the X-Forwarded-Host header or not. This header is typically set by reverse proxies (such as nginx, traefik, Apache...). Note: this is a header that can be spoofed and you need to ensure you control it before enabling this. Defaults to: ``False``.
+* ``IS_HTTPS``: Used to construct absolute URLs and controls a variety of security settings. Defaults to the inverse of ``DEBUG``.
+* ``EMAIL_PORT``: port number of the outgoing e-mail server. Note that if you're on Google Cloud, sending e-mail via port 25 is completely blocked and you should use 487 for TLS. Defaults to: ``25``.
+* ``EMAIL_HOST_USER``: username to connect to the mail server. Defaults to: ``(empty string)``.
+* ``EMAIL_HOST_PASSWORD``: password to connect to the mail server. Defaults to: ``(empty string)``.
+* ``EMAIL_USE_TLS``: whether to use TLS or not to connect to the mail server. Should be True if you're changing the ``EMAIL_PORT`` to 487. Defaults to: ``False``.
+* ``DEFAULT_FROM_EMAIL``: The default email address from which emails are sent. Defaults to: ``openplan@example.com``.
 * ``SESSION_COOKIE_AGE``: For how long, in seconds, the session cookie will be valid. Defaults to: ``1209600``.
 * ``SESSION_COOKIE_SAMESITE``: The value of the SameSite flag on the session cookie. This flag prevents the cookie from being sent in cross-site requests thus preventing CSRF attacks and making some methods of stealing session cookie impossible.Currently interferes with OIDC. Keep the value set at Lax if used. Defaults to: ``Lax``.
 * ``CSRF_COOKIE_SAMESITE``: The value of the SameSite flag on the CSRF cookie. This flag prevents the cookie from being sent in cross-site requests. Defaults to: ``Strict``.
-* ``ENVIRONMENT``:  Defaults to: ``(empty string)``.
-* ``SUBPATH``:  Defaults to: ``None``.
-* ``RELEASE``:  Defaults to: ``846f087185d89a0897cff63cc27749e94b795c40``.
+* ``ENVIRONMENT``: An identifier for the environment, displayed in the admin depending on the settings module used and included in the error monitoring (see ``SENTRY_DSN``). The default is set according to ``DJANGO_SETTINGS_MODULE``.
+* ``SUBPATH``: If hosted on a subpath, provide the value here. If you provide ``/gateway``, the component assumes its running at the base URL: ``https://somedomain/gateway/``. Defaults to an empty string. Defaults to: ``None``.
+* ``RELEASE``: The version number or commit hash of the application (this is also sent to Sentry).
 * ``NUM_PROXIES``: the number of reverse proxies in front of the application, as an integer. This is used to determine the actual client IP adres. On Kubernetes with an ingress you typically want to set this to 2. Defaults to: ``1``.
 * ``CSRF_TRUSTED_ORIGINS``: A list of trusted origins for unsafe requests (e.g. POST). Defaults to: ``[]``.
 * ``NOTIFICATIONS_DISABLED``: indicates whether or not notifications should be sent to the Notificaties API for operations on the API endpoints. Defaults to ``True`` for the ``dev`` environment, otherwise defaults to ``False``.
 * ``SITE_DOMAIN``: Defines the primary domain where the application is hosted. Defaults to: ``(empty string)``.
-* ``SENTRY_DSN``:  Defaults to: ``None``.
-* ``ELASTIC_APM_SECRET_TOKEN``:  Defaults to: ``default``.
-* ``DISABLE_2FA``:  Defaults to: ``False``.
-* ``DB_ENGINE``:  Defaults to: ``django.db.backends.postgresql``.
-* ``ENVIRONMENT_LABEL``:  Defaults to: ``development``.
-* ``ENVIRONMENT_BACKGROUND_COLOR``:  Defaults to: ``orange``.
-* ``ENVIRONMENT_FOREGROUND_COLOR``:  Defaults to: ``black``.
-* ``SHOW_ENVIRONMENT``:  Defaults to: ``True``.
+* ``SENTRY_DSN``: URL of the sentry project to send error reports to. Default empty, i.e. -> no monitoring set up. Highly recommended to configure this.
+* ``DISABLE_2FA``: Whether or not two factor authentication should be disabled. Defaults to: ``False``.
 
 
 
