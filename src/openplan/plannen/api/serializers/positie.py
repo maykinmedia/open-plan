@@ -68,3 +68,10 @@ class PositieSerializer(serializers.ModelSerializer):
             "uuid": {"read_only": True},
             "gewijzigd_op": {"read_only": True},
         }
+
+
+class PositieUpdateSerializer(PositieSerializer):
+    def get_fields(self):
+        fields = super().get_fields()
+        fields["subject_uuid"].required = False
+        return fields

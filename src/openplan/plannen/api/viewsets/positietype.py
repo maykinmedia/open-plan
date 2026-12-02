@@ -38,7 +38,7 @@ logger = structlog.stdlib.get_logger(__name__)
     ),
     destroy=extend_schema(
         summary="Positietype verwijderen.",
-        description="Verwijder een specifieke positietype.",
+        description="Verwijder een specifiek positietype.",
     ),
 )
 class PositietypeViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):

@@ -8,7 +8,7 @@ from rest_framework.permissions import IsAuthenticated
 from openplan.plannen.models.positie import Positie
 
 from ..filtersets.positie import PositieFilter
-from ..serializers.positie import PositieSerializer
+from ..serializers.positie import PositieSerializer, PositieUpdateSerializer
 
 logger = structlog.stdlib.get_logger(__name__)
 
@@ -48,6 +48,11 @@ class PositieViewSet(viewsets.ModelViewSet):
     filterset_class = PositieFilter
     lookup_field = "uuid"
     permission_classes = (IsAuthenticated,)
+
+    def get_serializer_class(self):
+        if self.action in ("update", "partial_update"):
+            return PositieUpdateSerializer
+        return super().get_serializer_class()
 
     @transaction.atomic
     def perform_create(self, serializer):

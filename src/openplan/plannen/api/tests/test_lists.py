@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Any, TypedDict
+from typing import TypedDict
 
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
@@ -7,6 +7,7 @@ from django.urls import reverse
 
 from openplan.plannen.models.factories.configuratie import ConfiguratieFactory
 from openplan.plannen.models.factories.doel import DoelFactory
+from openplan.plannen.models.factories.doeltype import DoelTypeFactory
 from openplan.plannen.models.factories.positie import PositieFactory
 from openplan.plannen.models.factories.positietype import PositieTypeFactory
 
@@ -18,7 +19,7 @@ class Page(TypedDict):
     count: int
     next: str | None
     previous: str | None
-    results: list[dict[str, Any]]
+    results: list[dict[str, object]]
 
 
 class ListQueryCountTests(APITestCase):
@@ -62,10 +63,10 @@ class ListQueryCountTests(APITestCase):
         configuratie = ConfiguratieFactory.create()
 
         def add_doeltype() -> None:
-            doeltype = PositieTypeFactory.create()
+            doeltype = DoelTypeFactory.create()
             doeltype.configuraties.add(configuratie)
 
-        self.assert_no_query_per_row("positietype", add_doeltype)
+        self.assert_no_query_per_row("doeltype", add_doeltype)
 
 
 def uuids(model: type[Positie] | type[PositieType]) -> list[str]:

@@ -163,6 +163,22 @@ class PositieAPITests(APITestCase):
         positie.refresh_from_db()
         self.assertEqual(positie.subject, subject)
 
+    def test_update_positie_without_subject(self):
+        positie = PositieFactory.create()
+        subject = positie.subject
+        url = reverse("plannen:positie-detail", kwargs={"uuid": positie.uuid})
+        data = {
+            "positietypeUuid": str(positie.positietype.uuid),
+            "naam": "Zonder subject",
+            "omschrijving": "Update zonder subjectUuid",
+        }
+        response = self.client.put(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        positie.refresh_from_db()
+        self.assertEqual(positie.subject, subject)
+        self.assertEqual(positie.naam, "Zonder subject")
+
     def test_delete_positie(self):
         positie = PositieFactory.create()
 

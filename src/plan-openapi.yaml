@@ -1653,7 +1653,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Positie'
+              $ref: '#/components/schemas/PositieUpdate'
         required: true
       security:
       - tokenAuth: []
@@ -1668,10 +1668,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Positie'
+                $ref: '#/components/schemas/PositieUpdate'
             application/problem+json:
               schema:
-                $ref: '#/components/schemas/Positie'
+                $ref: '#/components/schemas/PositieUpdate'
           description: ''
     patch:
       operationId: positie_partial_update
@@ -1691,7 +1691,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedPositie'
+              $ref: '#/components/schemas/PatchedPositieUpdate'
       security:
       - tokenAuth: []
       responses:
@@ -1705,10 +1705,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Positie'
+                $ref: '#/components/schemas/PositieUpdate'
             application/problem+json:
               schema:
-                $ref: '#/components/schemas/Positie'
+                $ref: '#/components/schemas/PositieUpdate'
           description: ''
     delete:
       operationId: positie_destroy
@@ -1941,7 +1941,7 @@ paths:
           description: ''
     delete:
       operationId: positietype_destroy
-      description: Verwijder een specifieke positietype.
+      description: Verwijder een specifiek positietype.
       summary: Positietype verwijderen.
       parameters:
       - in: path
@@ -3435,7 +3435,7 @@ components:
           type: string
           description: Toelichting reden wijziging van het plan.
           maxLength: 1000
-    PatchedPositie:
+    PatchedPositieUpdate:
       type: object
       properties:
         uuid:
@@ -3774,6 +3774,74 @@ components:
       - positietypeUuid
       - subject
       - subjectUuid
+      - uuid
+    PositieUpdate:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        subject:
+          allOf:
+          - $ref: '#/components/schemas/NestedSubject'
+          readOnly: true
+        subjectUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          description: UUID van het subject.
+        positietype:
+          allOf:
+          - $ref: '#/components/schemas/NestedPositietype'
+          readOnly: true
+        positietypeUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          description: UUID van de gekoppelde positietype.
+        algoritme:
+          type: string
+          description: Algoritme van de positie.
+          pattern: ^[0-9]+$
+          maxLength: 20
+        naam:
+          type: string
+          description: Naam van de positie.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van de postitie.
+          maxLength: 1000
+        gewijzigdOp:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Datum en tijd waarop de positie voor het laatst is gewijzigd.
+        redenWijziging:
+          allOf:
+          - $ref: '#/components/schemas/RedenWijzigingEnum'
+          description: |-
+            Reden waarom de positie gewijzigd is.
+
+            * `registreren` - Registreren
+            * `wijzigen` - Wijzigen
+            * `corrigeren` - Corrigeren
+            * `herzien` - Herzien
+            * `ongedaan_maken` - Ongedaan maken
+            * `vernietigen` - Vernietigen
+            * `overbrengen_depot` - Overbrengen depot
+        toelichtingReden:
+          type: string
+          description: Toelichting reden wijziging van de positie.
+          maxLength: 1000
+      required:
+      - gewijzigdOp
+      - naam
+      - positietype
+      - positietypeUuid
+      - subject
       - uuid
     Positietype:
       type: object
