@@ -2,16 +2,22 @@ from collections.abc import Callable
 from typing import TypedDict
 
 from django.db import connection
+from django.db.models import Model
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from openplan.plannen.models.factories.configuratie import ConfiguratieFactory
 from openplan.plannen.models.factories.doel import DoelFactory
 from openplan.plannen.models.factories.doeltype import DoelTypeFactory
+from openplan.plannen.models.factories.evaluatie import (
+    EvaluatieFactory,
+    EvaluatieTypeFactory,
+)
 from openplan.plannen.models.factories.positie import PositieFactory
 from openplan.plannen.models.factories.positietype import PositieTypeFactory
+from openplan.plannen.models.factories.subdoel import SubdoelFactory
 
-from ...models import Positie, PositieType
+from ...models import Doel, DoelType, Evaluatie, Evaluatietype, Positie, PositieType
 from .api_testcase import APITestCase
 
 
@@ -68,8 +74,30 @@ class ListQueryCountTests(APITestCase):
 
         self.assert_no_query_per_row("doeltype", add_doeltype)
 
+    def test_evaluatie_list(self) -> None:
+        positie = PositieFactory.create()
+        doel = DoelFactory.create()
+        subdoel = SubdoelFactory.create()
 
-def uuids(model: type[Positie] | type[PositieType]) -> list[str]:
+        def add_evaluatie() -> None:
+            evaluatie = EvaluatieFactory.create()
+            evaluatie.posities.add(positie)
+            evaluatie.doelen.add(doel)
+            evaluatie.subdoelen.add(subdoel)
+
+        self.assert_no_query_per_row("evaluatie", add_evaluatie)
+
+    def test_evaluatietype_list(self) -> None:
+        configuratie = ConfiguratieFactory.create()
+
+        def add_evaluatietype() -> None:
+            evaluatietype = EvaluatieTypeFactory.create()
+            evaluatietype.configuraties.add(configuratie)
+
+        self.assert_no_query_per_row("evaluatietype", add_evaluatietype)
+
+
+def uuids(model: type[Model]) -> list[str]:
     return [str(uuid) for uuid in model.objects.values_list("uuid", flat=True)]
 
 
@@ -81,7 +109,7 @@ class PagingTests(APITestCase):
         return [row["uuid"] for row in body["results"]]
 
     def assert_edit_keeps_rows_on_their_page(
-        self, url_name: str, model: type[Positie] | type[PositieType]
+        self, url_name: str, model: type[Model]
     ) -> None:
         first = self.page(url_name, 1)
         model.objects.filter(uuid=first[0]).update(omschrijving="bijgewerkt")
@@ -95,3 +123,19 @@ class PagingTests(APITestCase):
     def test_positietype_list(self) -> None:
         PositieTypeFactory.create_batch(2)
         self.assert_edit_keeps_rows_on_their_page("positietype", PositieType)
+
+    def test_doel_list(self) -> None:
+        DoelFactory.create_batch(2)
+        self.assert_edit_keeps_rows_on_their_page("doel", Doel)
+
+    def test_doeltype_list(self) -> None:
+        DoelTypeFactory.create_batch(2)
+        self.assert_edit_keeps_rows_on_their_page("doeltype", DoelType)
+
+    def test_evaluatie_list(self) -> None:
+        EvaluatieFactory.create_batch(2)
+        self.assert_edit_keeps_rows_on_their_page("evaluatie", Evaluatie)
+
+    def test_evaluatietype_list(self) -> None:
+        EvaluatieTypeFactory.create_batch(2)
+        self.assert_edit_keeps_rows_on_their_page("evaluatietype", Evaluatietype)
