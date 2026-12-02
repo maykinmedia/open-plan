@@ -10,6 +10,11 @@ amqp==5.3.1
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   kombu
+annotated-doc==0.0.7
+    # via
+    #   -c requirements/ci.txt
+    #   -r requirements/ci.txt
+    #   typer
 annotated-types==0.7.0
     # via
     #   -c requirements/ci.txt
@@ -539,8 +544,11 @@ markdown==3.10
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   sphinx-markdown-tables
-markdown-it-py==4.0.0
-    # via rich
+markdown-it-py==4.3.0
+    # via
+    #   -c requirements/ci.txt
+    #   -r requirements/ci.txt
+    #   rich
 markupsafe==3.0.3
     # via
     #   -c requirements/ci.txt
@@ -556,7 +564,10 @@ maykin-common==0.23.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
 mdurl==0.1.2
-    # via markdown-it-py
+    # via
+    #   -c requirements/ci.txt
+    #   -r requirements/ci.txt
+    #   markdown-it-py
 mozilla-django-oidc==4.0.1
     # via
     #   -c requirements/ci.txt
@@ -755,6 +766,7 @@ pydantic==2.12.5
     #   bump-my-version
     #   django-setup-configuration
     #   pydantic-settings
+    #   typer
 pydantic-core==2.41.5
     # via
     #   -c requirements/ci.txt
@@ -866,10 +878,13 @@ requests-mock==1.12.1
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-rich==14.2.0
+rich==15.0.0
     # via
+    #   -c requirements/ci.txt
+    #   -r requirements/ci.txt
     #   bump-my-version
     #   rich-click
+    #   typer
 rich-click==1.9.4
     # via bump-my-version
 roman-numerals==4.1.0
@@ -908,6 +923,11 @@ sentry-sdk==2.47.0
     #   -r requirements/ci.txt
     #   commonground-api-common
     #   open-api-framework
+shellingham==1.5.4
+    # via
+    #   -c requirements/ci.txt
+    #   -r requirements/ci.txt
+    #   typer
 six==1.17.0
     # via
     #   -c requirements/ci.txt
@@ -1002,6 +1022,10 @@ tblib==3.2.2
     #   -r requirements/ci.txt
 tomlkit==0.13.3
     # via bump-my-version
+typer==0.29.3
+    # via
+    #   -c requirements/ci.txt
+    #   -r requirements/ci.txt
 typing-extensions==4.15.0
     # via
     #   -c requirements/ci.txt
