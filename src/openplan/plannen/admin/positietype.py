@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib import admin
 
+from ..models.koppelingen import PositietypeConfiguratie
 from ..models.positietype import PositieType
 from ..models.validators import validate_configuraties_zelfde_domein
 
@@ -38,6 +39,15 @@ class PositieTypeAdminForm(forms.ModelForm):
         return cleaned_data
 
 
+class PositietypeConfiguratieInline(admin.StackedInline):
+    model = PositietypeConfiguratie
+    extra = 0
+    fields = ("configuratie",)
+    show_change_link = True
+    verbose_name = "Configuratie"
+    verbose_name_plural = "Configuraties"
+
+
 @admin.register(PositieType)
 class PositieTypeAdmin(admin.ModelAdmin):
     form = PositieTypeAdminForm
@@ -49,7 +59,7 @@ class PositieTypeAdmin(admin.ModelAdmin):
     list_filter = ("status",)
     search_fields = ("uuid", "naam")
     readonly_fields = ("uuid",)
-    filter_horizontal = ("configuraties",)
+    inlines = [PositietypeConfiguratieInline]
 
     fieldsets = (
         (
@@ -65,11 +75,7 @@ class PositieTypeAdmin(admin.ModelAdmin):
                     "toelichting_inwoner",
                     "toelichting_medewerker",
                     "doelpositie",
-                    "configuraties",
                 ),
             },
         ),
     )
-
-    def get_queryset(self, request):
-        return super().get_queryset(request).prefetch_related("configuraties")
