@@ -9,7 +9,6 @@ os.environ["_USE_STRUCTLOG"] = "True"
 from open_api_framework.conf.base import *  # noqa
 from maykin_common.config import config  # noqa
 from maykin_common.config import DocumentationParams
-
 from maykin_common.health_checks import default_health_check_apps
 from .api import *  # noqa
 
