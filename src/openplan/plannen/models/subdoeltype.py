@@ -4,6 +4,8 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from ..enums.status import Typestatus
+from ..schemas import URN_SCHEMA
+from .validators import validate_jsonschema
 
 
 class SubdoelType(models.Model):
@@ -50,6 +52,12 @@ class SubdoelType(models.Model):
         max_length=1000,
         help_text=_("Toelichting medewerker van het subdoeltype."),
     )
+    facetten = models.JSONField(
+        _("facetten"),
+        default=list,
+        blank=True,
+        help_text=_("Lijst met URN's naar facetten."),
+    )
 
     class Meta:
         verbose_name = _("Subdoeltype")
@@ -57,3 +65,12 @@ class SubdoelType(models.Model):
 
     def __str__(self):
         return self.naam
+
+    def clean(self):
+        super().clean()
+
+        validate_jsonschema(
+            instance=self.facetten,
+            label="facetten",
+            schema=URN_SCHEMA,
+        )

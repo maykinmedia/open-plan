@@ -27,6 +27,7 @@ class SubdoelTypeAdmin(admin.ModelAdmin):
                     "gewenst_resultaat",
                     "toelichting_inwoner",
                     "toelichting_medewerker",
+                    "facetten",
                     "configuraties",
                 ),
             },
