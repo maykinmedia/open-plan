@@ -131,15 +131,16 @@ class UniqueURNsValidator:
 
 class IsActiveValidator:
     """
-    Validate that a new object is not linked to an inactive type
+    Validate that the field isn't linked to an inactive type. Keeping the current
+    type is allowed, even if it has become inactive since.
     """
 
-    code = "niet-actief"
+    code = "inactive-type"
     requires_context = True
 
     def __call__(self, value, serializer_field):
-        serializer = serializer_field.parent
-        if serializer.instance:
+        instance = serializer_field.parent.instance
+        if instance and value == get_attribute(instance, serializer_field.source_attrs):
             return
 
         field_name = serializer_field.source

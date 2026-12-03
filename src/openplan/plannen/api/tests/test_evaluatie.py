@@ -87,7 +87,7 @@ class EvaluatieAPITests(APITestCase):
             self.assertIn("uuid", item)
             self.assertIn("plan", item)
             self.assertIn("naam", item)
-            # TODO: check evaluatietype once the evaluatietype api is implemented
+            self.assertIn("evaluatietype", item)
 
     def test_retrieve_evaluatie(self):
         evaluatie = EvaluatieFactory.create()
@@ -99,7 +99,12 @@ class EvaluatieAPITests(APITestCase):
         self.assertEqual(response.data["plan"]["uuid"], str(evaluatie.plan.uuid))
         self.assertEqual(response.data["naam"], evaluatie.naam)
         self.assertEqual(response.data["status"], Doelstatus.GEPLAND)
-        # TODO: check evaluatietype once the evaluatietype api is implemented
+        self.assertEqual(
+            response.data["evaluatietype"]["uuid"], str(evaluatie.evaluatietype.uuid)
+        )
+        self.assertEqual(
+            response.data["evaluatietype"]["naam"], evaluatie.evaluatietype.naam
+        )
 
     def test_update_evaluatie(self):
         evaluatietype = EvaluatieTypeFactory.create()
@@ -178,7 +183,7 @@ class EvaluatieAPITests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         error = get_validation_errors(response, "evaluatietypeUuid")
-        self.assertEqual(error["code"], "niet-actief")
+        self.assertEqual(error["code"], "inactive-type")
         self.assertEqual(error["reason"], self.TYPE_NIET_ACTIEF_ERROR)
         self.assertFalse(Evaluatie.objects.exists())
 
@@ -227,6 +232,23 @@ class EvaluatieAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
         evaluatie.refresh_from_db()
         self.assertEqual(evaluatie.naam, "Volledige update")
+
+    def test_update_evaluatie_to_other_niet_actief_evaluatietype(self):
+        evaluatie = EvaluatieFactory.create()
+        current_type = evaluatie.evaluatietype
+        inactive_type = EvaluatieTypeFactory.create(status=Typestatus.NIET_ACTIEF)
+
+        url = reverse("plannen:evaluatie-detail", kwargs={"uuid": evaluatie.uuid})
+        response = self.client.patch(
+            url, {"evaluatietype_uuid": str(inactive_type.uuid)}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "evaluatietypeUuid")
+        self.assertEqual(error["code"], "inactive-type")
+
+        evaluatie.refresh_from_db()
+        self.assertEqual(evaluatie.evaluatietype, current_type)
 
     def test_authentication_required(self):
         client = APIClient()

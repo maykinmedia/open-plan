@@ -1,3 +1,5 @@
+from django.utils.translation import gettext_lazy as _
+
 from rest_framework import serializers
 
 from openplan.plannen.api.serializers.configuratie import NestedConfiguratieSerializer
@@ -25,6 +27,10 @@ class EvaluatietypeSerializer(serializers.ModelSerializer):
         write_only=True,
         queryset=Configuratie.objects.all(),
         source="configuraties",
+        required=False,
+        help_text=_(
+            "UUID's van de configuraties waarin dit evaluatietype is vastgelegd."
+        ),
     )
 
     class Meta:

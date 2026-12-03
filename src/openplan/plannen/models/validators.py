@@ -170,15 +170,29 @@ def validate_type_actief(type_obj: models.Model | None, field_name: str) -> None
             {
                 field_name: ValidationError(
                     _("Het gekozen type is niet actief. Kies een actief type."),
-                    code="niet-actief",
+                    code="inactive-type",
                 )
             }
         )
 
 
-def validate_type_actief_bij_aanmaken(instance: models.Model, field_name: str) -> None:
-    if instance._state.adding:
-        validate_type_actief(getattr(instance, field_name, None), field_name)
+def validate_newly_linked_type_active(instance: models.Model, field_name: str) -> None:
+    """
+    Raise a ValidationError if ``field_name`` links to an inactive type, unless it
+    is the type already stored: a type that became inactive may be kept.
+    """
+    attname = instance._meta.get_field(field_name).attname
+    if not instance._state.adding:
+        stored = (
+            type(instance)
+            .objects.filter(pk=instance.pk)
+            .values_list(attname, flat=True)
+            .first()
+        )
+        if stored == getattr(instance, attname):
+            return
+
+    validate_type_actief(getattr(instance, field_name, None), field_name)
 
 
 nummer_validatie = RegexValidator(

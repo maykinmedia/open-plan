@@ -7,7 +7,7 @@ from vng_api_common.fields import URNField
 
 from openplan.plannen.enums.status import Doelstatus
 
-from .validators import validate_immutable_field, validate_type_actief_bij_aanmaken
+from .validators import validate_immutable_field, validate_newly_linked_type_active
 
 
 class Evaluatie(models.Model):
@@ -89,7 +89,7 @@ class Evaluatie(models.Model):
     class Meta:
         verbose_name = _("Evaluatie")
         verbose_name_plural = _("Evaluaties")
-        ordering = ("-datum",)
+        ordering = ("-datum", "naam")
 
     def __str__(self):
         return self.naam
@@ -102,4 +102,4 @@ class Evaluatie(models.Model):
             "plan",
             _("Het plan kan niet gewijzigd worden. Maak een nieuwe evaluatie aan."),
         )
-        validate_type_actief_bij_aanmaken(self, "evaluatietype")
+        validate_newly_linked_type_active(self, "evaluatietype")

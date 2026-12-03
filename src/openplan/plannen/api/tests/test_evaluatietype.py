@@ -77,10 +77,8 @@ class EvaluatietypeAPITests(APITestCase):
         del data["configuratieUuids"]
         response = self.client.post(url, data, format="json")
 
-        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        error = get_validation_errors(response, "configuratieUuids")
-        self.assertEqual(error["code"], "required")
-        self.assertFalse(Evaluatietype.objects.exists())
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertTrue(Evaluatietype.objects.exists())
 
     def test_create_evaluatietype_unknown_configuratie(self):
         url = reverse("plannen:evaluatietype-list")
