@@ -16,10 +16,11 @@ class SubdoelType(models.Model):
         help_text=_("Unieke resource identifier (UUID4)."),
     )
     configuraties = models.ManyToManyField(
-        "plannen.Configuratie",
+        "plannen.DoeltypeConfiguratie",
+        through="plannen.SubdoeltypeConfiguratie",
         blank=True,
         related_name="subdoeltypen",
-        help_text=_("Configuraties gekoppeld aan dit subdoeltype."),
+        help_text=_("Doeltype-koppelingen waarbinnen dit subdoeltype valt."),
     )
     naam = models.CharField(
         max_length=255,

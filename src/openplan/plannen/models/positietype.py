@@ -16,6 +16,7 @@ class PositieType(models.Model):
     )
     configuraties = models.ManyToManyField(
         "plannen.Configuratie",
+        through="plannen.PositietypeConfiguratie",
         blank=True,
         related_name="positietypen",
         help_text=_("Configuraties gekoppeld aan dit positietypen."),

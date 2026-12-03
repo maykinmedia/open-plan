@@ -1,6 +1,18 @@
 from django.contrib import admin
 
+from ..models.koppelingen import SubdoeltypeConfiguratie
 from ..models.subdoeltype import SubdoelType
+
+
+class SubdoeltypeConfiguratieInline(admin.StackedInline):
+    """Toont onder welke doeltype-koppelingen dit subdoeltype valt."""
+
+    model = SubdoeltypeConfiguratie
+    extra = 0
+    fields = ("doeltype_configuratie",)
+    autocomplete_fields = ("doeltype_configuratie",)
+    verbose_name = "Doeltype-koppeling"
+    verbose_name_plural = "Doeltype-koppelingen"
 
 
 @admin.register(SubdoelType)
@@ -13,7 +25,7 @@ class SubdoelTypeAdmin(admin.ModelAdmin):
     list_filter = ("status",)
     search_fields = ("naam", "uuid")
     readonly_fields = ("uuid",)
-    filter_horizontal = ("configuraties",)
+    inlines = [SubdoeltypeConfiguratieInline]
 
     fieldsets = (
         (
@@ -28,11 +40,7 @@ class SubdoelTypeAdmin(admin.ModelAdmin):
                     "toelichting_inwoner",
                     "toelichting_medewerker",
                     "facetten",
-                    "configuraties",
                 ),
             },
         ),
     )
-
-    def get_queryset(self, request):
-        return super().get_queryset(request).prefetch_related("configuraties")
