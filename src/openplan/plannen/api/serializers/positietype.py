@@ -46,6 +46,10 @@ class PositietypeSerializer(serializers.ModelSerializer):
         write_only=True,
         queryset=Configuratie.objects.all(),
         source="configuraties",
+        required=False,
+        help_text=_(
+            "UUID's van de configuraties waarin dit positietype is vastgelegd."
+        ),
     )
 
     class Meta:

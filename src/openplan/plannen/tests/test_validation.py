@@ -3,8 +3,13 @@ from datetime import date
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 
+from openplan.plannen.enums.status import Typestatus
 from openplan.plannen.models.factories.doel import DoelFactory
 from openplan.plannen.models.factories.doeltype import DoelTypeFactory
+from openplan.plannen.models.factories.evaluatie import (
+    EvaluatieFactory,
+    EvaluatieTypeFactory,
+)
 from openplan.plannen.models.factories.plan import PlanFactory
 from openplan.plannen.models.factories.subdoel import SubdoelFactory
 from openplan.plannen.models.factories.subdoeltype import SubdoelTypeFactory
@@ -242,3 +247,34 @@ class SubdoelModelTests(TestCase):
         subdoel.naam = "Nieuwe naam"
 
         subdoel.clean()
+
+
+class EvaluatieModelTests(TestCase):
+    def test_clean_rejects_niet_actief_evaluatietype_on_create(self):
+        evaluatie = EvaluatieFactory.build(
+            plan=PlanFactory.create(),
+            evaluatietype=EvaluatieTypeFactory.create(status=Typestatus.NIET_ACTIEF),
+        )
+
+        with self.assertRaises(ValidationError) as cm:
+            evaluatie.clean()
+
+        self.assertIn("evaluatietype", cm.exception.message_dict)
+
+    def test_clean_rejects_change_to_niet_actief_evaluatietype(self):
+        evaluatie = EvaluatieFactory.create()
+        evaluatie.evaluatietype = EvaluatieTypeFactory.create(
+            status=Typestatus.NIET_ACTIEF
+        )
+
+        with self.assertRaises(ValidationError) as cm:
+            evaluatie.clean()
+
+        self.assertIn("evaluatietype", cm.exception.message_dict)
+
+    def test_clean_allows_keeping_niet_actief_evaluatietype(self):
+        evaluatie = EvaluatieFactory.create()
+        evaluatie.evaluatietype.status = Typestatus.NIET_ACTIEF
+        evaluatie.evaluatietype.save()
+
+        evaluatie.clean()
