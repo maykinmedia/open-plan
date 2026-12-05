@@ -62,6 +62,7 @@ urlpatterns = [
             namespace="plannen",
         ),
     ),
+    path("", include("maykin_common.health_checks.urls")),
     # Simply show the master template.
     path("", TemplateView.as_view(template_name="index.html"), name="root"),
 ]
