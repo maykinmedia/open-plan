@@ -9,11 +9,14 @@ export PGPORT=${DB_PORT:-5432}
 
 fixtures_dir=${FIXTURES_DIR:-/app/fixtures}
 
-uwsgi_port=${UWSGI_PORT:-8000}
+uwsgi_port=${OPENPLAN_PORT:-8000}
 uwsgi_processes=${UWSGI_PROCESSES:-4}
 uwsgi_threads=${UWSGI_THREADS:-4}
 
 mountpoint=${SUBPATH:-/}
+
+# wait for required services
+${SCRIPTPATH}/wait_for_db.sh
 
 # Copy static root to volume, if required
 if [ -n "$STATIC_ROOT_VOLUME" ]; then

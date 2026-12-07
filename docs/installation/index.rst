@@ -37,6 +37,7 @@ Guides
    :maxdepth: 1
 
    docker_compose
+   health_checks
    provision_superuser
    config/index
    observability/index

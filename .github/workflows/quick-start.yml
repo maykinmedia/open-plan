@@ -1,0 +1,16 @@
+name: Quick Start
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+# least privilege as default, should be overridden per job if necessary
+permissions:
+  contents: read
+
+jobs:
+  open-api-workflow-quick-start:
+    uses: maykinmedia/open-api-workflows/.github/workflows/quick-start.yml@776c60ffef1d34cbdee5a2402322cae6278ec237 # v7.0.1

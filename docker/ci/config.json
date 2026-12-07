@@ -1,0 +1,19 @@
+{
+    "supportedTags": [
+        {
+            "gitRef": "main",
+            "tag": "latest"
+        },
+        {
+            "gitRef": "0.1.0",
+            "tag": "0.1.0"
+        }
+    ],
+    "dockerOrg": "maykinmedia",
+    "dockerRepo": "open-plan",
+    "githubOrg": "maykinmedia",
+    "githubRepo": "open-plan",
+    "projectName": "Open Plan",
+    "projectDocumentation": "https://open-plan.readthedocs.io",
+    "projectDescription": "Open Plan is een applicatie waarin plannen centraal staan en gekoppeld zijn aan personen. Binnen een plan kunnen doelen worden vastgelegd, inclusief producten of zaken die moeten worden afgerond om deze doelen te behalen. Andere systemen kunnen via een REST API communiceren met Open Plan om bijvoorbeeld plangegevens op te halen of doelen te beheren."
+}

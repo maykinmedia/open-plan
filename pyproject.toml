@@ -144,6 +144,11 @@ search = ":Version: {current_version}"
 replace = ":Version: {new_version}"
 
 [[tool.bumpversion.files]]
+filename = "README.EN.rst"
+search = ":Version: {current_version}"
+replace = ":Version: {new_version}"
+
+[[tool.bumpversion.files]]
 filename = "package.json"
 search = "\"version\": \"{current_version}\""
 replace = "\"version\": \"{new_version}\""

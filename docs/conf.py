@@ -52,6 +52,7 @@ extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.graphviz",
     "vng_api_common.diagrams.uml_images",
+    "maykin_common.documentation.config_directives",
 ]
 
 # Add any paths that contain templates here, relative to this directory.

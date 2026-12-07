@@ -1,6 +1,6 @@
 @use "vendor";
 
-@import 'settings';
-@import 'app';
-@import 'components';
-@import 'views';
+@use 'settings';
+@use 'app';
+@use 'components';
+@use "views";
