@@ -6,6 +6,7 @@ from uuid import UUID
 
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
+from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 import structlog
@@ -16,7 +17,7 @@ from jsonschema import (
 
 from openplan.utils.typing import JSONObject
 
-from ..enums.status import SubjectType
+from ..enums.status import SubjectType, Typestatus
 
 logger = structlog.stdlib.get_logger(__name__)
 
@@ -161,6 +162,37 @@ def validate_jsonschema(
         messages.append(f"{path}: {message}")
 
     raise ValidationError({label: messages})
+
+
+def validate_type_actief(type_obj: models.Model | None, field_name: str) -> None:
+    if type_obj is not None and type_obj.status == Typestatus.NIET_ACTIEF:
+        raise ValidationError(
+            {
+                field_name: ValidationError(
+                    _("Het gekozen type is niet actief. Kies een actief type."),
+                    code="inactive-type",
+                )
+            }
+        )
+
+
+def validate_newly_linked_type_active(instance: models.Model, field_name: str) -> None:
+    """
+    Raise a ValidationError if ``field_name`` links to an inactive type, unless it
+    is the type already stored: a type that became inactive may be kept.
+    """
+    attname = instance._meta.get_field(field_name).attname
+    if not instance._state.adding:
+        stored = (
+            type(instance)
+            .objects.filter(pk=instance.pk)
+            .values_list(attname, flat=True)
+            .first()
+        )
+        if stored == getattr(instance, attname):
+            return
+
+    validate_type_actief(getattr(instance, field_name, None), field_name)
 
 
 nummer_validatie = RegexValidator(

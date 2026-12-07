@@ -228,7 +228,7 @@ class Migration(migrations.Migration):
             options={
                 'verbose_name': 'Evaluatie',
                 'verbose_name_plural': 'Evaluaties',
-                'ordering': ('-datum',),
+                'ordering': ('-datum', 'naam'),
             },
         ),
         migrations.CreateModel(

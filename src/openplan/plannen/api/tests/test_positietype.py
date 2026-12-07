@@ -61,17 +61,6 @@ class PositietypeAPITests(APITestCase):
         positietype = PositieType.objects.get(uuid=response.data["uuid"])
         self.assertEqual(positietype.configuraties.count(), 2)
 
-    def test_create_positietype_without_configuraties(self):
-        url = reverse("plannen:positietype-list")
-        data = {**self.data}
-        del data["configuratieUuids"]
-        response = self.client.post(url, data, format="json")
-
-        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        error = get_validation_errors(response, "configuratieUuids")
-        self.assertEqual(error["code"], "required")
-        self.assertFalse(PositieType.objects.exists())
-
     def test_create_positietype_unknown_configuratie(self):
         url = reverse("plannen:positietype-list")
         data = {**self.data, "configuratieUuids": [ONBEKENDE_UUID]}

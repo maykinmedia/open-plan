@@ -7,7 +7,11 @@ from rest_framework import fields as drf_fields, serializers
 from rest_framework.fields import get_attribute
 from rest_framework.serializers import Serializer
 
-from openplan.plannen.models.validators import validate_dates, validate_subject_velden
+from openplan.plannen.models.validators import (
+    validate_dates,
+    validate_subject_velden,
+    validate_type_actief,
+)
 
 
 def get_from_serializer_data_or_instance(
@@ -123,3 +127,26 @@ class UniqueURNsValidator:
                 {self.field: self.message},
                 code=self.code,
             )
+
+
+class IsActiveValidator:
+    """
+    Validate that the field isn't linked to an inactive type. Keeping the current
+    type is allowed, even if it has become inactive since.
+    """
+
+    code = "inactive-type"
+    requires_context = True
+
+    def __call__(self, value, serializer_field):
+        instance = serializer_field.parent.instance
+        if instance and value == get_attribute(instance, serializer_field.source_attrs):
+            return
+
+        field_name = serializer_field.source
+        try:
+            validate_type_actief(value, field_name)
+        except ValidationError as error:
+            raise serializers.ValidationError(
+                error.message_dict[field_name], code=self.code
+            ) from error
