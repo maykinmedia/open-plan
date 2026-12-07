@@ -110,8 +110,11 @@ jobs:
     uses: maykinmedia/open-api-workflows/.github/workflows/ci.yml@776c60ffef1d34cbdee5a2402322cae6278ec237 # v7.0.1
     needs:
       - store-reusable-workflow-vars
+    permissions:
+      contents: read
+      security-events: write  # required for `Scan docker image` step
     with:
-      apt-packages: 'graphviz graphviz-dev'
+      apt-packages: 'libgdal-dev gdal-bin graphviz graphviz-dev'
       main-branch: 'main'
       run-docs: true
       python-version: '3.12'
