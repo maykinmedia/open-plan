@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 env:
-  IMAGE_NAME: maykinmedia/openplan
+  IMAGE_NAME: maykinmedia/open-plan
   DJANGO_SETTINGS_MODULE: openplan.conf.ci
   DOCKER_BUILDKIT: '1'
   DB_PASSWORD: ''
