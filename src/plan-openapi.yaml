@@ -225,7 +225,9 @@ paths:
           description: ''
     delete:
       operationId: configuratie_destroy
-      description: Verwijder een specifieke configuratie.
+      description: Verwijder een specifieke configuratie, inclusief de inrichting
+        (welke doeltypen en subdoeltypen bij welke positietypen horen). Kan niet zolang
+        er posities in deze configuratie vallen.
       summary: Configuratie verwijderen.
       parameters:
       - in: path
@@ -248,6 +250,127 @@ paths:
               description: 'Geeft een specifieke API-versie aan in de context van
                 een specifieke aanroep. Voorbeeld: 1.2.1.'
           description: No response body
+  /configuratie/{uuid}/positietypen:
+    get:
+      operationId: configuratie_positietypen_list
+      description: 'Alle positietypen in deze configuratie, elk met hun doeltypen
+        en subdoeltypen. Alleen lezen: welke doeltypen en subdoeltypen bij welk positietype
+        horen, wordt ingericht in de beheeromgeving (admin).'
+      summary: Positietypen van een configuratie opvragen.
+      parameters:
+      - in: query
+        name: domein__uuid
+        schema:
+          type: string
+          format: uuid
+        description: Unieke resource identifier (UUID4).
+      - in: query
+        name: naam
+        schema:
+          type: string
+        description: Naam van de configuratie.
+      - in: query
+        name: naam__icontains
+        schema:
+          type: string
+        description: Naam van de configuratie.
+      - in: query
+        name: omschrijving__icontains
+        schema:
+          type: string
+        description: Omschrijving van de configuratie.
+      - name: page
+        required: false
+        in: query
+        description: Een pagina binnen de gepagineerde set resultaten.
+        schema:
+          type: integer
+      - name: pageSize
+        required: false
+        in: query
+        description: 'Het aantal resultaten terug te geven per pagina. (default: 100,
+          maximum: 500).'
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - actief
+          - niet_actief
+        description: |-
+          Status van de configuratie.
+
+          * `actief` - Actief
+          * `niet_actief` - Niet actief
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+          description: Unieke resource identifier (UUID4).
+        required: true
+      tags:
+      - Configuratie
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          headers:
+            API-version:
+              schema:
+                type: string
+              description: 'Geeft een specifieke API-versie aan in de context van
+                een specifieke aanroep. Voorbeeld: 1.2.1.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSjabloonList'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSjabloonList'
+          description: ''
+  /configuratie/{uuid}/positietypen/{positietype_uuid}:
+    get:
+      operationId: configuratie_positietypen_retrieve
+      description: Het positietype met zijn doeltypen en subdoeltypen.
+      summary: Eén positietype in een configuratie opvragen.
+      parameters:
+      - in: path
+        name: positietype_uuid
+        schema:
+          type: string
+          format: uuid
+        description: UUID van het positietype.
+        required: true
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+          description: Unieke resource identifier (UUID4).
+        required: true
+      tags:
+      - Configuratie
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          headers:
+            API-version:
+              schema:
+                type: string
+              description: 'Geeft een specifieke API-versie aan in de context van
+                een specifieke aanroep. Voorbeeld: 1.2.1.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sjabloon'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Sjabloon'
+          description: ''
   /doel:
     get:
       operationId: doel_list
