@@ -45,3 +45,4 @@ local.py
 # Static files
 src/openplan/static/bundles/
 src/openplan/fonts/
+src/nrc/static/bundles/

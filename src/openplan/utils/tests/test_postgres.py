@@ -10,5 +10,5 @@ class PostgreSQLVersionTest(TestCase):
         max_supported_version = 18
         assert min_supported_version <= current_version <= max_supported_version, (
             f"PostgreSQL version must be between {min_supported_version} and "
-            "{max_supported_version}, but got {current_version}"
+            f"{max_supported_version}, but got {current_version}"
         )
