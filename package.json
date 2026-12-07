@@ -14,7 +14,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/maykinmedia/openplan.git"
+    "url": "git+ssh://git@github.com/maykinmedia/open-plan.git"
   },
   "author": "Maykin",
   "license": "UNLICENSED",
