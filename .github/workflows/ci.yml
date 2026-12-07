@@ -47,7 +47,7 @@ jobs:
       changed-requirements: ${{ steps.changed-requirements.outputs.any_changed }}
 
   tests:
-    name: Tests (PG ${{ matrix.postgres }})
+    name: Tests (PG ${{ matrix.postgres }}) ${{matrix.use_pooling && 'with connection pooling' || ''}}
     runs-on: ubuntu-latest
     needs:
       - changed-files
@@ -57,7 +57,11 @@ jobs:
 
     strategy:
       matrix:
-        postgres: [ '14', '15', '16', '17' ]
+        postgres: [ '15', '16', '17', '18' ]
+        use_pooling: [false]
+        include:
+          - postgres: "18"
+            use_pooling: true
 
     services:
       postgres:

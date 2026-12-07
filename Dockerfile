@@ -29,20 +29,17 @@ RUN pip install -r requirements/production.txt
 
 
 # Stage 2 - Install frontend deps and build assets
-FROM node:24-bookworm-slim AS frontend-build
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
-        git \
-    && rm -rf /var/lib/apt/lists/*
+FROM node:26-alpine AS frontend-build
 
 WORKDIR /app
 
 # copy configuration/build files
-COPY ./build /app/build/
-COPY ./*.json ./*.js ./.babelrc /app/
+COPY ./*.json /app/
 
 # install WITH dev tooling
-RUN npm ci
+RUN npm ci --legacy-peer-deps
+
+COPY ./*.js /app/
 
 # copy source code
 COPY ./src /app/src
@@ -70,6 +67,7 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
 
 WORKDIR /app
 COPY ./bin/docker_start.sh /start.sh
+COPY ./bin/wait_for_db.sh /wait_for_db.sh
 # Uncomment if you use celery
 # COPY ./bin/celery_worker.sh /celery_worker.sh
 # COPY ./bin/celery_beat.sh /celery_beat.sh
