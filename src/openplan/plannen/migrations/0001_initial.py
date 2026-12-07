@@ -197,7 +197,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('uuid', models.UUIDField(default=uuid.uuid4, editable=False, help_text='Unieke resource identifier (UUID4).', primary_key=True, serialize=False)),
                 ('configuratie', models.ForeignKey(help_text='De configuratie.', on_delete=django.db.models.deletion.CASCADE, related_name='positietype_koppelingen', to='plannen.configuratie')),
-                ('positietype', models.ForeignKey(help_text='Het positietype.', on_delete=django.db.models.deletion.CASCADE, related_name='configuratie_koppelingen', to='plannen.positietype')),
+                ('positietype', models.ForeignKey(help_text='Het positietype.', on_delete=django.db.models.deletion.PROTECT, related_name='configuratie_koppelingen', to='plannen.positietype')),
             ],
             options={
                 'verbose_name': 'Positietype-configuratie koppeling',

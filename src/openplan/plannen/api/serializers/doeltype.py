@@ -17,10 +17,6 @@ class NestedDoelTypeSerializer(serializers.ModelSerializer):
             "toelichting_medewerker",
         ]
 
-        extra_kwargs = {
-            "uuid": {"read_only": True},
-        }
-
 
 class DoelTypeSerializer(serializers.ModelSerializer):
     configuraties = NestedConfiguratieSerializer(many=True, read_only=True)

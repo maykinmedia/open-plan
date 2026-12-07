@@ -13,7 +13,7 @@ class PositietypeConfiguratie(models.Model):
     )
     positietype = models.ForeignKey(
         "plannen.PositieType",
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name="configuratie_koppelingen",
         help_text=_("Het positietype."),
     )
@@ -35,7 +35,7 @@ class PositietypeConfiguratie(models.Model):
         ]
 
     def __str__(self):
-        return f"Positietype: {self.positietype}, Configuratie: {self.configuratie}"
+        return f"Configuratie: {self.configuratie}, Positietype: {self.positietype}"
 
 
 class DoeltypeConfiguratie(models.Model):
@@ -70,7 +70,7 @@ class DoeltypeConfiguratie(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.positietype_configuratie} -> {self.doeltype}"
+        return f"{self.positietype_configuratie} Doeltype: {self.doeltype}"
 
 
 class SubdoeltypeConfiguratie(models.Model):
@@ -105,4 +105,4 @@ class SubdoeltypeConfiguratie(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.doeltype_configuratie} -> {self.subdoeltype}"
+        return f"{self.doeltype_configuratie} Subdoeltype: {self.subdoeltype}"
