@@ -4,8 +4,7 @@ from rest_framework import serializers
 
 from openplan.plannen.api.serializers.configuratie import NestedConfiguratieSerializer
 from openplan.plannen.api.serializers.validators import UniqueURNsValidator
-from openplan.plannen.models import Configuratie, SubdoelType
-from openplan.utils.fields import UUIDRelatedField
+from openplan.plannen.models import SubdoelType
 from openplan.utils.serializers import URNSerializer
 
 
@@ -35,12 +34,6 @@ class NestedSubdoeltypeSerializer(serializers.ModelSerializer):
 
 class SubdoeltypeSerializer(serializers.ModelSerializer):
     configuraties = NestedConfiguratieSerializer(many=True, read_only=True)
-    configuratie_uuids = UUIDRelatedField(
-        many=True,
-        write_only=True,
-        queryset=Configuratie.objects.all(),
-        source="configuraties",
-    )
     facetten = URNSerializer(
         many=True,
         required=False,
@@ -55,7 +48,6 @@ class SubdoeltypeSerializer(serializers.ModelSerializer):
         fields = [
             "uuid",
             "configuraties",
-            "configuratie_uuids",
             "facetten",
             "naam",
             "omschrijving",

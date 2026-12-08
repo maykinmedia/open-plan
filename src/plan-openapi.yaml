@@ -3149,6 +3149,11 @@ components:
           format: uuid
           readOnly: true
           description: Unieke resource identifier (UUID4).
+        configuraties:
+          type: array
+          items:
+            $ref: '#/components/schemas/NestedConfiguratie'
+          readOnly: true
         naam:
           type: string
           description: Naam van het doeltype.
@@ -3169,7 +3174,16 @@ components:
           type: string
           description: Gewenst resultaat van het doeltype.
           maxLength: 1000
+        toelichtingInwoner:
+          type: string
+          description: Toelichting inwoner van het doeltype.
+          maxLength: 1000
+        toelichtingMedewerker:
+          type: string
+          description: Toelichting medewerker van het doeltype.
+          maxLength: 1000
       required:
+      - configuraties
       - naam
       - uuid
     Doelstatus:
@@ -3263,6 +3277,11 @@ components:
             writeOnly: true
           writeOnly: true
           description: UUID's van de doelen die bij deze evaluatie horen.
+        subdoelen:
+          type: array
+          items:
+            $ref: '#/components/schemas/NestedSubdoel'
+          readOnly: true
         subdoelUuids:
           type: array
           items:
@@ -3328,6 +3347,7 @@ components:
       - plan
       - planUuid
       - posities
+      - subdoelen
       - uuid
     EvaluatieUpdate:
       type: object
@@ -3381,6 +3401,11 @@ components:
             writeOnly: true
           writeOnly: true
           description: UUID's van de doelen die bij deze evaluatie horen.
+        subdoelen:
+          type: array
+          items:
+            $ref: '#/components/schemas/NestedSubdoel'
+          readOnly: true
         subdoelUuids:
           type: array
           items:
@@ -3445,6 +3470,7 @@ components:
       - naam
       - plan
       - posities
+      - subdoelen
       - uuid
     Evaluatietype:
       type: object
@@ -3618,6 +3644,30 @@ components:
           type: string
           description: Naam van het doeltype.
           maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van het doeltype.
+          maxLength: 1000
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Typestatus'
+          description: |-
+            Status van het doeltype.
+
+            * `actief` - Actief
+            * `niet_actief` - Niet actief
+        gewenstResultaat:
+          type: string
+          description: Gewenst resultaat van het doeltype.
+          maxLength: 1000
+        toelichtingInwoner:
+          type: string
+          description: Toelichting inwoner van het doeltype.
+          maxLength: 1000
+        toelichtingMedewerker:
+          type: string
+          description: Toelichting medewerker van het doeltype.
+          maxLength: 1000
       required:
       - naam
       - uuid
@@ -3747,6 +3797,96 @@ components:
           description: Doelpositie van het positietype.
           nullable: true
       required:
+      - naam
+      - uuid
+    NestedSubdoel:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Doelstatus'
+          description: |-
+            Status van het subdoel.
+
+            * `gepland` - Gepland
+            * `gestart` - Gestart
+            * `behaald` - Behaald
+            * `afgebroken` - Afgebroken
+        naam:
+          type: string
+          description: Naam van het subdoel.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van het subdoel.
+          maxLength: 1000
+        notitieIntern:
+          type: string
+          description: Notitie intern.
+          maxLength: 1000
+        notitieExtern:
+          type: string
+          description: Notitie extern.
+          maxLength: 1000
+        startdatum:
+          type: string
+          format: date
+          nullable: true
+          description: Startdatum van het subdoel.
+        einddatum:
+          type: string
+          format: date
+          nullable: true
+          description: Einddatum van het subdoel.
+        beoogdeStartdatum:
+          type: string
+          format: date
+          nullable: true
+          description: Beoogde startdatum van het subdoel.
+        beoogdeEinddatum:
+          type: string
+          format: date
+          nullable: true
+          description: Beoogde einddatum van het subdoel.
+        gewijzigdOp:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Datum en tijd waarop het subdoel voor het laatst is gewijzigd.
+        voortgang:
+          type: string
+          format: uuid
+          description: Voortgang van het subdoel.
+          nullable: true
+        producten:
+          type: array
+          items:
+            $ref: '#/components/schemas/URN'
+          description: 'Lijst met URN''s naar PRODUCTen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
+        redenWijziging:
+          allOf:
+          - $ref: '#/components/schemas/RedenWijzigingEnum'
+          description: |-
+            Reden waarom het gewijzigd is.
+
+            * `registreren` - Registreren
+            * `wijzigen` - Wijzigen
+            * `corrigeren` - Corrigeren
+            * `herzien` - Herzien
+            * `ongedaan_maken` - Ongedaan maken
+            * `vernietigen` - Vernietigen
+            * `overbrengen_depot` - Overbrengen depot
+        toelichtingReden:
+          type: string
+          description: Toelichting reden wijziging van het subdoel.
+          maxLength: 1000
+      required:
+      - gewijzigdOp
       - naam
       - uuid
     NestedSubdoeltype:
@@ -4247,6 +4387,11 @@ components:
           format: uuid
           readOnly: true
           description: Unieke resource identifier (UUID4).
+        configuraties:
+          type: array
+          items:
+            $ref: '#/components/schemas/NestedConfiguratie'
+          readOnly: true
         naam:
           type: string
           description: Naam van het doeltype.
@@ -4266,6 +4411,14 @@ components:
         gewenstResultaat:
           type: string
           description: Gewenst resultaat van het doeltype.
+          maxLength: 1000
+        toelichtingInwoner:
+          type: string
+          description: Toelichting inwoner van het doeltype.
+          maxLength: 1000
+        toelichtingMedewerker:
+          type: string
+          description: Toelichting medewerker van het doeltype.
           maxLength: 1000
     PatchedDomein:
       type: object
@@ -4343,6 +4496,11 @@ components:
             writeOnly: true
           writeOnly: true
           description: UUID's van de doelen die bij deze evaluatie horen.
+        subdoelen:
+          type: array
+          items:
+            $ref: '#/components/schemas/NestedSubdoel'
+          readOnly: true
         subdoelUuids:
           type: array
           items:
@@ -4764,13 +4922,6 @@ components:
           items:
             $ref: '#/components/schemas/NestedConfiguratie'
           readOnly: true
-        configuratieUuids:
-          type: array
-          items:
-            type: string
-            format: uuid
-            writeOnly: true
-          writeOnly: true
         facetten:
           type: array
           items:
@@ -5413,13 +5564,6 @@ components:
           items:
             $ref: '#/components/schemas/NestedConfiguratie'
           readOnly: true
-        configuratieUuids:
-          type: array
-          items:
-            type: string
-            format: uuid
-            writeOnly: true
-          writeOnly: true
         facetten:
           type: array
           items:
@@ -5454,7 +5598,6 @@ components:
           description: Toelichting medewerker van het subdoeltype.
           maxLength: 1000
       required:
-      - configuratieUuids
       - configuraties
       - naam
       - uuid

@@ -15,10 +15,10 @@ from .doel import NestedDoelSerializer
 from .evaluatietype import NestedEvaluatietypeSerializer
 from .plan import PlanSerializer
 from .positie import NestedPositieSerializer
+from .subdoel import NestedSubdoelSerializer
 from .validators import IsActiveValidator, IsImmutableValidator, UniqueURNsValidator
 
 
-# TODO: Remove comments when other api's are implemented
 class EvaluatieSerializer(serializers.ModelSerializer):
     plan = PlanSerializer(
         read_only=True,
@@ -67,10 +67,10 @@ class EvaluatieSerializer(serializers.ModelSerializer):
         source="doelen",
         help_text=_("UUID's van de doelen die bij deze evaluatie horen."),
     )
-    # subdoelen = NestedSubdoelSerializer(
-    #         read_only=True,
-    #         many=True,
-    #     )
+    subdoelen = NestedSubdoelSerializer(
+        read_only=True,
+        many=True,
+    )
     subdoel_uuids = UUIDRelatedField(
         queryset=Subdoel.objects.all(),
         many=True,
@@ -101,7 +101,7 @@ class EvaluatieSerializer(serializers.ModelSerializer):
             "positie_uuids",
             "doelen",
             "doel_uuids",
-            # "subdoelen",
+            "subdoelen",
             "subdoel_uuids",
             "naam",
             "omschrijving",

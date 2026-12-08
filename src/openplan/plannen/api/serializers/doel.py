@@ -9,7 +9,7 @@ from openplan.utils.fields import UUIDRelatedField
 
 from .doeltype import NestedDoelTypeSerializer
 from .positie import NestedPositieSerializer
-from .validators import IsImmutableValidator, StartBeforeEndValidator
+from .validators import IsActiveValidator, IsImmutableValidator, StartBeforeEndValidator
 
 
 class NestedDoelSerializer(serializers.ModelSerializer):
@@ -46,7 +46,10 @@ class DoelSerializer(serializers.ModelSerializer):
         write_only=True,
         source="doeltype",
         help_text=_("UUID van de gekoppelde doeltype."),
-        validators=[IsImmutableValidator()],
+        validators=[
+            IsImmutableValidator(),
+            IsActiveValidator(),
+        ],
     )
     positie = NestedPositieSerializer(
         read_only=True,
@@ -89,8 +92,9 @@ class DoelSerializer(serializers.ModelSerializer):
             StartBeforeEndValidator("beoogde_startdatum", "beoogde_einddatum"),
         ]
 
+
+class DoelUpdateSerializer(DoelSerializer):
     def get_fields(self):
         fields = super().get_fields()
-        if self.instance is not None:
-            fields["doeltype_uuid"].required = False
+        fields["doeltype_uuid"].required = False
         return fields
