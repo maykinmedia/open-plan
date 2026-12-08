@@ -49,6 +49,22 @@ class SubdoeltypeAPITests(APITestCase):
             subdoeltype.toelichting_medewerker, "Toelichting voor de medewerker"
         )
 
+    def test_create_subdoeltype_configuraties_are_read_only(self):
+        url = reverse("plannen:subdoeltype-list")
+        data = {
+            **self.data,
+            "configuraties": [{"uuid": str(self.configuratie.uuid)}],
+            "configuratieUuids": [str(self.configuratie.uuid)],
+        }
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(response.json()["configuraties"], [])
+        self.assertNotIn("configuratieUuids", response.json())
+
+        subdoeltype = SubdoelType.objects.get(uuid=response.data["uuid"])
+        self.assertFalse(subdoeltype.configuraties.exists())
+
     def test_list_subdoeltypes(self):
         SubdoelTypeFactory.create_batch(3)
 
@@ -103,6 +119,16 @@ class SubdoeltypeAPITests(APITestCase):
         subdoeltype.refresh_from_db()
         self.assertEqual(subdoeltype.naam, "Test update Subdoeltype")
         self.assertEqual(subdoeltype.omschrijving, "Beschrijving update test")
+
+    def test_update_keeps_configuraties(self):
+        subdoeltype = SubdoelTypeFactory.create()
+        subdoeltype.configuraties.set([self.configuratie])
+
+        url = reverse("plannen:subdoeltype-detail", kwargs={"uuid": subdoeltype.uuid})
+        response = self.client.put(url, self.data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        self.assertEqual(list(subdoeltype.configuraties.all()), [self.configuratie])
 
     def test_partial_update_subdoeltype(self):
         subdoeltype = SubdoelTypeFactory.create(naam="Origineel")
@@ -315,6 +341,62 @@ class SubdoeltypeAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(subdoeltype1.uuid))
+
+    def test_filter_facetten(self):
+        subdoeltype1 = SubdoelTypeFactory(facetten=[{"urn": self.FACET_URN_1}])
+        SubdoelTypeFactory(facetten=[{"urn": self.FACET_URN_2}])
+        SubdoelTypeFactory(facetten=[])
+
+        url = reverse("plannen:subdoeltype-list")
+        response = self.client.get(url, {"facetten": self.FACET_URN_1})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subdoeltype1.uuid))
+
+    def test_filter_facetten_matches_any_item_in_list(self):
+        subdoeltype1 = SubdoelTypeFactory(
+            facetten=[{"urn": self.FACET_URN_2}, {"urn": self.FACET_URN_1}]
+        )
+        SubdoelTypeFactory(facetten=[{"urn": self.FACET_URN_2}])
+
+        url = reverse("plannen:subdoeltype-list")
+        response = self.client.get(url, {"facetten": self.FACET_URN_1})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subdoeltype1.uuid))
+
+    def test_filter_facetten_full_segment(self):
+        subdoeltype1 = SubdoelTypeFactory(facetten=[{"urn": self.FACET_URN_1}])
+        SubdoelTypeFactory(facetten=[{"urn": self.FACET_URN_2}])
+
+        url = reverse("plannen:subdoeltype-list")
+        response = self.client.get(
+            url, {"facetten": "45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3"}
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subdoeltype1.uuid))
+
+    def test_filter_facetten_partial_segment_does_not_match(self):
+        SubdoelTypeFactory(facetten=[{"urn": self.FACET_URN_1}])
+
+        url = reverse("plannen:subdoeltype-list")
+        response = self.client.get(url, {"facetten": "45c8e3f0"})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 0)
+
+    def test_filter_facetten_no_match(self):
+        SubdoelTypeFactory(facetten=[{"urn": self.FACET_URN_1}])
+
+        url = reverse("plannen:subdoeltype-list")
+        response = self.client.get(url, {"facetten": self.FACET_URN_2})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 0)
 
     def test_filter_configuratie_uuid(self):
         subdoeltype1 = SubdoelTypeFactory()

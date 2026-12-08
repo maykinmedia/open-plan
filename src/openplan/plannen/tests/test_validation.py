@@ -11,6 +11,7 @@ from openplan.plannen.models.factories.evaluatie import (
     EvaluatieTypeFactory,
 )
 from openplan.plannen.models.factories.plan import PlanFactory
+from openplan.plannen.models.factories.positie import PositieFactory
 from openplan.plannen.models.factories.subdoel import SubdoelFactory
 from openplan.plannen.models.factories.subdoeltype import SubdoelTypeFactory
 from openplan.plannen.models.positietype import PositieType
@@ -231,6 +232,33 @@ class DoelModelTests(TestCase):
 
         doel.clean()
 
+    def test_clean_rejects_niet_actief_doeltype_on_create(self):
+        doel = DoelFactory.build(
+            positie=PositieFactory.create(),
+            doeltype=DoelTypeFactory.create(status=Typestatus.NIET_ACTIEF),
+        )
+
+        with self.assertRaises(ValidationError) as cm:
+            doel.clean()
+
+        self.assertIn("doeltype", cm.exception.message_dict)
+
+    def test_clean_rejects_change_to_niet_actief_doeltype(self):
+        doel = DoelFactory.create()
+        doel.doeltype = DoelTypeFactory.create(status=Typestatus.NIET_ACTIEF)
+
+        with self.assertRaises(ValidationError) as cm:
+            doel.clean()
+
+        self.assertIn("doeltype", cm.exception.message_dict)
+
+    def test_clean_allows_keeping_niet_actief_doeltype(self):
+        doel = DoelFactory.create()
+        doel.doeltype.status = Typestatus.NIET_ACTIEF
+        doel.doeltype.save()
+
+        doel.clean()
+
 
 class SubdoelModelTests(TestCase):
     def test_full_clean_rejects_subdoeltype_change(self):
@@ -245,6 +273,33 @@ class SubdoelModelTests(TestCase):
     def test_full_clean_allows_other_changes(self):
         subdoel = SubdoelFactory.create()
         subdoel.naam = "Nieuwe naam"
+
+        subdoel.clean()
+
+    def test_clean_rejects_niet_actief_subdoeltype_on_create(self):
+        subdoel = SubdoelFactory.build(
+            doel=DoelFactory.create(),
+            subdoeltype=SubdoelTypeFactory.create(status=Typestatus.NIET_ACTIEF),
+        )
+
+        with self.assertRaises(ValidationError) as cm:
+            subdoel.clean()
+
+        self.assertIn("subdoeltype", cm.exception.message_dict)
+
+    def test_clean_rejects_change_to_niet_actief_subdoeltype(self):
+        subdoel = SubdoelFactory.create()
+        subdoel.subdoeltype = SubdoelTypeFactory.create(status=Typestatus.NIET_ACTIEF)
+
+        with self.assertRaises(ValidationError) as cm:
+            subdoel.clean()
+
+        self.assertIn("subdoeltype", cm.exception.message_dict)
+
+    def test_clean_allows_keeping_niet_actief_subdoeltype(self):
+        subdoel = SubdoelFactory.create()
+        subdoel.subdoeltype.status = Typestatus.NIET_ACTIEF
+        subdoel.subdoeltype.save()
 
         subdoel.clean()
 

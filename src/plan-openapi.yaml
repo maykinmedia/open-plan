@@ -534,10 +534,36 @@ paths:
       summary: Alle doeltypen opvragen.
       parameters:
       - in: query
+        name: configuraties__uuid
+        schema:
+          type: string
+          format: uuid
+        description: Unieke resource identifier (UUID4).
+      - in: query
+        name: configuraties__uuids
+        schema:
+          type: array
+          items:
+            type: string
+            format: uuid
+        description: Lijst van configuratie uuids waarop kan worden gezocht.
+        explode: false
+        style: form
+      - in: query
         name: naam
         schema:
           type: string
         description: Naam van het doeltype.
+      - in: query
+        name: naam__icontains
+        schema:
+          type: string
+        description: Naam van het doeltype.
+      - in: query
+        name: omschrijving__icontains
+        schema:
+          type: string
+        description: Omschrijving van het doeltype.
       - name: page
         required: false
         in: query
@@ -551,6 +577,18 @@ paths:
           maximum: 500).'
         schema:
           type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - actief
+          - niet_actief
+        description: |-
+          Status van het doeltype.
+
+          * `actief` - Actief
+          * `niet_actief` - Niet actief
       tags:
       - Doeltype
       security:
@@ -2326,6 +2364,12 @@ paths:
         schema:
           type: integer
       - in: query
+        name: producten
+        schema:
+          type: string
+        description: Filter op URN aanwezig in de lijst producten. Exacte match op
+          een volledig URN-segment (gescheiden door `:`).
+      - in: query
         name: startdatum
         schema:
           type: string
@@ -2570,6 +2614,12 @@ paths:
         description: Lijst van configuratie uuids waarop kan worden gezocht.
         explode: false
         style: form
+      - in: query
+        name: facetten
+        schema:
+          type: string
+        description: Filter op URN aanwezig in de lijst facetten. Exacte match op
+          een volledig URN-segment (gescheiden door `:`).
       - in: query
         name: naam
         schema:

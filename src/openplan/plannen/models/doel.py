@@ -5,7 +5,11 @@ from django.utils.translation import gettext_lazy as _
 
 from openplan.plannen.enums.status import Doelstatus, RedenWijziging
 
-from .validators import validate_dates, validate_immutable_field
+from .validators import (
+    validate_dates,
+    validate_immutable_field,
+    validate_newly_linked_type_active,
+)
 
 
 class Doel(models.Model):
@@ -116,3 +120,4 @@ class Doel(models.Model):
             "doeltype",
             _("Het doeltype kan niet gewijzigd worden. Maak een nieuw doel aan."),
         )
+        validate_newly_linked_type_active(self, "doeltype")

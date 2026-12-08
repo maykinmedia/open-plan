@@ -9,7 +9,7 @@ from rest_framework import status
 from rest_framework.test import APIClient
 from vng_api_common.tests import get_validation_errors
 
-from openplan.plannen.enums.status import Doelstatus
+from openplan.plannen.enums.status import Doelstatus, Typestatus
 from openplan.plannen.models.factories.doel import DoelFactory
 from openplan.plannen.models.factories.doeltype import DoelTypeFactory
 from openplan.plannen.models.factories.positie import PositieFactory
@@ -31,6 +31,7 @@ class DoelAPITests(APITestCase):
         "De beoogde_einddatum mag niet op een eerdere of dezelfde dag vallen "
         "als de beoogde_startdatum."
     )
+    TYPE_NIET_ACTIEF_ERROR = _("Het gekozen type is niet actief. Kies een actief type.")
 
     def setUp(self):
         super().setUp()
@@ -205,6 +206,79 @@ class DoelAPITests(APITestCase):
         self.assertEqual(response.json()["positie"]["uuid"], str(nieuwe_positie.uuid))
         doel.refresh_from_db()
         self.assertEqual(doel.positie, nieuwe_positie)
+
+    def test_create_doel_with_niet_actief_doeltype(self):
+        doeltype = DoelTypeFactory.create(status=Typestatus.NIET_ACTIEF)
+
+        url = reverse("plannen:doel-list")
+        data = {**self.data, "doeltypeUuid": str(doeltype.uuid)}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "doeltypeUuid")
+        self.assertEqual(error["code"], "inactive-type")
+        self.assertEqual(error["reason"], self.TYPE_NIET_ACTIEF_ERROR)
+        self.assertFalse(Doel.objects.exists())
+
+    def test_create_doel_with_actief_doeltype(self):
+        doeltype = DoelTypeFactory.create(status=Typestatus.ACTIEF)
+
+        url = reverse("plannen:doel-list")
+        data = {**self.data, "doeltypeUuid": str(doeltype.uuid)}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertTrue(Doel.objects.filter(doeltype=doeltype).exists())
+
+    def test_partial_update_doel_with_niet_actief_doeltype(self):
+        doel = DoelFactory.create()
+        doel.doeltype.status = Typestatus.NIET_ACTIEF
+        doel.doeltype.save()
+
+        url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
+        response = self.client.patch(
+            url, {"naam": "Nog steeds bewerkbaar"}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        doel.refresh_from_db()
+        self.assertEqual(doel.naam, "Nog steeds bewerkbaar")
+
+    def test_update_doel_with_niet_actief_doeltype(self):
+        doel = DoelFactory.create()
+        doel.doeltype.status = Typestatus.NIET_ACTIEF
+        doel.doeltype.save()
+
+        url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
+        data = {
+            "positieUuid": str(doel.positie.uuid),
+            "doeltypeUuid": str(doel.doeltype.uuid),
+            "naam": "Volledige update",
+            "startdatum": str(date.today()),
+            "beoogde_startdatum": date.today().isoformat(),
+        }
+        response = self.client.put(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        doel.refresh_from_db()
+        self.assertEqual(doel.naam, "Volledige update")
+
+    def test_update_doel_to_other_niet_actief_doeltype(self):
+        doel = DoelFactory.create()
+        current_type = doel.doeltype
+        inactive_type = DoelTypeFactory.create(status=Typestatus.NIET_ACTIEF)
+
+        url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
+        response = self.client.patch(
+            url, {"doeltypeUuid": str(inactive_type.uuid)}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "doeltypeUuid")
+        self.assertIsNotNone(error)
+
+        doel.refresh_from_db()
+        self.assertEqual(doel.doeltype, current_type)
 
     def test_create_doel_with_valid_einddatums(self):
         url = reverse("plannen:doel-list")

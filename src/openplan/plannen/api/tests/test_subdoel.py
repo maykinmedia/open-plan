@@ -350,6 +350,23 @@ class SubdoelAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
         self.assertTrue(Subdoel.objects.filter(subdoeltype=subdoeltype).exists())
 
+    def test_update_subdoel_to_other_niet_actief_subdoeltype(self):
+        subdoel = SubdoelFactory.create()
+        current_type = subdoel.subdoeltype
+        inactive_type = SubdoelTypeFactory.create(status=Typestatus.NIET_ACTIEF)
+
+        url = reverse("plannen:subdoel-detail", kwargs={"uuid": subdoel.uuid})
+        response = self.client.patch(
+            url, {"subdoeltypeUuid": str(inactive_type.uuid)}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "subdoeltypeUuid")
+        self.assertIsNotNone(error)
+
+        subdoel.refresh_from_db()
+        self.assertEqual(subdoel.subdoeltype, current_type)
+
     def test_partial_update_subdoel_with_niet_actief_subdoeltype(self):
         subdoel = SubdoelFactory.create()
         subdoel.subdoeltype.status = Typestatus.NIET_ACTIEF
@@ -534,6 +551,53 @@ class SubdoelAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(subdoel1.uuid))
+
+    def test_filter_producten(self):
+        subdoel1 = SubdoelFactory(producten=[{"urn": self.PRODUCT_URN_1}])
+        SubdoelFactory(producten=[{"urn": self.PRODUCT_URN_2}])
+        SubdoelFactory(producten=[])
+
+        url = reverse("plannen:subdoel-list")
+        response = self.client.get(url, {"producten": self.PRODUCT_URN_1})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subdoel1.uuid))
+
+    def test_filter_producten_matches_any_item_in_list(self):
+        subdoel1 = SubdoelFactory(
+            producten=[{"urn": self.PRODUCT_URN_2}, {"urn": self.PRODUCT_URN_1}]
+        )
+        SubdoelFactory(producten=[{"urn": self.PRODUCT_URN_2}])
+
+        url = reverse("plannen:subdoel-list")
+        response = self.client.get(url, {"producten": self.PRODUCT_URN_1})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subdoel1.uuid))
+
+    def test_filter_producten_full_segment(self):
+        subdoel1 = SubdoelFactory(producten=[{"urn": self.PRODUCT_URN_1}])
+        SubdoelFactory(producten=[{"urn": self.PRODUCT_URN_2}])
+
+        url = reverse("plannen:subdoel-list")
+        response = self.client.get(
+            url, {"producten": "45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3"}
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subdoel1.uuid))
+
+    def test_filter_producten_partial_segment_does_not_match(self):
+        SubdoelFactory(producten=[{"urn": self.PRODUCT_URN_1}])
+
+        url = reverse("plannen:subdoel-list")
+        response = self.client.get(url, {"producten": "45c8e3f0"})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 0)
 
     def _assert_date_filter(self, field, start, eind):
         """Shared exact/lte/gte checks for a date field filter."""
