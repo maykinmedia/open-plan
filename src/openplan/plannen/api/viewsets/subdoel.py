@@ -8,7 +8,7 @@ from rest_framework.permissions import IsAuthenticated
 from openplan.plannen.models.subdoel import Subdoel
 
 from ..filtersets.subdoel import SubdoelFilter
-from ..serializers.subdoel import SubdoelSerializer
+from ..serializers.subdoel import SubdoelSerializer, SubdoelUpdateSerializer
 
 logger = structlog.stdlib.get_logger(__name__)
 
@@ -48,6 +48,11 @@ class SubdoelViewSet(viewsets.ModelViewSet):
     filterset_class = SubdoelFilter
     lookup_field = "uuid"
     permission_classes = (IsAuthenticated,)
+
+    def get_serializer_class(self):
+        if self.action in ("update", "partial_update"):
+            return SubdoelUpdateSerializer
+        return super().get_serializer_class()
 
     @transaction.atomic
     def perform_create(self, serializer):

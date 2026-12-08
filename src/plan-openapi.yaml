@@ -2466,7 +2466,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Subdoel'
+              $ref: '#/components/schemas/SubdoelUpdate'
         required: true
       security:
       - tokenAuth: []
@@ -2481,10 +2481,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Subdoel'
+                $ref: '#/components/schemas/SubdoelUpdate'
             application/problem+json:
               schema:
-                $ref: '#/components/schemas/Subdoel'
+                $ref: '#/components/schemas/SubdoelUpdate'
           description: ''
     patch:
       operationId: subdoel_partial_update
@@ -2504,7 +2504,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedSubdoel'
+              $ref: '#/components/schemas/PatchedSubdoelUpdate'
       security:
       - tokenAuth: []
       responses:
@@ -2518,10 +2518,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Subdoel'
+                $ref: '#/components/schemas/SubdoelUpdate'
             application/problem+json:
               schema:
-                $ref: '#/components/schemas/Subdoel'
+                $ref: '#/components/schemas/SubdoelUpdate'
           description: ''
     delete:
       operationId: subdoel_destroy
@@ -3757,6 +3757,11 @@ components:
           format: uuid
           readOnly: true
           description: Unieke resource identifier (UUID4).
+        facetten:
+          type: array
+          items:
+            $ref: '#/components/schemas/URN'
+          description: 'Lijst met URN''s naar FACETten. Bijvoorbeeld: `urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
           description: Naam van het subdoeltype.
@@ -4642,7 +4647,7 @@ components:
           nullable: true
           description: UUID van het positietype dat met de uitvoering van het plan
             bereikt moet worden (optioneel).
-    PatchedSubdoel:
+    PatchedSubdoelUpdate:
       type: object
       properties:
         uuid:
@@ -4671,7 +4676,8 @@ components:
         producten:
           type: array
           items:
-            $ref: '#/components/schemas/Product'
+            $ref: '#/components/schemas/URN'
+          description: 'Lijst met URN''s naar PRODUCTen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
           description: Naam van het subdoel.
@@ -4765,6 +4771,11 @@ components:
             format: uuid
             writeOnly: true
           writeOnly: true
+        facetten:
+          type: array
+          items:
+            $ref: '#/components/schemas/URN'
+          description: 'Lijst met URN''s naar FACETten. Bijvoorbeeld: `urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
           description: Naam van het subdoeltype.
@@ -5148,17 +5159,6 @@ components:
       - configuraties
       - naam
       - uuid
-    Product:
-      type: object
-      properties:
-        urn:
-          type: string
-          format: urn
-          example: urn:namespace:component:resource:uuid
-          description: 'URN naar het PRODUCT. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
-          pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
-      required:
-      - urn
     RedenWijzigingEnum:
       enum:
       - registreren
@@ -5206,7 +5206,8 @@ components:
         producten:
           type: array
           items:
-            $ref: '#/components/schemas/Product'
+            $ref: '#/components/schemas/URN'
+          description: 'Lijst met URN''s naar PRODUCTen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
           description: Naam van het subdoel.
@@ -5288,6 +5289,117 @@ components:
       - subdoeltype
       - subdoeltypeUuid
       - uuid
+    SubdoelUpdate:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        doel:
+          allOf:
+          - $ref: '#/components/schemas/NestedDoel'
+          readOnly: true
+        doelUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          description: UUID van het doel.
+        subdoeltype:
+          allOf:
+          - $ref: '#/components/schemas/NestedSubdoeltype'
+          readOnly: true
+        subdoeltypeUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          description: UUID van het gekoppelde subdoeltype.
+        producten:
+          type: array
+          items:
+            $ref: '#/components/schemas/URN'
+          description: 'Lijst met URN''s naar PRODUCTen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
+        naam:
+          type: string
+          description: Naam van het subdoel.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van het subdoel.
+          maxLength: 1000
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Doelstatus'
+          description: |-
+            Status van het subdoel.
+
+            * `gepland` - Gepland
+            * `gestart` - Gestart
+            * `behaald` - Behaald
+            * `afgebroken` - Afgebroken
+        notitieIntern:
+          type: string
+          description: Notitie intern.
+          maxLength: 1000
+        notitieExtern:
+          type: string
+          description: Notitie extern.
+          maxLength: 1000
+        startdatum:
+          type: string
+          format: date
+          nullable: true
+          description: Startdatum van het subdoel.
+        einddatum:
+          type: string
+          format: date
+          nullable: true
+          description: Einddatum van het subdoel.
+        beoogdeStartdatum:
+          type: string
+          format: date
+          nullable: true
+          description: Beoogde startdatum van het subdoel.
+        beoogdeEinddatum:
+          type: string
+          format: date
+          nullable: true
+          description: Beoogde einddatum van het subdoel.
+        gewijzigdOp:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Datum en tijd waarop het subdoel voor het laatst is gewijzigd.
+        voortgang:
+          type: string
+          format: uuid
+          description: Voortgang van het subdoel.
+          nullable: true
+        redenWijziging:
+          allOf:
+          - $ref: '#/components/schemas/RedenWijzigingEnum'
+          description: |-
+            Reden waarom het gewijzigd is.
+
+            * `registreren` - Registreren
+            * `wijzigen` - Wijzigen
+            * `corrigeren` - Corrigeren
+            * `herzien` - Herzien
+            * `ongedaan_maken` - Ongedaan maken
+            * `vernietigen` - Vernietigen
+            * `overbrengen_depot` - Overbrengen depot
+        toelichtingReden:
+          type: string
+          description: Toelichting reden wijziging van het subdoel.
+          maxLength: 1000
+      required:
+      - doel
+      - doelUuid
+      - gewijzigdOp
+      - naam
+      - subdoeltype
+      - uuid
     Subdoeltype:
       type: object
       properties:
@@ -5308,6 +5420,11 @@ components:
             format: uuid
             writeOnly: true
           writeOnly: true
+        facetten:
+          type: array
+          items:
+            $ref: '#/components/schemas/URN'
+          description: 'Lijst met URN''s naar FACETten. Bijvoorbeeld: `urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
           description: Naam van het subdoeltype.

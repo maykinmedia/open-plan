@@ -1,10 +1,10 @@
 from django.utils.translation import gettext_lazy as _
 
 from rest_framework import serializers
-from vng_api_common.serializers import URNField
 
 from openplan.plannen.models import Doel, Subdoel, SubdoelType
 from openplan.utils.fields import UUIDRelatedField
+from openplan.utils.serializers import URNSerializer
 
 from .doel import NestedDoelSerializer
 from .subdoeltype import NestedSubdoeltypeSerializer
@@ -16,18 +16,15 @@ from .validators import (
 )
 
 
-class ProductSerializer(serializers.Serializer):
-    urn = URNField(
-        required=True,
+class NestedSubdoelSerializer(serializers.ModelSerializer):
+    producten = URNSerializer(
+        many=True,
+        required=False,
         help_text=_(
-            "URN naar het PRODUCT. Bijvoorbeeld: "
+            "Lijst met URN's naar PRODUCTen. Bijvoorbeeld: "
             "`urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`"
         ),
     )
-
-
-class NestedSubdoelSerializer(serializers.ModelSerializer):
-    producten = ProductSerializer(many=True, required=False)
 
     class Meta:
         model = Subdoel
@@ -78,7 +75,14 @@ class SubdoelSerializer(serializers.ModelSerializer):
         help_text=_("UUID van het doel."),
     )
 
-    producten = ProductSerializer(many=True, required=False)
+    producten = URNSerializer(
+        many=True,
+        required=False,
+        help_text=_(
+            "Lijst met URN's naar PRODUCTen. Bijvoorbeeld: "
+            "`urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`"
+        ),
+    )
 
     class Meta:
         model = Subdoel
@@ -113,8 +117,9 @@ class SubdoelSerializer(serializers.ModelSerializer):
             UniqueURNsValidator("producten"),
         ]
 
+
+class SubdoelUpdateSerializer(SubdoelSerializer):
     def get_fields(self):
         fields = super().get_fields()
-        if self.instance is not None:
-            fields["subdoeltype_uuid"].required = False
+        fields["subdoeltype_uuid"].required = False
         return fields
