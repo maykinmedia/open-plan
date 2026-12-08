@@ -1,4 +1,5 @@
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
 from rest_framework import status
 from rest_framework.test import APIClient
@@ -16,12 +17,15 @@ ONBEKENDE_UUID = "00000000-0000-0000-0000-000000000000"
 
 
 class SubdoeltypeAPITests(APITestCase):
+    FACET_URN_1 = "urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3"
+    FACET_URN_2 = "urn:nld:gemeente:facet:uuid:9b1e2c4a-7d3f-4e8a-b6c1-2f5d8e9a0b17"
+    FACET_DUBBEL_ERROR = _("Elke URN mag maar één keer voorkomen in de lijst.")
+
     def setUp(self):
         super().setUp()
         self.configuratie = ConfiguratieFactory.create()
 
         self.data = {
-            "configuratieUuids": [str(self.configuratie.uuid)],
             "naam": "Test Subdoeltype",
             "omschrijving": "Beschrijving test",
             "status": Typestatus.ACTIEF,
@@ -44,51 +48,6 @@ class SubdoeltypeAPITests(APITestCase):
         self.assertEqual(
             subdoeltype.toelichting_medewerker, "Toelichting voor de medewerker"
         )
-        self.assertEqual(list(subdoeltype.configuraties.all()), [self.configuratie])
-
-    def test_create_subdoeltype_returns_nested_configuraties(self):
-        url = reverse("plannen:subdoeltype-list")
-        response = self.client.post(url, self.data, format="json")
-
-        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-        data = response.json()
-        self.assertEqual(len(data["configuraties"]), 1)
-        self.assertEqual(data["configuraties"][0]["uuid"], str(self.configuratie.uuid))
-        self.assertNotIn("configuratieUuids", data)
-
-    def test_create_subdoeltype_with_multiple_configuraties(self):
-        configuratie2 = ConfiguratieFactory.create()
-
-        url = reverse("plannen:subdoeltype-list")
-        data = {
-            **self.data,
-            "configuratieUuids": [str(self.configuratie.uuid), str(configuratie2.uuid)],
-        }
-        response = self.client.post(url, data, format="json")
-
-        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
-        subdoeltype = SubdoelType.objects.get(uuid=response.data["uuid"])
-        self.assertEqual(subdoeltype.configuraties.count(), 2)
-
-    def test_create_subdoeltype_without_configuraties(self):
-        url = reverse("plannen:subdoeltype-list")
-        data = {**self.data}
-        del data["configuratieUuids"]
-        response = self.client.post(url, data, format="json")
-
-        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        error = get_validation_errors(response, "configuratieUuids")
-        self.assertEqual(error["code"], "required")
-        self.assertFalse(SubdoelType.objects.exists())
-
-    def test_create_subdoeltype_unknown_configuratie(self):
-        url = reverse("plannen:subdoeltype-list")
-        data = {**self.data, "configuratieUuids": [ONBEKENDE_UUID]}
-        response = self.client.post(url, data, format="json")
-
-        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertIsNotNone(get_validation_errors(response, "configuratieUuids"))
-        self.assertFalse(SubdoelType.objects.exists())
 
     def test_list_subdoeltypes(self):
         SubdoelTypeFactory.create_batch(3)
@@ -102,6 +61,8 @@ class SubdoeltypeAPITests(APITestCase):
 
         for subdoeltype_data in data:
             self.assertIn("uuid", subdoeltype_data)
+            self.assertIn("facetten", subdoeltype_data)
+            self.assertIn("configuraties", subdoeltype_data)
 
     def test_retrieve_subdoeltype(self):
         subdoeltype = SubdoelTypeFactory.create()
@@ -110,6 +71,18 @@ class SubdoeltypeAPITests(APITestCase):
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["uuid"], str(subdoeltype.uuid))
+
+    def test_retrieve_subdoeltype_shows_nested_configuraties(self):
+        subdoeltype = SubdoelTypeFactory.create()
+        subdoeltype.configuraties.set([self.configuratie])
+
+        url = reverse("plannen:subdoeltype-detail", kwargs={"uuid": subdoeltype.uuid})
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        data = response.json()
+        self.assertEqual(len(data["configuraties"]), 1)
+        self.assertEqual(data["configuraties"][0]["uuid"], str(self.configuratie.uuid))
 
     def test_retrieve_unknown_subdoeltype(self):
         url = reverse("plannen:subdoeltype-detail", kwargs={"uuid": ONBEKENDE_UUID})
@@ -130,7 +103,6 @@ class SubdoeltypeAPITests(APITestCase):
         subdoeltype.refresh_from_db()
         self.assertEqual(subdoeltype.naam, "Test update Subdoeltype")
         self.assertEqual(subdoeltype.omschrijving, "Beschrijving update test")
-        self.assertEqual(list(subdoeltype.configuraties.all()), [self.configuratie])
 
     def test_partial_update_subdoeltype(self):
         subdoeltype = SubdoelTypeFactory.create(naam="Origineel")
@@ -154,21 +126,125 @@ class SubdoeltypeAPITests(APITestCase):
         subdoeltype.refresh_from_db()
         self.assertEqual(subdoeltype.status, Typestatus.NIET_ACTIEF)
 
-    def test_partial_update_replaces_configuraties(self):
-        subdoeltype = SubdoelTypeFactory.create()
-        subdoeltype.configuraties.set([self.configuratie])
-        nieuwe_configuratie = ConfiguratieFactory.create()
+    def test_create_subdoeltype_with_facetten(self):
+        url = reverse("plannen:subdoeltype-list")
+        facetten = [{"urn": self.FACET_URN_1}, {"urn": self.FACET_URN_2}]
+        data = {**self.data, "facetten": facetten}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(response.json()["facetten"], facetten)
+        subdoeltype = SubdoelType.objects.get(uuid=response.data["uuid"])
+        self.assertEqual(subdoeltype.facetten, facetten)
+
+    def test_create_subdoeltype_without_facetten_defaults_to_empty_list(self):
+        url = reverse("plannen:subdoeltype-list")
+        response = self.client.post(url, self.data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(response.json()["facetten"], [])
+        subdoeltype = SubdoelType.objects.get(uuid=response.data["uuid"])
+        self.assertEqual(subdoeltype.facetten, [])
+
+    def test_retrieve_subdoeltype_includes_facetten(self):
+        subdoeltype = SubdoelTypeFactory.create(facetten=[{"urn": self.FACET_URN_1}])
+
+        url = reverse("plannen:subdoeltype-detail", kwargs={"uuid": subdoeltype.uuid})
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["facetten"], [{"urn": self.FACET_URN_1}])
+
+    def test_create_subdoeltype_with_duplicate_facetten(self):
+        url = reverse("plannen:subdoeltype-list")
+        data = {
+            **self.data,
+            "facetten": [{"urn": self.FACET_URN_1}, {"urn": self.FACET_URN_1}],
+        }
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "facetten")
+        self.assertEqual(error["reason"], self.FACET_DUBBEL_ERROR)
+        self.assertFalse(SubdoelType.objects.exists())
+
+    def test_create_subdoeltype_with_invalid_facet_urn(self):
+        url = reverse("plannen:subdoeltype-list")
+        data = {**self.data, "facetten": [{"urn": "geen-geldige-urn"}]}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "facetten.0.urn")
+        self.assertIsNotNone(error, response.json())
+        self.assertFalse(SubdoelType.objects.exists())
+
+    def test_create_subdoeltype_with_facet_without_urn(self):
+        url = reverse("plannen:subdoeltype-list")
+        data = {**self.data, "facetten": [{}]}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "facetten.0.urn")
+        self.assertEqual(error["code"], "required")
+        self.assertFalse(SubdoelType.objects.exists())
+
+    def test_create_subdoeltype_with_flat_facetten_list_is_rejected(self):
+        url = reverse("plannen:subdoeltype-list")
+        data = {**self.data, "facetten": [self.FACET_URN_1]}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "facetten.0.nonFieldErrors")
+        self.assertEqual(error["code"], "invalid")
+        self.assertFalse(SubdoelType.objects.exists())
+
+    def test_partial_update_facetten(self):
+        subdoeltype = SubdoelTypeFactory.create(facetten=[{"urn": self.FACET_URN_1}])
 
         url = reverse("plannen:subdoeltype-detail", kwargs={"uuid": subdoeltype.uuid})
         response = self.client.patch(
-            url,
-            {"configuratieUuids": [str(nieuwe_configuratie.uuid)]},
-            format="json",
+            url, {"facetten": [{"urn": self.FACET_URN_2}]}, format="json"
         )
 
         self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
         subdoeltype.refresh_from_db()
-        self.assertEqual(list(subdoeltype.configuraties.all()), [nieuwe_configuratie])
+        self.assertEqual(subdoeltype.facetten, [{"urn": self.FACET_URN_2}])
+
+    def test_partial_update_facetten_to_empty_list(self):
+        subdoeltype = SubdoelTypeFactory.create(facetten=[{"urn": self.FACET_URN_1}])
+
+        url = reverse("plannen:subdoeltype-detail", kwargs={"uuid": subdoeltype.uuid})
+        response = self.client.patch(url, {"facetten": []}, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        subdoeltype.refresh_from_db()
+        self.assertEqual(subdoeltype.facetten, [])
+
+    def test_partial_update_without_facetten_keeps_them(self):
+        subdoeltype = SubdoelTypeFactory.create(facetten=[{"urn": self.FACET_URN_1}])
+
+        url = reverse("plannen:subdoeltype-detail", kwargs={"uuid": subdoeltype.uuid})
+        response = self.client.patch(url, {"naam": "Andere naam"}, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        subdoeltype.refresh_from_db()
+        self.assertEqual(subdoeltype.facetten, [{"urn": self.FACET_URN_1}])
+
+    def test_partial_update_with_duplicate_facetten(self):
+        subdoeltype = SubdoelTypeFactory.create(facetten=[{"urn": self.FACET_URN_1}])
+
+        url = reverse("plannen:subdoeltype-detail", kwargs={"uuid": subdoeltype.uuid})
+        response = self.client.patch(
+            url,
+            {"facetten": [{"urn": self.FACET_URN_2}, {"urn": self.FACET_URN_2}]},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "facetten")
+        self.assertEqual(error["reason"], self.FACET_DUBBEL_ERROR)
+        subdoeltype.refresh_from_db()
+        self.assertEqual(subdoeltype.facetten, [{"urn": self.FACET_URN_1}])
 
     def test_delete_subdoeltype(self):
         subdoeltype = SubdoelTypeFactory.create()

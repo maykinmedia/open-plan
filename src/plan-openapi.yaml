@@ -445,7 +445,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Doel'
+              $ref: '#/components/schemas/DoelUpdate'
         required: true
       security:
       - tokenAuth: []
@@ -460,10 +460,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Doel'
+                $ref: '#/components/schemas/DoelUpdate'
             application/problem+json:
               schema:
-                $ref: '#/components/schemas/Doel'
+                $ref: '#/components/schemas/DoelUpdate'
           description: ''
     patch:
       operationId: doel_partial_update
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedDoel'
+              $ref: '#/components/schemas/PatchedDoelUpdate'
       security:
       - tokenAuth: []
       responses:
@@ -497,10 +497,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Doel'
+                $ref: '#/components/schemas/DoelUpdate'
             application/problem+json:
               schema:
-                $ref: '#/components/schemas/Doel'
+                $ref: '#/components/schemas/DoelUpdate'
           description: ''
     delete:
       operationId: doel_destroy
@@ -3186,6 +3186,111 @@ components:
       - configuraties
       - naam
       - uuid
+    DoelUpdate:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        positie:
+          allOf:
+          - $ref: '#/components/schemas/NestedPositie'
+          readOnly: true
+        positieUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          description: UUID van de positie.
+        doeltype:
+          allOf:
+          - $ref: '#/components/schemas/NestedDoelType'
+          readOnly: true
+        doeltypeUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          description: UUID van de gekoppelde doeltype.
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Doelstatus'
+          description: |-
+            Status van het doel.
+
+            * `gepland` - Gepland
+            * `gestart` - Gestart
+            * `behaald` - Behaald
+            * `afgebroken` - Afgebroken
+        naam:
+          type: string
+          description: Naam van het doel.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: omschrijving van het doel.
+        notitieIntern:
+          type: string
+          description: Notitie intern.
+          maxLength: 1000
+        notitieExtern:
+          type: string
+          description: Notitie extern.
+          maxLength: 1000
+        startdatum:
+          type: string
+          format: date
+          nullable: true
+          description: Startdatum van het doel.
+        einddatum:
+          type: string
+          format: date
+          nullable: true
+          description: Einddatum van het doel.
+        beoogdeStartdatum:
+          type: string
+          format: date
+          nullable: true
+          description: Beoogde startdatum van het doel.
+        beoogdeEinddatum:
+          type: string
+          format: date
+          nullable: true
+          description: Beoogde einddatum van het doel.
+        gewijzigdOp:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Datum en tijd waarop het doel voor het laatst is gewijzigd.
+        voortgang:
+          type: string
+          format: uuid
+          description: Voortgang van het doel.
+          nullable: true
+        redenWijziging:
+          allOf:
+          - $ref: '#/components/schemas/RedenWijzigingEnum'
+          description: |-
+            Reden waarom het gewijzigd is.
+
+            * `registreren` - Registreren
+            * `wijzigen` - Wijzigen
+            * `corrigeren` - Corrigeren
+            * `herzien` - Herzien
+            * `ongedaan_maken` - Ongedaan maken
+            * `vernietigen` - Vernietigen
+            * `overbrengen_depot` - Overbrengen depot
+        toelichtingReden:
+          type: string
+          description: Toelichting reden wijziging van het doel.
+          maxLength: 1000
+      required:
+      - doeltype
+      - gewijzigdOp
+      - naam
+      - positie
+      - positieUuid
+      - uuid
     Doelstatus:
       enum:
       - gepland
@@ -4281,7 +4386,48 @@ components:
 
             * `actief` - Actief
             * `niet_actief` - Niet actief
-    PatchedDoel:
+    PatchedDoelType:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        configuraties:
+          type: array
+          items:
+            $ref: '#/components/schemas/NestedConfiguratie'
+          readOnly: true
+        naam:
+          type: string
+          description: Naam van het doeltype.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van het doeltype.
+          maxLength: 1000
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Typestatus'
+          description: |-
+            Status van het doeltype.
+
+            * `actief` - Actief
+            * `niet_actief` - Niet actief
+        gewenstResultaat:
+          type: string
+          description: Gewenst resultaat van het doeltype.
+          maxLength: 1000
+        toelichtingInwoner:
+          type: string
+          description: Toelichting inwoner van het doeltype.
+          maxLength: 1000
+        toelichtingMedewerker:
+          type: string
+          description: Toelichting medewerker van het doeltype.
+          maxLength: 1000
+    PatchedDoelUpdate:
       type: object
       properties:
         uuid:
@@ -4378,47 +4524,6 @@ components:
         toelichtingReden:
           type: string
           description: Toelichting reden wijziging van het doel.
-          maxLength: 1000
-    PatchedDoelType:
-      type: object
-      properties:
-        uuid:
-          type: string
-          format: uuid
-          readOnly: true
-          description: Unieke resource identifier (UUID4).
-        configuraties:
-          type: array
-          items:
-            $ref: '#/components/schemas/NestedConfiguratie'
-          readOnly: true
-        naam:
-          type: string
-          description: Naam van het doeltype.
-          maxLength: 255
-        omschrijving:
-          type: string
-          description: Omschrijving van het doeltype.
-          maxLength: 1000
-        status:
-          allOf:
-          - $ref: '#/components/schemas/Typestatus'
-          description: |-
-            Status van het doeltype.
-
-            * `actief` - Actief
-            * `niet_actief` - Niet actief
-        gewenstResultaat:
-          type: string
-          description: Gewenst resultaat van het doeltype.
-          maxLength: 1000
-        toelichtingInwoner:
-          type: string
-          description: Toelichting inwoner van het doeltype.
-          maxLength: 1000
-        toelichtingMedewerker:
-          type: string
-          description: Toelichting medewerker van het doeltype.
           maxLength: 1000
     PatchedDomein:
       type: object

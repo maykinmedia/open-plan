@@ -16,6 +16,7 @@ from openplan.plannen.models.factories.evaluatie import (
 from openplan.plannen.models.factories.positie import PositieFactory
 from openplan.plannen.models.factories.positietype import PositieTypeFactory
 from openplan.plannen.models.factories.subdoel import SubdoelFactory
+from openplan.plannen.models.factories.subdoeltype import SubdoelTypeFactory
 
 from ...models import Doel, DoelType, Evaluatie, Evaluatietype, Positie, PositieType
 from .api_testcase import APITestCase
@@ -73,6 +74,18 @@ class ListQueryCountTests(APITestCase):
             doeltype.configuraties.add(configuratie)
 
         self.assert_no_query_per_row("doeltype", add_doeltype)
+
+    def test_subdoel_list(self) -> None:
+        self.assert_no_query_per_row("subdoel", SubdoelFactory.create)
+
+    def test_subdoeltype_list(self) -> None:
+        configuratie = ConfiguratieFactory.create()
+
+        def add_subdoeltype() -> None:
+            subdoeltype = SubdoelTypeFactory.create()
+            subdoeltype.configuraties.add(configuratie)
+
+        self.assert_no_query_per_row("subdoeltype", add_subdoeltype)
 
     def test_evaluatie_list(self) -> None:
         positie = PositieFactory.create()

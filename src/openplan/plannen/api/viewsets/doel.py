@@ -13,7 +13,7 @@ from ...metrics import (
     doelen_update_counter,
 )
 from ..filtersets.doel import DoelFilter
-from ..serializers.doel import DoelSerializer
+from ..serializers.doel import DoelSerializer, DoelUpdateSerializer
 
 logger = structlog.stdlib.get_logger(__name__)
 
@@ -53,6 +53,11 @@ class DoelViewSet(viewsets.ModelViewSet):
     filterset_class = DoelFilter
     lookup_field = "uuid"
     permission_classes = (IsAuthenticated,)
+
+    def get_serializer_class(self):
+        if self.action in ("update", "partial_update"):
+            return DoelUpdateSerializer
+        return super().get_serializer_class()
 
     @transaction.atomic
     def perform_create(self, serializer):
