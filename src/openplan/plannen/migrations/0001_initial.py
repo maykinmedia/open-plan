@@ -95,6 +95,7 @@ class Migration(migrations.Migration):
                 ('gewenst_resultaat', models.TextField(blank=True, help_text='Gewenst resultaat van het subdoeltype.', max_length=1000)),
                 ('toelichting_inwoner', models.TextField(blank=True, help_text='Toelichting inwoner van het subdoeltype.', max_length=1000)),
                 ('toelichting_medewerker', models.TextField(blank=True, help_text='Toelichting medewerker van het subdoeltype.', max_length=1000)),
+                ('facetten', models.JSONField(blank=True, default=list, help_text="Lijst met URN's naar facetten.", verbose_name='facetten')),
             ],
             options={
                 'verbose_name': 'Subdoeltype',
@@ -282,14 +283,8 @@ class Migration(migrations.Migration):
             name='SubdoeltypeConfiguratie',
             fields=[
                 ('uuid', models.UUIDField(default=uuid.uuid4, editable=False, help_text='Unieke resource identifier (UUID4).', primary_key=True, serialize=False)),
-                ('naam', models.CharField(help_text='Naam van het subdoeltype.', max_length=255, unique=True)),
-                ('omschrijving', models.TextField(blank=True, help_text='Omschrijving van het subdoeltype.', max_length=1000)),
-                ('status', models.CharField(choices=[('actief', 'Actief'), ('niet_actief', 'Niet actief')], default='actief', help_text='Status van het subdoeltype.', max_length=20)),
-                ('gewenst_resultaat', models.TextField(blank=True, help_text='Gewenst resultaat van het subdoeltype.', max_length=1000)),
-                ('toelichting_inwoner', models.TextField(blank=True, help_text='Toelichting inwoner van het subdoeltype.', max_length=1000)),
-                ('toelichting_medewerker', models.TextField(blank=True, help_text='Toelichting medewerker van het subdoeltype.', max_length=1000)),
-                ('facetten', models.JSONField(blank=True, default=list, help_text="Lijst met URN's naar facetten.", verbose_name='facetten')),
-                ('configuraties', models.ManyToManyField(blank=True, help_text='Configuraties gekoppeld aan dit subdoeltype.', related_name='subdoeltypen', to='plannen.configuratie')),
+                ('doeltype_configuratie', models.ForeignKey(help_text='De doeltype-koppeling.', on_delete=django.db.models.deletion.CASCADE, related_name='subdoeltype_koppelingen', to='plannen.doeltypeconfiguratie')),
+                ('subdoeltype', models.ForeignKey(help_text='Het subdoeltype.', on_delete=django.db.models.deletion.PROTECT, related_name='sjabloon_koppelingen', to='plannen.subdoeltype')),
             ],
             options={
                 'verbose_name': 'Subdoeltype-koppeling',

@@ -19,7 +19,6 @@ class PositietypeAPITests(APITestCase):
         self.configuratie = ConfiguratieFactory.create()
 
         self.data = {
-            "configuratieUuids": [str(self.configuratie.uuid)],
             "naam": "Test Positietype",
             "omschrijving": "Beschrijving test",
             "toelichtingInwoner": "Toelichting voor de inwoner",
@@ -35,40 +34,17 @@ class PositietypeAPITests(APITestCase):
         positietype = PositieType.objects.get(uuid=response.data["uuid"])
         self.assertEqual(positietype.naam, "Test Positietype")
         self.assertEqual(positietype.toelichting_inwoner, "Toelichting voor de inwoner")
-        self.assertEqual(list(positietype.configuraties.all()), [self.configuratie])
+        self.assertFalse(positietype.configuraties.exists())
 
-    def test_create_positietype_returns_nested_configuraties(self):
+    def test_create_positietype_negeert_configuratie_uuids(self):
         url = reverse("plannen:positietype-list")
-        response = self.client.post(url, self.data, format="json")
-
-        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-        data = response.json()
-        self.assertEqual(len(data["configuraties"]), 1)
-        self.assertEqual(data["configuraties"][0]["uuid"], str(self.configuratie.uuid))
-        self.assertNotIn("configuratieUuids", data)
-
-    def test_create_positietype_with_multiple_configuraties(self):
-        configuratie2 = ConfiguratieFactory.create()
-
-        url = reverse("plannen:positietype-list")
-        data = {
-            **self.data,
-            "configuratieUuids": [str(self.configuratie.uuid), str(configuratie2.uuid)],
-        }
+        data = {**self.data, "configuratieUuids": [str(self.configuratie.uuid)]}
         response = self.client.post(url, data, format="json")
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(response.json()["configuraties"], [])
         positietype = PositieType.objects.get(uuid=response.data["uuid"])
-        self.assertEqual(positietype.configuraties.count(), 2)
-
-    def test_create_positietype_unknown_configuratie(self):
-        url = reverse("plannen:positietype-list")
-        data = {**self.data, "configuratieUuids": [ONBEKENDE_UUID]}
-        response = self.client.post(url, data, format="json")
-
-        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertIsNotNone(get_validation_errors(response, "configuratieUuids"))
-        self.assertFalse(PositieType.objects.exists())
+        self.assertFalse(positietype.configuraties.exists())
 
     def test_create_positietype_with_doelpositie(self):
         doelpositie = PositieTypeFactory.create()
@@ -122,6 +98,19 @@ class PositietypeAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["uuid"], str(positietype.uuid))
 
+    def test_retrieve_positietype_returns_nested_configuraties(self):
+        positietype = PositieTypeFactory.create()
+        positietype.configuraties.set([self.configuratie])
+
+        url = reverse("plannen:positietype-detail", kwargs={"uuid": positietype.uuid})
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        data = response.json()
+        self.assertEqual(len(data["configuraties"]), 1)
+        self.assertEqual(data["configuraties"][0]["uuid"], str(self.configuratie.uuid))
+        self.assertNotIn("configuratieUuids", data)
+
     def test_retrieve_unknown_positietype(self):
         url = reverse("plannen:positietype-detail", kwargs={"uuid": ONBEKENDE_UUID})
         response = self.client.get(url)
@@ -129,6 +118,7 @@ class PositietypeAPITests(APITestCase):
 
     def test_update_positietype(self):
         positietype = PositieTypeFactory.create()
+        positietype.configuraties.set([self.configuratie])
         url = reverse("plannen:positietype-detail", kwargs={"uuid": positietype.uuid})
         data = {
             **self.data,
@@ -153,7 +143,7 @@ class PositietypeAPITests(APITestCase):
         positietype.refresh_from_db()
         self.assertEqual(positietype.naam, "Nieuwe naam")
 
-    def test_partial_update_replaces_configuraties(self):
+    def test_partial_update_negeert_configuratie_uuids(self):
         positietype = PositieTypeFactory.create()
         positietype.configuraties.set([self.configuratie])
         nieuwe_configuratie = ConfiguratieFactory.create()
@@ -167,7 +157,7 @@ class PositietypeAPITests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
         positietype.refresh_from_db()
-        self.assertEqual(list(positietype.configuraties.all()), [nieuwe_configuratie])
+        self.assertEqual(list(positietype.configuraties.all()), [self.configuratie])
 
     def test_partial_update_clear_doelpositie(self):
         doelpositie = PositieTypeFactory.create()
@@ -187,6 +177,16 @@ class PositietypeAPITests(APITestCase):
         response = self.client.delete(url)
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertFalse(PositieType.objects.filter(uuid=positietype.uuid).exists())
+
+    def test_delete_positietype_in_configuratie(self):
+        positietype = PositieTypeFactory.create()
+        positietype.configuraties.set([self.configuratie])
+
+        url = reverse("plannen:positietype-detail", kwargs={"uuid": positietype.uuid})
+        response = self.client.delete(url)
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertTrue(PositieType.objects.filter(uuid=positietype.uuid).exists())
 
     def test_authentication_required(self):
         client = APIClient()
