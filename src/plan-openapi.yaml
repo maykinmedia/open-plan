@@ -255,6 +255,42 @@ paths:
       summary: Alle doelen opvragen.
       parameters:
       - in: query
+        name: beoogdeEinddatum
+        schema:
+          type: string
+          format: date
+        description: Beoogde einddatum van het doel.
+      - in: query
+        name: beoogdeEinddatum__gte
+        schema:
+          type: string
+          format: date
+        description: Beoogde einddatum van het doel.
+      - in: query
+        name: beoogdeEinddatum__lte
+        schema:
+          type: string
+          format: date
+        description: Beoogde einddatum van het doel.
+      - in: query
+        name: beoogdeStartdatum
+        schema:
+          type: string
+          format: date
+        description: Beoogde startdatum van het doel.
+      - in: query
+        name: beoogdeStartdatum__gte
+        schema:
+          type: string
+          format: date
+        description: Beoogde startdatum van het doel.
+      - in: query
+        name: beoogdeStartdatum__lte
+        schema:
+          type: string
+          format: date
+        description: Beoogde startdatum van het doel.
+      - in: query
         name: einddatum
         schema:
           type: string
@@ -282,6 +318,11 @@ paths:
         schema:
           type: string
         description: Naam van het doel.
+      - in: query
+        name: omschrijving__icontains
+        schema:
+          type: string
+        description: omschrijving van het doel.
       - name: page
         required: false
         in: query
@@ -336,14 +377,11 @@ paths:
           * `behaald` - Behaald
           * `afgebroken` - Afgebroken
       - in: query
-        name: status__in
+        name: voortgang
         schema:
-          type: array
-          items:
-            type: string
-        description: Meerdere waarden kunnen gescheiden worden door komma's.
-        explode: false
-        style: form
+          type: string
+          format: uri
+        description: Voortgang van het doel.
       tags:
       - Doel
       security:

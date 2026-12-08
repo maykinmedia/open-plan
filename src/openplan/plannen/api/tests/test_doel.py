@@ -1,8 +1,7 @@
-from datetime import date, datetime
+from datetime import date
 from unittest.mock import MagicMock, patch
 
 from django.urls import reverse
-from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from rest_framework import status
@@ -403,70 +402,90 @@ class DoelAPITests(APITestCase):
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
 
-    def test_filter_naam_icontains(self):
+    def test_filter_naam(self):
         doel1 = DoelFactory(naam="taalcursus")
         DoelFactory(naam="Rijden")
 
         url = reverse("plannen:doel-list")
-        response = self.client.get(url, {"naam__icontains": "taal"})
 
-        self.assertEqual(response.status_code, 200)
+        with self.subTest("exact"):
+            response = self.client.get(url, {"naam": "taalcursus"})
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 1)
+            self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
+
+        with self.subTest("icontains"):
+            response = self.client.get(url, {"naam__icontains": "TAAL"})
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 1)
+            self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
+
+    def test_filter_omschrijving_icontains(self):
+        doel1 = DoelFactory(omschrijving="Leren fietsen in de stad")
+        DoelFactory(omschrijving="Iets anders")
+
+        url = reverse("plannen:doel-list")
+        response = self.client.get(url, {"omschrijving__icontains": "fietsen"})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
 
-    def test_startdatum_filter(self):
-        doel1 = DoelFactory(
-            startdatum=timezone.make_aware(datetime(2026, 1, 1)),
-        )
-        DoelFactory(
-            startdatum=timezone.make_aware(datetime(2026, 2, 1)),
-        )
-
+    def _assert_date_filter(self, field, start, eind):
+        """Shared exact/lte/gte checks for a date field filter."""
         url = reverse("plannen:doel-list")
+        first = DoelFactory(**start)
+        DoelFactory(**eind)
 
-        with self.subTest("exact"):
-            response = self.client.get(url, {"startdatum": "2026-01-01"})
+        with self.subTest(f"{field} exact"):
+            response = self.client.get(url, {field: start[field].isoformat()})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             self.assertEqual(response.data["count"], 1)
-            self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
+            self.assertEqual(response.data["results"][0]["uuid"], str(first.uuid))
 
-        with self.subTest("lte"):
-            response = self.client.get(url, {"startdatum__lte": "2026-01-31"})
+        with self.subTest(f"{field} lte"):
+            response = self.client.get(url, {f"{field}__lte": start[field].isoformat()})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             self.assertEqual(response.data["count"], 1)
 
-        with self.subTest("gte"):
-            response = self.client.get(url, {"startdatum__gte": "2026-02-01"})
+        with self.subTest(f"{field} gte"):
+            response = self.client.get(url, {f"{field}__gte": eind[field].isoformat()})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             self.assertEqual(response.data["count"], 1)
+
+    def test_startdatum_filter(self):
+        self._assert_date_filter(
+            "startdatum",
+            {"startdatum": date(2026, 1, 1)},
+            {"startdatum": date(2026, 2, 1)},
+        )
 
     def test_einddatum_filter(self):
-        doel1 = DoelFactory(
-            startdatum=timezone.make_aware(datetime(2026, 1, 1)),
-            einddatum=timezone.make_aware(datetime(2026, 1, 15)),
-        )
-        DoelFactory(
-            startdatum=timezone.make_aware(datetime(2026, 2, 1)),
-            einddatum=timezone.make_aware(datetime(2026, 2, 15)),
+        self._assert_date_filter(
+            "einddatum",
+            {"startdatum": date(2026, 1, 1), "einddatum": date(2026, 1, 15)},
+            {"startdatum": date(2026, 2, 1), "einddatum": date(2026, 2, 15)},
         )
 
-        url = reverse("plannen:doel-list")
+    def test_beoogde_startdatum_filter(self):
+        self._assert_date_filter(
+            "beoogde_startdatum",
+            {"beoogde_startdatum": date(2026, 1, 1)},
+            {"beoogde_startdatum": date(2026, 2, 1)},
+        )
 
-        with self.subTest("exact"):
-            response = self.client.get(url, {"einddatum": "2026-01-15"})
-            self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(response.data["count"], 1)
-            self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
-
-        with self.subTest("lte"):
-            response = self.client.get(url, {"einddatum__lte": "2026-01-31"})
-            self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(response.data["count"], 1)
-
-        with self.subTest("gte"):
-            response = self.client.get(url, {"einddatum__gte": "2026-02-01"})
-            self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(response.data["count"], 1)
+    def test_beoogde_einddatum_filter(self):
+        self._assert_date_filter(
+            "beoogde_einddatum",
+            {
+                "beoogde_startdatum": date(2026, 1, 1),
+                "beoogde_einddatum": date(2026, 1, 15),
+            },
+            {
+                "beoogde_startdatum": date(2026, 2, 1),
+                "beoogde_einddatum": date(2026, 2, 15),
+            },
+        )
 
     @patch.object(doelen_create_counter, "add", wraps=doelen_create_counter.add)
     def test_create_doel_increments_metric(self, mock_add: MagicMock):
