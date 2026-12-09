@@ -1,5 +1,6 @@
 from django.db import transaction
 from django.db.models import Prefetch
+from django.utils.translation import gettext_lazy as _
 
 import structlog
 from drf_spectacular.types import OpenApiTypes
@@ -22,13 +23,6 @@ from ..filtersets.configuratie import ConfiguratieFilter
 from ..serializers.configuratie import ConfiguratieSerializer, SjabloonSerializer
 
 logger = structlog.stdlib.get_logger(__name__)
-
-POSITIETYPE_PARAMETER = OpenApiParameter(
-    "positietype_uuid",
-    OpenApiTypes.UUID,
-    OpenApiParameter.PATH,
-    description="UUID van het positietype.",
-)
 
 
 @extend_schema(tags=["Configuratie"])
@@ -58,7 +52,7 @@ POSITIETYPE_PARAMETER = OpenApiParameter(
         description=(
             "Verwijder een specifieke configuratie, inclusief de inrichting "
             "(welke doeltypen en subdoeltypen bij welke positietypen horen). "
-            "Kan niet zolang er posities in deze configuratie vallen."
+            "De positietypen, doeltypen en subdoeltypen zelf blijven bestaan."
         ),
     ),
 )
@@ -104,7 +98,12 @@ class ConfiguratieViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
         ),
         responses=SjabloonSerializer(many=True),
     )
-    @action(detail=True, methods=["get"], url_path="positietypen")
+    @action(
+        detail=True,
+        methods=["get"],
+        url_path="positietypen",
+        filterset_class=None,
+    )
     def positietypen(self, request, uuid=None):
         configuratie = self.get_object()
         return Response(SjabloonSerializer(_sjablonen(configuratie), many=True).data)
@@ -112,7 +111,14 @@ class ConfiguratieViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
     @extend_schema(
         summary="Eén positietype in een configuratie opvragen.",
         description="Het positietype met zijn doeltypen en subdoeltypen.",
-        parameters=[POSITIETYPE_PARAMETER],
+        parameters=[
+            OpenApiParameter(
+                "positietype_uuid",
+                OpenApiTypes.UUID,
+                OpenApiParameter.PATH,
+                description=_("UUID van het positietype."),
+            )
+        ],
         responses=SjabloonSerializer,
     )
     @action(

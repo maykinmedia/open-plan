@@ -2,7 +2,7 @@ from django.utils.translation import gettext_lazy as _
 
 from rest_framework import serializers
 
-from openplan.plannen.api.serializers.configuratie import NestedConfiguratieSerializer
+from openplan.plannen.api.serializers.positietype import NestedConfiguratieSerializer
 from openplan.plannen.api.serializers.validators import UniqueURNsValidator
 from openplan.plannen.models import SubdoelType
 from openplan.utils.serializers import URNSerializer
