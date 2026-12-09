@@ -11,6 +11,7 @@ from openplan.plannen.enums.status import Doelstatus, Typestatus
 from openplan.plannen.models.factories.doel import DoelFactory
 from openplan.plannen.models.factories.subdoel import SubdoelFactory
 from openplan.plannen.models.factories.subdoeltype import SubdoelTypeFactory
+from openplan.plannen.models.factories.voortgang import VoortgangFactory
 
 from ...models.subdoel import Subdoel
 from .api_testcase import APITestCase
@@ -53,6 +54,29 @@ class SubdoelAPITests(APITestCase):
         self.assertEqual(subdoel.naam, "Test Subdoel")
         self.assertEqual(subdoel.doel, self.doel)
         self.assertEqual(subdoel.subdoeltype, self.subdoeltype)
+
+    def test_create_subdoel_dubbele_naam_zelfde_doel(self):
+        bestaand = SubdoelFactory.create(naam="Werk vinden")
+        url = reverse("plannen:subdoel-list")
+        data = {
+            "subdoeltypeUuid": str(bestaand.subdoeltype.uuid),
+            "doelUuid": str(bestaand.doel.uuid),
+            "naam": "Werk vinden",
+        }
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "nonFieldErrors")
+        self.assertEqual(error["code"], "unique")
+
+    def test_create_subdoel_zelfde_naam_ander_doel(self):
+        SubdoelFactory.create(doel=DoelFactory.create(), naam=self.data["naam"])
+
+        url = reverse("plannen:subdoel-list")
+        response = self.client.post(url, self.data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(Subdoel.objects.filter(naam=self.data["naam"]).count(), 2)
 
     def test_list_subdoelen(self):
         SubdoelFactory.create_batch(3, doel=self.doel)
@@ -215,36 +239,6 @@ class SubdoelAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.json()["doel"]["uuid"], str(self.doel.uuid))
 
-    def test_update_subdoel_without_doel(self):
-        subdoel = SubdoelFactory.create(doel=self.doel)
-        url = reverse("plannen:subdoel-detail", kwargs={"uuid": subdoel.uuid})
-        data = {
-            "naam": "Test update Subdoel",
-            "startdatum": str(date.today()),
-            "beoogde_startdatum": date.today().isoformat(),
-        }
-        response = self.client.put(url, data, format="json")
-
-        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        error = get_validation_errors(response, "doelUuid")
-        self.assertEqual(error["code"], "required")
-        subdoel.refresh_from_db()
-        self.assertEqual(subdoel.doel, self.doel)
-
-    def test_partial_update_doel(self):
-        subdoel = SubdoelFactory.create(doel=self.doel)
-        nieuw_doel = DoelFactory.create()
-
-        url = reverse("plannen:subdoel-detail", kwargs={"uuid": subdoel.uuid})
-        response = self.client.patch(
-            url, {"doelUuid": str(nieuw_doel.uuid)}, format="json"
-        )
-
-        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
-        self.assertEqual(response.json()["doel"]["uuid"], str(nieuw_doel.uuid))
-        subdoel.refresh_from_db()
-        self.assertEqual(subdoel.doel, nieuw_doel)
-
     def test_create_subdoel_with_valid_einddatums(self):
         url = reverse("plannen:subdoel-list")
         data = {
@@ -399,6 +393,29 @@ class SubdoelAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
         subdoel.refresh_from_db()
         self.assertEqual(subdoel.naam, "Volledige update")
+
+    def test_patch_doel_returns_400_and_does_not_write(self):
+        subdoel = SubdoelFactory.create(naam="Origineel")
+        original_doel = subdoel.doel
+
+        url = reverse("plannen:subdoel-detail", kwargs={"uuid": subdoel.uuid})
+        data = {
+            "doelUuid": str(DoelFactory.create().uuid),
+            "naam": "Gewijzigd",
+        }
+
+        response = self.client.patch(url, data, format="json")
+
+        self.assertEqual(
+            response.status_code, status.HTTP_400_BAD_REQUEST, response.json()
+        )
+        invalid_params = response.json()["invalidParams"]
+        self.assertEqual(len(invalid_params), 1)
+        self.assertEqual(invalid_params[0]["name"], "doelUuid")
+
+        subdoel.refresh_from_db()
+        self.assertEqual(subdoel.doel, original_doel)
+        self.assertEqual(subdoel.naam, "Origineel")
 
     def test_create_subdoel_with_producten(self):
         url = reverse("plannen:subdoel-list")
@@ -598,6 +615,21 @@ class SubdoelAPITests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["count"], 0)
+
+    def test_filter_voortgang_uuid(self):
+        voortgang = VoortgangFactory.create()
+        subdoel_met_voortgang = SubdoelFactory.create(voortgang=voortgang)
+        SubdoelFactory.create(voortgang=VoortgangFactory.create())
+        SubdoelFactory.create(voortgang=None)
+
+        url = reverse("plannen:subdoel-list")
+        response = self.client.get(url, {"voortgang__uuid": str(voortgang.uuid)})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(
+            response.data["results"][0]["uuid"], str(subdoel_met_voortgang.uuid)
+        )
 
     def _assert_date_filter(self, field, start, eind):
         """Shared exact/lte/gte checks for a date field filter."""

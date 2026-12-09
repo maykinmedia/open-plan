@@ -12,6 +12,7 @@ from openplan.plannen.enums.status import Doelstatus, Typestatus
 from openplan.plannen.models.factories.doel import DoelFactory
 from openplan.plannen.models.factories.doeltype import DoelTypeFactory
 from openplan.plannen.models.factories.positie import PositieFactory
+from openplan.plannen.models.factories.voortgang import VoortgangFactory
 
 from ...metrics import (
     doelen_create_counter,
@@ -54,6 +55,29 @@ class DoelAPITests(APITestCase):
 
         doel = Doel.objects.get(uuid=response.data["uuid"])
         self.assertEqual(doel.naam, "Test Doel")
+
+    def test_create_doel_dubbele_naam_zelfde_positie(self):
+        bestaand = DoelFactory.create(naam="Werk vinden")
+        url = reverse("plannen:doel-list")
+        data = {
+            "positieUuid": str(bestaand.positie.uuid),
+            "doeltypeUuid": str(bestaand.doeltype.uuid),
+            "naam": "Werk vinden",
+        }
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "nonFieldErrors")
+        self.assertEqual(error["code"], "unique")
+
+    def test_create_doel_zelfde_naam_andere_positie(self):
+        DoelFactory.create(positie=PositieFactory.create(), naam="Test Doel")
+
+        url = reverse("plannen:doel-list")
+        response = self.client.post(url, self.data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(Doel.objects.filter(naam="Test Doel").count(), 2)
 
     def test_list_doelens(self):
         DoelFactory.create_batch(3, positie=self.positie)
@@ -176,36 +200,6 @@ class DoelAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.json()["positie"]["uuid"], str(self.positie.uuid))
 
-    def test_update_doel_without_positie(self):
-        doel = DoelFactory.create(positie=self.positie)
-        url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
-        data = {
-            "naam": "Test update Doel",
-            "startdatum": str(date.today()),
-            "beoogde_startdatum": date.today().isoformat(),
-        }
-        response = self.client.put(url, data, format="json")
-
-        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        error = get_validation_errors(response, "positieUuid")
-        self.assertEqual(error["code"], "required")
-        doel.refresh_from_db()
-        self.assertEqual(doel.positie, self.positie)
-
-    def test_partial_update_positie(self):
-        doel = DoelFactory.create(positie=self.positie)
-        nieuwe_positie = PositieFactory.create()
-
-        url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
-        response = self.client.patch(
-            url, {"positieUuid": str(nieuwe_positie.uuid)}, format="json"
-        )
-
-        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
-        self.assertEqual(response.json()["positie"]["uuid"], str(nieuwe_positie.uuid))
-        doel.refresh_from_db()
-        self.assertEqual(doel.positie, nieuwe_positie)
-
     def test_create_doel_with_niet_actief_doeltype(self):
         doeltype = DoelTypeFactory.create(status=Typestatus.NIET_ACTIEF)
 
@@ -278,6 +272,29 @@ class DoelAPITests(APITestCase):
 
         doel.refresh_from_db()
         self.assertEqual(doel.doeltype, current_type)
+
+    def test_patch_positie_returns_400_and_does_not_write(self):
+        doel = DoelFactory.create(naam="Origineel")
+        original_positie = doel.positie
+
+        url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
+        data = {
+            "positieUuid": str(PositieFactory.create().uuid),
+            "naam": "Gewijzigd",
+        }
+
+        response = self.client.patch(url, data, format="json")
+
+        self.assertEqual(
+            response.status_code, status.HTTP_400_BAD_REQUEST, response.json()
+        )
+        invalid_params = response.json()["invalidParams"]
+        self.assertEqual(len(invalid_params), 1)
+        self.assertEqual(invalid_params[0]["name"], "positieUuid")
+
+        doel.refresh_from_db()
+        self.assertEqual(doel.positie, original_positie)
+        self.assertEqual(doel.naam, "Origineel")
 
     def test_create_doel_with_valid_einddatums(self):
         url = reverse("plannen:doel-list")
@@ -430,6 +447,21 @@ class DoelAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
+
+    def test_filter_voortgang_uuid(self):
+        voortgang = VoortgangFactory.create()
+        doel_met_voortgang = DoelFactory(voortgang=voortgang)
+        DoelFactory(voortgang=VoortgangFactory.create())
+        DoelFactory(voortgang=None)
+
+        url = reverse("plannen:doel-list")
+        response = self.client.get(url, {"voortgang__uuid": str(voortgang.uuid)})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(
+            response.data["results"][0]["uuid"], str(doel_met_voortgang.uuid)
+        )
 
     def _assert_date_filter(self, field, start, eind):
         """Shared exact/lte/gte checks for a date field filter."""

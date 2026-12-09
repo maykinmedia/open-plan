@@ -33,7 +33,6 @@ class Doel(models.Model):
     )
     naam = models.CharField(
         max_length=255,
-        unique=True,
         help_text=_("Naam van het doel."),
     )
     omschrijving = models.TextField(
@@ -106,6 +105,15 @@ class Doel(models.Model):
         verbose_name = _("Doel")
         verbose_name_plural = _("Doelen")
         ordering = ("-startdatum",)
+        constraints = [
+            models.UniqueConstraint(
+                fields=["positie", "naam"],
+                name="uniek_doel_naam_per_positie",
+                violation_error_message=_(
+                    "Deze positie heeft al een doel met deze naam."
+                ),
+            ),
+        ]
 
     def __str__(self):
         return self.naam
@@ -119,5 +127,10 @@ class Doel(models.Model):
             self,
             "doeltype",
             _("Het doeltype kan niet gewijzigd worden. Maak een nieuw doel aan."),
+        )
+        validate_immutable_field(
+            self,
+            "positie",
+            _("De positie kan niet gewijzigd worden. Maak een nieuw doel aan."),
         )
         validate_newly_linked_type_active(self, "doeltype")

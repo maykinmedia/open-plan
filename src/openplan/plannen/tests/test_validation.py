@@ -215,6 +215,15 @@ class SubDoelTests(TestCase):
         )
         subdoel.clean()
 
+    def test_clean_rejects_doel_change(self):
+        subdoel = SubdoelFactory.create()
+        subdoel.doel = DoelFactory.create()
+
+        with self.assertRaises(ValidationError) as cm:
+            subdoel.clean()
+
+        self.assertIn("doel", cm.exception.message_dict)
+
 
 class DoelModelTests(TestCase):
     def test_full_clean_rejects_doeltype_change(self):
@@ -225,6 +234,15 @@ class DoelModelTests(TestCase):
             doel.clean()
 
         self.assertIn("doeltype", cm.exception.message_dict)
+
+    def test_clean_rejects_positie_change(self):
+        doel = DoelFactory.create()
+        doel.positie = PositieFactory.create()
+
+        with self.assertRaises(ValidationError) as cm:
+            doel.clean()
+
+        self.assertIn("positie", cm.exception.message_dict)
 
     def test_full_clean_allows_other_changes(self):
         doel = DoelFactory.create()
@@ -258,6 +276,21 @@ class DoelModelTests(TestCase):
         doel.doeltype.save()
 
         doel.clean()
+
+    def test_naam_uniek_per_positie(self):
+        bestaand = DoelFactory.create(naam="Werk vinden")
+        doel = DoelFactory.build(
+            positie=bestaand.positie, doeltype=bestaand.doeltype, naam="Werk vinden"
+        )
+
+        with self.assertRaises(ValidationError):
+            doel.validate_constraints()
+
+    def test_zelfde_naam_bij_andere_positie_mag(self):
+        DoelFactory.create(naam="Werk vinden")
+        doel = DoelFactory.create(naam="Werk vinden")
+
+        doel.validate_constraints()
 
 
 class SubdoelModelTests(TestCase):
@@ -302,6 +335,21 @@ class SubdoelModelTests(TestCase):
         subdoel.subdoeltype.save()
 
         subdoel.clean()
+
+    def test_naam_uniek_per_doel(self):
+        bestaand = SubdoelFactory.create(naam="CV maken")
+        subdoel = SubdoelFactory.build(
+            doel=bestaand.doel, subdoeltype=bestaand.subdoeltype, naam="CV maken"
+        )
+
+        with self.assertRaises(ValidationError):
+            subdoel.validate_constraints()
+
+    def test_zelfde_naam_bij_ander_doel_mag(self):
+        SubdoelFactory.create(naam="CV maken")
+        subdoel = SubdoelFactory.create(naam="CV maken")
+
+        subdoel.validate_constraints()
 
 
 class EvaluatieModelTests(TestCase):

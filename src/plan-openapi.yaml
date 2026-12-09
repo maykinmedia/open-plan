@@ -377,11 +377,11 @@ paths:
           * `behaald` - Behaald
           * `afgebroken` - Afgebroken
       - in: query
-        name: voortgang
+        name: voortgang__uuid
         schema:
           type: string
-          format: uri
-        description: Voortgang van het doel.
+          format: uuid
+        description: Unieke resource identifier (UUID4).
       tags:
       - Doel
       security:
@@ -1869,7 +1869,7 @@ paths:
         name: omschrijving__icontains
         schema:
           type: string
-        description: Omschrijving van de postitie.
+        description: Omschrijving van de positie.
       - name: page
         required: false
         in: query
@@ -2442,11 +2442,11 @@ paths:
           * `behaald` - Behaald
           * `afgebroken` - Afgebroken
       - in: query
-        name: voortgang
+        name: voortgang__uuid
         schema:
           type: string
-          format: uri
-        description: Voortgang van het subdoel.
+          format: uuid
+        description: Unieke resource identifier (UUID4).
       tags:
       - Subdoel
       security:
@@ -3377,7 +3377,6 @@ components:
       - gewijzigdOp
       - naam
       - positie
-      - positieUuid
       - uuid
     Doelstatus:
       enum:
@@ -3918,7 +3917,7 @@ components:
           maxLength: 255
         omschrijving:
           type: string
-          description: Omschrijving van de postitie.
+          description: Omschrijving van de positie.
           maxLength: 1000
         gewijzigdOp:
           type: string
@@ -4917,7 +4916,7 @@ components:
           maxLength: 255
         omschrijving:
           type: string
-          description: Omschrijving van de postitie.
+          description: Omschrijving van de positie.
           maxLength: 1000
         gewijzigdOp:
           type: string
@@ -5342,7 +5341,7 @@ components:
           maxLength: 255
         omschrijving:
           type: string
-          description: Omschrijving van de postitie.
+          description: Omschrijving van de positie.
           maxLength: 1000
         gewijzigdOp:
           type: string
@@ -5411,7 +5410,7 @@ components:
           maxLength: 255
         omschrijving:
           type: string
-          description: Omschrijving van de postitie.
+          description: Omschrijving van de positie.
           maxLength: 1000
         gewijzigdOp:
           type: string
@@ -5739,7 +5738,6 @@ components:
           maxLength: 1000
       required:
       - doel
-      - doelUuid
       - gewijzigdOp
       - naam
       - subdoeltype

@@ -1,6 +1,7 @@
 from django.utils.translation import gettext_lazy as _
 
 from rest_framework import serializers
+from rest_framework.validators import UniqueTogetherValidator
 
 from openplan.plannen.models import Doel, Subdoel, SubdoelType
 from openplan.utils.fields import UUIDRelatedField
@@ -73,6 +74,9 @@ class SubdoelSerializer(serializers.ModelSerializer):
         write_only=True,
         source="doel",
         help_text=_("UUID van het doel."),
+        validators=[
+            IsImmutableValidator(),
+        ],
     )
 
     producten = URNSerializer(
@@ -115,6 +119,11 @@ class SubdoelSerializer(serializers.ModelSerializer):
             StartBeforeEndValidator("startdatum", "einddatum"),
             StartBeforeEndValidator("beoogde_startdatum", "beoogde_einddatum"),
             UniqueURNsValidator("producten"),
+            UniqueTogetherValidator(
+                queryset=Subdoel.objects.all(),
+                fields=["doel_uuid", "naam"],
+                message=_("Dit doel heeft al een subdoel met deze naam."),
+            ),
         ]
 
 
@@ -122,4 +131,5 @@ class SubdoelUpdateSerializer(SubdoelSerializer):
     def get_fields(self):
         fields = super().get_fields()
         fields["subdoeltype_uuid"].required = False
+        fields["doel_uuid"].required = False
         return fields

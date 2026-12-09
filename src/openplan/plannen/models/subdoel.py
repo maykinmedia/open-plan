@@ -35,7 +35,6 @@ class Subdoel(models.Model):
     )
     naam = models.CharField(
         max_length=255,
-        unique=True,
         help_text=_("Naam van het subdoel."),
     )
     omschrijving = models.TextField(
@@ -115,6 +114,15 @@ class Subdoel(models.Model):
         verbose_name = _("Subdoel")
         verbose_name_plural = _("Subdoelen")
         ordering = ("-startdatum",)
+        constraints = [
+            models.UniqueConstraint(
+                fields=["doel", "naam"],
+                name="uniek_subdoel_naam_per_doel",
+                violation_error_message=_(
+                    "Dit doel heeft al een subdoel met deze naam."
+                ),
+            ),
+        ]
 
     def __str__(self):
         return self.naam
@@ -128,6 +136,11 @@ class Subdoel(models.Model):
             self,
             "subdoeltype",
             _("Het subdoeltype kan niet gewijzigd worden. Maak een nieuw subdoel aan."),
+        )
+        validate_immutable_field(
+            self,
+            "doel",
+            _("Het doel kan niet gewijzigd worden. Maak een nieuw subdoel aan."),
         )
         validate_jsonschema(
             instance=self.producten,

@@ -20,7 +20,7 @@ class SubdoelFilter(FilterSet):
         fields = {
             "doel__uuid": ["exact"],
             "status": ["exact"],
-            "voortgang": ["exact"],
+            "voortgang__uuid": ["exact"],
             "naam": ["exact", "icontains"],
             "omschrijving": ["icontains"],
             "startdatum": ["exact", "gte", "lte"],
