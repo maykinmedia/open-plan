@@ -53,12 +53,12 @@ class PositietypeSerializer(serializers.ModelSerializer):
         ),
     )
 
-    configuraties = NestedConfiguratieSerializer(
+    configuraties = UUIDRelatedField(
         many=True,
         read_only=True,
         help_text=_(
-            "Configuraties waarin dit positietype zit. Wordt ingericht in de "
-            "beheeromgeving (admin)."
+            "UUID's van de configuraties waarin dit positietype zit. Wordt "
+            "ingericht in de beheeromgeving (admin)."
         ),
     )
 

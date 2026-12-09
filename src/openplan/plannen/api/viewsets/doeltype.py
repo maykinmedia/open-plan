@@ -1,12 +1,14 @@
 from django.db import transaction
+from django.db.models import Prefetch
 
 import structlog
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
 
-from openplan.plannen.api.filtersets.doeltype import DoeltypeFilter
+from openplan.plannen.api.filtersets.doeltype import DoelTypeFilter
 from openplan.plannen.models.doeltype import DoelType
+from openplan.plannen.models.koppelingen import DoeltypeConfiguratie
 from openplan.utils.mixins import ProtectedDestroyMixin
 
 from ...metrics import (
@@ -47,9 +49,21 @@ logger = structlog.stdlib.get_logger(__name__)
     ),
 )
 class DoelTypeViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
-    queryset = DoelType.objects.prefetch_related("configuraties").order_by("naam")
+    queryset = DoelType.objects.prefetch_related(
+        Prefetch(
+            "sjabloon_koppelingen",
+            queryset=DoeltypeConfiguratie.objects.select_related(
+                "positietype_configuratie__configuratie",
+                "positietype_configuratie__positietype",
+            ).order_by(
+                "positietype_configuratie__configuratie__naam",
+                "positietype_configuratie__positietype__naam",
+            ),
+        ),
+    ).order_by("naam")
     serializer_class = DoelTypeSerializer
-    filterset_class = DoeltypeFilter
+    # TODO: Do same for subdoeltype when api is merged
+    filterset_class = DoelTypeFilter
     lookup_field = "uuid"
     permission_classes = (IsAuthenticated,)
 

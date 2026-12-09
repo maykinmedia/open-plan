@@ -161,7 +161,7 @@ class ConfiguratieAPITests(APITestCase):
         url = reverse("plannen:configuratie-list")
         response = self.client.get(
             url,
-            {"domein__uuid": str(self.domein.uuid)},
+            {"domein": str(self.domein.uuid)},
         )
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
