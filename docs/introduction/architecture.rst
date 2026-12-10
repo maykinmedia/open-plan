@@ -9,11 +9,11 @@ stability and to guarantee data integrity.
 
 An overview of the information model can be seen in the image below:
 
-.. .. image:: assets/informatiemodel-diagram.png
-..     :width: 100%
-..     :alt: Open Plan informatiemodel
-
 Overview
 --------
+
+ .. image:: assets/open-plan-sim.png
+     :width: 100%
+     :alt: Open Plan informatiemodel
 
 .. _Common Ground: https://commonground.nl/
