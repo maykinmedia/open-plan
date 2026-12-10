@@ -4,6 +4,9 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
 from openplan.plannen.api.serializers.configuratie import NestedConfiguratieSerializer
+from openplan.plannen.api.serializers.validators import (
+    ConfiguratiesZelfdeDomeinValidator,
+)
 from openplan.plannen.models import Configuratie, PositieType
 from openplan.plannen.models.validators import validate_doelpositie_chain
 from openplan.utils.fields import UUIDRelatedField
@@ -71,6 +74,7 @@ class PositietypeSerializer(serializers.ModelSerializer):
         extra_kwargs = {
             "uuid": {"read_only": True},
         }
+        validators = [ConfiguratiesZelfdeDomeinValidator()]
 
     def validate_doelpositie(
         self, doelpositie: PositieType | None
