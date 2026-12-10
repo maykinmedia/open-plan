@@ -13,6 +13,7 @@ from openplan.plannen.enums.status import Doelstatus
 from openplan.plannen.models.factories.doel import DoelFactory
 from openplan.plannen.models.factories.doeltype import DoelTypeFactory
 from openplan.plannen.models.factories.positie import PositieFactory
+from openplan.plannen.models.factories.voortgang import VoortgangFactory
 
 from ...metrics import (
     doelen_create_counter,
@@ -206,6 +207,90 @@ class DoelAPITests(APITestCase):
         doel.refresh_from_db()
         self.assertEqual(doel.positie, nieuwe_positie)
 
+    def test_create_doel_with_voortgang_returns_nested_voortgang(self):
+        voortgang = VoortgangFactory.create()
+
+        url = reverse("plannen:doel-list")
+        data = {**self.data, "voortgangUuid": str(voortgang.uuid)}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        data = response.json()
+        self.assertEqual(data["voortgang"]["uuid"], str(voortgang.uuid))
+        self.assertEqual(data["voortgang"]["naam"], voortgang.naam)
+        self.assertEqual(data["voortgang"]["omschrijving"], voortgang.omschrijving)
+        self.assertNotIn("voortgangUuid", data)
+
+        doel = Doel.objects.get(uuid=data["uuid"])
+        self.assertEqual(doel.voortgang, voortgang)
+
+    def test_create_doel_unknown_voortgang(self):
+        url = reverse("plannen:doel-list")
+        data = {
+            **self.data,
+            "voortgangUuid": "00000000-0000-4000-8000-000000000000",
+        }
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "voortgangUuid")
+        self.assertEqual(error["code"], "does_not_exist")
+        self.assertFalse(Doel.objects.exists())
+
+    def test_retrieve_doel_includes_voortgang(self):
+        voortgang = VoortgangFactory.create()
+        doel = DoelFactory.create(voortgang=voortgang)
+
+        url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["voortgang"]["uuid"], str(voortgang.uuid))
+
+    def test_partial_update_voortgang(self):
+        doel = DoelFactory.create(voortgang=VoortgangFactory.create())
+        nieuwe_voortgang = VoortgangFactory.create()
+
+        url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
+        response = self.client.patch(
+            url, {"voortgangUuid": str(nieuwe_voortgang.uuid)}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        self.assertEqual(
+            response.json()["voortgang"]["uuid"], str(nieuwe_voortgang.uuid)
+        )
+        doel.refresh_from_db()
+        self.assertEqual(doel.voortgang, nieuwe_voortgang)
+
+    def test_partial_update_voortgang_to_null(self):
+        doel = DoelFactory.create(voortgang=VoortgangFactory.create())
+
+        url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
+        response = self.client.patch(url, {"voortgangUuid": None}, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        self.assertIsNone(response.json()["voortgang"])
+        doel.refresh_from_db()
+        self.assertIsNone(doel.voortgang)
+
+    def test_update_doel_without_voortgang_keeps_voortgang(self):
+        voortgang = VoortgangFactory.create()
+        doel = DoelFactory.create(positie=self.positie, voortgang=voortgang)
+
+        url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
+        data = {
+            "positieUuid": str(self.positie.uuid),
+            "naam": "Test update Doel",
+            "startdatum": str(date.today()),
+            "beoogde_startdatum": date.today().isoformat(),
+        }
+        response = self.client.put(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        doel.refresh_from_db()
+        self.assertEqual(doel.voortgang, voortgang)
+
     def test_create_doel_with_valid_einddatums(self):
         url = reverse("plannen:doel-list")
         data = {
@@ -339,6 +424,20 @@ class DoelAPITests(APITestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
+
+    def test_filter_voortgang_uuid(self):
+        voortgang = VoortgangFactory.create()
+        doel_with_voortgang = DoelFactory(voortgang=voortgang)
+        DoelFactory(voortgang=VoortgangFactory.create())
+
+        url = reverse("plannen:doel-list")
+        response = self.client.get(url, {"voortgang__uuid": str(voortgang.uuid)})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(
+            response.data["results"][0]["uuid"], str(doel_with_voortgang.uuid)
+        )
 
     def test_startdatum_filter(self):
         doel1 = DoelFactory(
