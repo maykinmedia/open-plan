@@ -1,11 +1,15 @@
 import uuid
 
-from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from ..enums.status import RedenWijziging
-from .validators import nummer_validatie, validate_immutable_field
+from .validators import (
+    bepaal_domein_id,
+    nummer_validatie,
+    validate_een_positie_per_domein,
+    validate_immutable_field,
+)
 
 
 class Positie(models.Model):
@@ -31,7 +35,8 @@ class Positie(models.Model):
         "plannen.Domein",
         on_delete=models.PROTECT,
         related_name="+",
-        help_text=_("Het domein van de positie."),
+        editable=False,
+        help_text=_("Het domein van de positie; volgt uit het positietype."),
     )
     algoritme = models.CharField(
         max_length=20,
@@ -89,8 +94,6 @@ class Positie(models.Model):
 
     def clean(self):
         super().clean()
-        if not self.positietype_id:
-            return
 
         validate_immutable_field(
             self,
@@ -98,36 +101,12 @@ class Positie(models.Model):
             _("Het subject kan niet worden gewijzigd. Maak een nieuwe positie aan."),
         )
 
-        validate_immutable_field(
-            self, "domein", _("Het domein van een positie kan niet veranderen.")
-        )
-        self._controleer_domein()
-        self._controleer_een_positie_per_domein()
-
-    def _controleer_domein(self):
-        domein_id = self.positietype.configuraties.values_list(
-            "domein_id", flat=True
-        ).first()
-
-        if domein_id is None:
+        if not self.positietype_id:
             return
 
-        if domein_id != self.domein_id:
-            raise ValidationError(
-                {
-                    "domein": _(
-                        "Het domein van de positie moet gelijk zijn aan het domein "
-                        "van de configuratie van het positietype."
-                    )
-                }
-            )
+        self.domein_id = bepaal_domein_id(
+            self.positietype,
+            huidig_domein_id=None if self._state.adding else self.domein_id,
+        )
 
-    def _controleer_een_positie_per_domein(self):
-        if (
-            Positie.objects.filter(subject_id=self.subject_id, domein_id=self.domein_id)
-            .exclude(pk=self.pk)
-            .exists()
-        ):
-            raise ValidationError(
-                {"subject": _("Dit subject heeft al een positie in dit domein.")}
-            )
+        validate_een_positie_per_domein(self.subject_id, self.domein_id, self.pk)

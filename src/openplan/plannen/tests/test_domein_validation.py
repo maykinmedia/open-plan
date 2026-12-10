@@ -32,7 +32,46 @@ class PositieDomeinTests(TestCase):
 
         cls.subject = SubjectFactory(plan=PlanFactory.create())
 
-    def test_second_positie_in_same_domein_fail(self):
+    def test_domein_is_derived_from_positietype(self):
+        positie = PositieFactory.build(
+            subject=self.subject,
+            positietype=self.werk_type_a,
+            domein=self.inkomen,
+        )
+
+        positie.clean()
+
+        self.assertEqual(positie.domein_id, self.werk.pk)
+
+    def test_positietype_without_configuratie_fails(self):
+        positietype = PositieTypeFactory(naam="Zonder configuratie", configuraties=[])
+        positie = PositieFactory.build(
+            subject=self.subject, positietype=positietype, domein=self.werk
+        )
+
+        with self.assertRaises(ValidationError) as cm:
+            positie.clean()
+
+        self.assertIn("positietype", cm.exception.message_dict)
+
+    def test_positietype_with_configuraties_in_two_domeinen_fails(self):
+        positietype = PositieTypeFactory(naam="Twee domeinen", configuraties=[])
+        positietype.configuraties.set(
+            [
+                ConfiguratieFactory(domein=self.werk),
+                ConfiguratieFactory(domein=self.inkomen),
+            ]
+        )
+        positie = PositieFactory.build(
+            subject=self.subject, positietype=positietype, domein=self.werk
+        )
+
+        with self.assertRaises(ValidationError) as cm:
+            positie.clean()
+
+        self.assertIn("positietype", cm.exception.message_dict)
+
+    def test_second_positie_in_same_domein_clean_fails(self):
         PositieFactory.create(subject=self.subject, positietype=self.werk_type_a)
         positie = PositieFactory.build(
             subject=self.subject, positietype=self.werk_type_b
@@ -43,18 +82,7 @@ class PositieDomeinTests(TestCase):
 
         self.assertIn("subject", cm.exception.message_dict)
 
-    def test_moving_positie_to_subject_with_positie_in_domein_fails(self):
-        PositieFactory.create(subject=self.subject, positietype=self.werk_type_a)
-        positie = PositieFactory.create(positietype=self.werk_type_b)
-
-        positie.subject = self.subject
-
-        with self.assertRaises(ValidationError) as cm:
-            positie.clean()
-
-        self.assertIn("subject", cm.exception.message_dict)
-
-    def test_second_positie_in_same_domein_fails(self):
+    def test_second_positie_in_same_domein_database_fails(self):
         PositieFactory.create(subject=self.subject, positietype=self.werk_type_a)
 
         with self.assertRaises(IntegrityError), transaction.atomic():
@@ -86,6 +114,16 @@ class PositieDomeinTests(TestCase):
 
         positie.clean()
 
+    def test_changing_subject_fails(self):
+        positie = PositieFactory.create(positietype=self.werk_type_a)
+
+        positie.subject = self.subject
+
+        with self.assertRaises(ValidationError) as cm:
+            positie.clean()
+
+        self.assertIn("subject", cm.exception.message_dict)
+
     def test_changing_positietype_within_same_domein_is_valid(self):
         positie = PositieFactory.create(
             subject=self.subject, positietype=self.werk_type_a
@@ -94,7 +132,7 @@ class PositieDomeinTests(TestCase):
         positie.positietype = self.werk_type_b
         positie.clean()
 
-        self.assertEqual(positie.domein, self.werk)
+        self.assertEqual(positie.domein_id, self.werk.pk)
 
     def test_changing_positietype_to_other_domein_fails(self):
         positie = PositieFactory.create(
@@ -106,39 +144,7 @@ class PositieDomeinTests(TestCase):
         with self.assertRaises(ValidationError) as cm:
             positie.clean()
 
-        self.assertIn("domein", cm.exception.message_dict)
-
-    def test_changing_domein_fails(self):
-        positie = PositieFactory.create(
-            subject=self.subject, positietype=self.werk_type_a
-        )
-
-        positie.domein = self.inkomen
-
-        with self.assertRaises(ValidationError) as cm:
-            positie.clean()
-
-        self.assertIn("domein", cm.exception.message_dict)
-
-    def test_new_positie_with_other_domein_than_positietype_fails(self):
-        positie = PositieFactory.build(
-            subject=self.subject,
-            positietype=self.werk_type_a,
-            domein=self.inkomen,
-        )
-
-        with self.assertRaises(ValidationError) as cm:
-            positie.clean()
-
-        self.assertIn("domein", cm.exception.message_dict)
-
-    def test_positietype_without_configuratie_allows_any_domein(self):
-        positietype = PositieTypeFactory(naam="Zonder configuratie", configuraties=[])
-        positie = PositieFactory.build(
-            subject=self.subject, positietype=positietype, domein=self.inkomen
-        )
-
-        positie.clean()
+        self.assertIn("positietype", cm.exception.message_dict)
 
 
 class ValidateConfiguratiesZelfdeDomeinTests(TestCase):
@@ -163,10 +169,21 @@ class ValidateConfiguratiesZelfdeDomeinTests(TestCase):
 
         validate_configuraties_zelfde_domein(positietype, [self.werk.pk, self.werk.pk])
 
-    def test_no_configuraties_is_valid(self):
+    def test_no_configuraties_without_posities_is_valid(self):
         positietype = PositieTypeFactory(configuraties=[])
 
         validate_configuraties_zelfde_domein(positietype, [])
+
+    def test_removing_all_configuraties_with_posities_fails(self):
+        positietype = PositieTypeFactory(
+            configuraties=[ConfiguratieFactory(domein=self.werk)]
+        )
+        PositieFactory.create(subject=self.subject, positietype=positietype)
+
+        with self.assertRaises(ValidationError) as cm:
+            validate_configuraties_zelfde_domein(positietype, [])
+
+        self.assertIn("configuraties", cm.exception.message_dict)
 
     def test_existing_posities_in_other_domein_fail(self):
         positietype = PositieTypeFactory(
@@ -186,12 +203,3 @@ class ValidateConfiguratiesZelfdeDomeinTests(TestCase):
         PositieFactory.create(subject=self.subject, positietype=positietype)
 
         validate_configuraties_zelfde_domein(positietype, [self.werk.pk])
-
-    def test_first_configuratie_must_match_existing_posities(self):
-        positietype = PositieTypeFactory(configuraties=[])
-        PositieFactory.create(
-            subject=self.subject, positietype=positietype, domein=self.werk
-        )
-
-        with self.assertRaises(ValidationError):
-            validate_configuraties_zelfde_domein(positietype, [self.inkomen.pk])
