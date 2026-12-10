@@ -80,13 +80,10 @@ class Positie(models.Model):
                     "Dit subject heeft al een positie met deze naam."
                 ),
             ),
-        ]
-
-        constraints = [
             models.UniqueConstraint(
                 fields=["subject", "domein"],
                 name="max_een_positie_per_subject_per_domein",
-            )
+            ),
         ]
 
     def __str__(self):
