@@ -11,6 +11,7 @@ class DoelFilter(FilterSet):
             "voortgang__uuid": ["exact"],
             "naam": ["exact", "icontains"],
             "omschrijving": ["icontains"],
+            "status": ["exact"],
             "startdatum": ["exact", "gte", "lte"],
             "einddatum": ["exact", "gte", "lte"],
             "beoogde_startdatum": ["exact", "gte", "lte"],

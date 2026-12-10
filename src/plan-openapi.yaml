@@ -3351,6 +3351,23 @@ components:
           format: uuid
           writeOnly: true
           description: UUID van de gekoppelde doeltype.
+        voortgang:
+          allOf:
+          - $ref: '#/components/schemas/Voortgang'
+          readOnly: true
+        voortgangUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          nullable: true
+          description: UUID van de voortgang.
+        naam:
+          type: string
+          description: Naam van het doel.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: omschrijving van het doel.
         status:
           allOf:
           - $ref: '#/components/schemas/Doelstatus'
@@ -3361,13 +3378,6 @@ components:
             * `gestart` - Gestart
             * `behaald` - Behaald
             * `afgebroken` - Afgebroken
-        naam:
-          type: string
-          description: Naam van het doel.
-          maxLength: 255
-        omschrijving:
-          type: string
-          description: omschrijving van het doel.
         notitieIntern:
           type: string
           description: Notitie intern.
@@ -3401,11 +3411,6 @@ components:
           format: date-time
           readOnly: true
           description: Datum en tijd waarop het doel voor het laatst is gewijzigd.
-        voortgang:
-          type: string
-          format: uuid
-          description: Voortgang van het doel.
-          nullable: true
         redenWijziging:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
@@ -3431,6 +3436,7 @@ components:
       - positie
       - positieUuid
       - uuid
+      - voortgang
     DoelType:
       type: object
       properties:
@@ -3502,6 +3508,23 @@ components:
           format: uuid
           writeOnly: true
           description: UUID van de gekoppelde doeltype.
+        voortgang:
+          allOf:
+          - $ref: '#/components/schemas/Voortgang'
+          readOnly: true
+        voortgangUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          nullable: true
+          description: UUID van de voortgang.
+        naam:
+          type: string
+          description: Naam van het doel.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: omschrijving van het doel.
         status:
           allOf:
           - $ref: '#/components/schemas/Doelstatus'
@@ -3512,13 +3535,6 @@ components:
             * `gestart` - Gestart
             * `behaald` - Behaald
             * `afgebroken` - Afgebroken
-        naam:
-          type: string
-          description: Naam van het doel.
-          maxLength: 255
-        omschrijving:
-          type: string
-          description: omschrijving van het doel.
         notitieIntern:
           type: string
           description: Notitie intern.
@@ -3552,11 +3568,6 @@ components:
           format: date-time
           readOnly: true
           description: Datum en tijd waarop het doel voor het laatst is gewijzigd.
-        voortgang:
-          type: string
-          format: uuid
-          description: Voortgang van het doel.
-          nullable: true
         redenWijziging:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
@@ -3580,6 +3591,7 @@ components:
       - naam
       - positie
       - uuid
+      - voortgang
     Doelstatus:
       enum:
       - gepland
@@ -4765,6 +4777,23 @@ components:
           format: uuid
           writeOnly: true
           description: UUID van de gekoppelde doeltype.
+        voortgang:
+          allOf:
+          - $ref: '#/components/schemas/Voortgang'
+          readOnly: true
+        voortgangUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          nullable: true
+          description: UUID van de voortgang.
+        naam:
+          type: string
+          description: Naam van het doel.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: omschrijving van het doel.
         status:
           allOf:
           - $ref: '#/components/schemas/Doelstatus'
@@ -4775,13 +4804,6 @@ components:
             * `gestart` - Gestart
             * `behaald` - Behaald
             * `afgebroken` - Afgebroken
-        naam:
-          type: string
-          description: Naam van het doel.
-          maxLength: 255
-        omschrijving:
-          type: string
-          description: omschrijving van het doel.
         notitieIntern:
           type: string
           description: Notitie intern.
@@ -4815,11 +4837,6 @@ components:
           format: date-time
           readOnly: true
           description: Datum en tijd waarop het doel voor het laatst is gewijzigd.
-        voortgang:
-          type: string
-          format: uuid
-          description: Voortgang van het doel.
-          nullable: true
         redenWijziging:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
@@ -5248,6 +5265,16 @@ components:
           format: uuid
           writeOnly: true
           description: UUID van het gekoppelde subdoeltype.
+        voortgang:
+          allOf:
+          - $ref: '#/components/schemas/Voortgang'
+          readOnly: true
+        voortgangUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          nullable: true
+          description: UUID van de voortgang.
         producten:
           type: array
           items:
@@ -5304,11 +5331,6 @@ components:
           format: date-time
           readOnly: true
           description: Datum en tijd waarop het subdoel voor het laatst is gewijzigd.
-        voortgang:
-          type: string
-          format: uuid
-          description: Voortgang van het subdoel.
-          nullable: true
         redenWijziging:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
@@ -5788,6 +5810,16 @@ components:
           format: uuid
           writeOnly: true
           description: UUID van het gekoppelde subdoeltype.
+        voortgang:
+          allOf:
+          - $ref: '#/components/schemas/Voortgang'
+          readOnly: true
+        voortgangUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          nullable: true
+          description: UUID van de voortgang.
         producten:
           type: array
           items:
@@ -5844,11 +5876,6 @@ components:
           format: date-time
           readOnly: true
           description: Datum en tijd waarop het subdoel voor het laatst is gewijzigd.
-        voortgang:
-          type: string
-          format: uuid
-          description: Voortgang van het subdoel.
-          nullable: true
         redenWijziging:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
@@ -5874,6 +5901,7 @@ components:
       - subdoeltype
       - subdoeltypeUuid
       - uuid
+      - voortgang
     SubdoelUpdate:
       type: object
       properties:
@@ -5900,6 +5928,16 @@ components:
           format: uuid
           writeOnly: true
           description: UUID van het gekoppelde subdoeltype.
+        voortgang:
+          allOf:
+          - $ref: '#/components/schemas/Voortgang'
+          readOnly: true
+        voortgangUuid:
+          type: string
+          format: uuid
+          writeOnly: true
+          nullable: true
+          description: UUID van de voortgang.
         producten:
           type: array
           items:
@@ -5956,11 +5994,6 @@ components:
           format: date-time
           readOnly: true
           description: Datum en tijd waarop het subdoel voor het laatst is gewijzigd.
-        voortgang:
-          type: string
-          format: uuid
-          description: Voortgang van het subdoel.
-          nullable: true
         redenWijziging:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
@@ -5984,6 +6017,7 @@ components:
       - naam
       - subdoeltype
       - uuid
+      - voortgang
     Subdoeltype:
       type: object
       properties:
