@@ -1,3 +1,10 @@
+.. _index:
+
+.. image:: https://raw.githubusercontent.com/maykinmedia/open-plan/refs/heads/main/.github/assets/open-plan-logo.svg
+   :height: 100px
+   :alt: Open Plan
+   :class: no-scaled-link product-logo
+
 Open Plan documentation
 =======================
 

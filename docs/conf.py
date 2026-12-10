@@ -31,7 +31,7 @@ django.setup()
 # -- Project information -----------------------------------------------------
 
 project = "Open Plan"
-copyright = "Maykin B.V. 2025"  # noqa: A001
+copyright = "Maykin B.V. 2026"  # noqa: A001
 author = openplan.__author__
 
 # The full version, including alpha/beta/rc tags
@@ -74,7 +74,7 @@ activate("en")
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", ".pytest_cache", "_archive"]
 
 source_suffix = [".rst", ".md"]
 
@@ -86,7 +86,7 @@ graphviz_output_format = "png"
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
 #
-html_logo = "logo.png"
+html_logo = "../.github/assets/open-plan-icon.svg"
 html_theme = "sphinx_rtd_theme"
 
 # Add any paths that contain custom static files (such as style sheets) here,
