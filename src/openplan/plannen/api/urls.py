@@ -17,6 +17,7 @@ from .viewsets.plan import PlanViewSet
 from .viewsets.positie import PositieViewSet
 from .viewsets.positietype import PositietypeViewSet
 from .viewsets.subject import SubjectViewSet
+from .viewsets.voortgang import VoortgangViewSet
 
 app_name = "plannen"
 
@@ -32,6 +33,7 @@ router.register("domein", DomeinViewSet)
 router.register("configuratie", ConfiguratieViewSet)
 router.register("positie", PositieViewSet)
 router.register("positietype", PositietypeViewSet)
+router.register("voortgang", VoortgangViewSet)
 
 urlpatterns = [
     path("", include(router.urls)),

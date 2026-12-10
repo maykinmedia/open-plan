@@ -8,6 +8,7 @@ class DoelFilter(FilterSet):
         model = Doel
         fields = {
             "positie__uuid": ["exact"],
+            "voortgang__uuid": ["exact"],
             "status": ["exact", "in"],
             "naam": ["exact", "icontains"],
             "startdatum": ["exact", "gte", "lte"],

@@ -2,9 +2,11 @@ from django.utils.translation import gettext_lazy as _
 
 from rest_framework import serializers
 
+from openplan.plannen.api.serializers.voortgang import VoortgangSerializer
 from openplan.plannen.models import Positie
 from openplan.plannen.models.doel import Doel
 from openplan.plannen.models.doeltype import DoelType
+from openplan.plannen.models.voortgang import Voortgang
 from openplan.utils.fields import UUIDRelatedField
 
 from .doeltype import NestedDoelTypeSerializer
@@ -57,6 +59,17 @@ class DoelSerializer(serializers.ModelSerializer):
         source="positie",
         help_text=_("UUID van de positie."),
     )
+    voortgang = VoortgangSerializer(
+        read_only=True,
+    )
+    voortgang_uuid = UUIDRelatedField(
+        queryset=Voortgang.objects.all(),
+        write_only=True,
+        source="voortgang",
+        required=False,
+        allow_null=True,
+        help_text=_("UUID van de voortgang."),
+    )
 
     class Meta:
         model = Doel
@@ -66,9 +79,11 @@ class DoelSerializer(serializers.ModelSerializer):
             "positie_uuid",
             "doeltype",
             "doeltype_uuid",
-            "status",
+            "voortgang",
+            "voortgang_uuid",
             "naam",
             "omschrijving",
+            "status",
             "notitie_intern",
             "notitie_extern",
             "startdatum",
@@ -76,7 +91,6 @@ class DoelSerializer(serializers.ModelSerializer):
             "beoogde_startdatum",
             "beoogde_einddatum",
             "gewijzigd_op",
-            "voortgang",
             "reden_wijziging",
             "toelichting_reden",
         ]
