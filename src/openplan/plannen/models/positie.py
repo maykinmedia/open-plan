@@ -4,7 +4,12 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from ..enums.status import RedenWijziging
-from .validators import nummer_validatie, validate_immutable_field
+from .validators import (
+    bepaal_domein_id,
+    nummer_validatie,
+    validate_een_positie_per_domein,
+    validate_immutable_field,
+)
 
 
 class Positie(models.Model):
@@ -25,6 +30,13 @@ class Positie(models.Model):
         on_delete=models.PROTECT,
         related_name="posities",
         help_text=_("Het type van de positie."),
+    )
+    domein = models.ForeignKey(
+        "plannen.Domein",
+        on_delete=models.PROTECT,
+        related_name="+",
+        editable=False,
+        help_text=_("Het domein van de positie; volgt uit het positietype."),
     )
     algoritme = models.CharField(
         max_length=20,
@@ -68,6 +80,10 @@ class Positie(models.Model):
                     "Dit subject heeft al een positie met deze naam."
                 ),
             ),
+            models.UniqueConstraint(
+                fields=["subject", "domein"],
+                name="max_een_positie_per_subject_per_domein",
+            ),
         ]
 
     def __str__(self):
@@ -81,3 +97,13 @@ class Positie(models.Model):
             "subject",
             _("Het subject kan niet worden gewijzigd. Maak een nieuwe positie aan."),
         )
+
+        if not self.positietype_id:
+            return
+
+        self.domein_id = bepaal_domein_id(
+            self.positietype,
+            huidig_domein_id=None if self._state.adding else self.domein_id,
+        )
+
+        validate_een_positie_per_domein(self.subject_id, self.domein_id, self.pk)

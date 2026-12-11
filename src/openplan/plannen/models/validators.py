@@ -4,6 +4,7 @@ from datetime import date
 from typing import TYPE_CHECKING
 from uuid import UUID
 
+from django.apps import apps
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
 from django.db import models
@@ -193,6 +194,89 @@ def validate_newly_linked_type_active(instance: models.Model, field_name: str) -
             return
 
     validate_type_actief(getattr(instance, field_name, None), field_name)
+
+
+def bepaal_domein_id(positietype, huidig_domein_id=None):
+    """
+    Return the domein of the positietype.
+
+    huidig_domein_id: the domein of an existing positie, which may not change.
+    """
+    domein_ids = set(positietype.configuraties.values_list("domein_id", flat=True))
+    if len(domein_ids) != 1:
+        raise ValidationError(
+            {
+                "positietype": _(
+                    "Dit positietype hoort niet bij één domein: koppel "
+                    "configuraties uit precies één domein."
+                )
+            }
+        )
+
+    (domein_id,) = domein_ids
+    if huidig_domein_id is not None and domein_id != huidig_domein_id:
+        raise ValidationError(
+            {
+                "positietype": _(
+                    "Het domein van een positie kan niet veranderen; kies "
+                    "een positietype in hetzelfde domein."
+                )
+            }
+        )
+    return domein_id
+
+
+def validate_een_positie_per_domein(subject_id, domein_id, positie_pk=None):
+    Positie = apps.get_model("plannen", "Positie")
+    if (
+        Positie.objects.filter(subject_id=subject_id, domein_id=domein_id)
+        .exclude(pk=positie_pk)
+        .exists()
+    ):
+        raise ValidationError(
+            {"subject": _("Dit subject heeft al een positie in dit domein.")}
+        )
+
+
+def validate_configuraties_zelfde_domein(positietype, domein_ids):
+    """
+    domein_ids: the domein_ids of the configuraties the positietype will have.
+    """
+    domein_ids = set(domein_ids)
+
+    if len(domein_ids) > 1:
+        raise ValidationError(
+            {
+                "configuraties": _(
+                    "Alle configuraties van een positietype moeten bij hetzelfde domein horen."
+                )
+            }
+        )
+
+    if positietype is None or positietype._state.adding:
+        return
+
+    if not domein_ids:
+        if positietype.posities.exists():
+            raise ValidationError(
+                {
+                    "configuraties": _(
+                        "Dit positietype heeft posities en moet daarom een "
+                        "configuratie houden."
+                    )
+                }
+            )
+        return
+
+    (domein_id,) = domein_ids
+    if positietype.posities.exclude(domein_id=domein_id).exists():
+        raise ValidationError(
+            {
+                "configuraties": _(
+                    "Dit positietype heeft al posities in een ander domein."
+                )
+            }
+        )
 
 
 nummer_validatie = RegexValidator(
