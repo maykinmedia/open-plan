@@ -3,10 +3,23 @@ from django.utils.translation import gettext_lazy as _
 
 from rest_framework import serializers
 
-from openplan.plannen.api.serializers.configuratie import NestedConfiguratieSerializer
 from openplan.plannen.models import Configuratie, PositieType
 from openplan.plannen.models.validators import validate_doelpositie_chain
 from openplan.utils.fields import UUIDRelatedField
+
+
+class NestedConfiguratieSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Configuratie
+        fields = [
+            "uuid",
+            "naam",
+            "omschrijving",
+            "status",
+        ]
+        extra_kwargs = {
+            "uuid": {"read_only": True},
+        }
 
 
 class NestedPositietypeSerializer(serializers.ModelSerializer):
@@ -40,15 +53,12 @@ class PositietypeSerializer(serializers.ModelSerializer):
         ),
     )
 
-    configuraties = NestedConfiguratieSerializer(many=True, read_only=True)
-    configuratie_uuids = UUIDRelatedField(
+    configuraties = UUIDRelatedField(
         many=True,
-        write_only=True,
-        queryset=Configuratie.objects.all(),
-        source="configuraties",
-        required=False,
+        read_only=True,
         help_text=_(
-            "UUID's van de configuraties waarin dit positietype is vastgelegd."
+            "UUID's van de configuraties waarin dit positietype zit. Wordt "
+            "ingericht in de beheeromgeving (admin)."
         ),
     )
 
@@ -57,7 +67,6 @@ class PositietypeSerializer(serializers.ModelSerializer):
         fields = [
             "uuid",
             "configuraties",
-            "configuratie_uuids",
             "naam",
             "omschrijving",
             "status",

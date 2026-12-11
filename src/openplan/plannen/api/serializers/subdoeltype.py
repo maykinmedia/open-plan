@@ -2,9 +2,9 @@ from django.utils.translation import gettext_lazy as _
 
 from rest_framework import serializers
 
-from openplan.plannen.api.serializers.configuratie import NestedConfiguratieSerializer
 from openplan.plannen.api.serializers.validators import UniqueURNsValidator
-from openplan.plannen.models import SubdoelType
+from openplan.plannen.models import SubdoelType, SubdoeltypeConfiguratie
+from openplan.utils.fields import UUIDRelatedField
 from openplan.utils.serializers import URNSerializer
 
 
@@ -32,8 +32,41 @@ class NestedSubdoeltypeSerializer(serializers.ModelSerializer):
         ]
 
 
+class SubdoeltypeDoeltypeConfiguratieSerializer(serializers.ModelSerializer):
+    """Een doeltype onder een positietype in een configuratie waarbij dit subdoeltype kan horen."""
+
+    configuratie = UUIDRelatedField(
+        source="doeltype_configuratie.positietype_configuratie.configuratie",
+        read_only=True,
+        help_text=_("UUID van de configuratie."),
+    )
+    positietype = UUIDRelatedField(
+        source="doeltype_configuratie.positietype_configuratie.positietype",
+        read_only=True,
+        help_text=_("UUID van het positietype binnen deze configuratie."),
+    )
+    doeltype = UUIDRelatedField(
+        source="doeltype_configuratie.doeltype",
+        read_only=True,
+        help_text=_("UUID van het doeltype onder dit positietype."),
+    )
+
+    class Meta:
+        model = SubdoeltypeConfiguratie
+        fields = ["configuratie", "positietype", "doeltype"]
+        read_only_fields = fields
+
+
 class SubdoeltypeSerializer(serializers.ModelSerializer):
-    configuraties = NestedConfiguratieSerializer(many=True, read_only=True)
+    doeltype_configuraties = SubdoeltypeDoeltypeConfiguratieSerializer(
+        source="sjabloon_koppelingen",
+        many=True,
+        read_only=True,
+        help_text=_(
+            "De doeltypen, per positietype en configuratie, waarbij dit "
+            "subdoeltype kan horen. Wordt ingericht in de beheeromgeving (admin)."
+        ),
+    )
     facetten = URNSerializer(
         many=True,
         required=False,
@@ -47,7 +80,7 @@ class SubdoeltypeSerializer(serializers.ModelSerializer):
         model = SubdoelType
         fields = [
             "uuid",
-            "configuraties",
+            "doeltype_configuraties",
             "facetten",
             "naam",
             "omschrijving",

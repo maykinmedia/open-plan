@@ -16,16 +16,19 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name='Configuratie',
+            name='DoelType',
             fields=[
                 ('uuid', models.UUIDField(default=uuid.uuid4, editable=False, help_text='Unieke resource identifier (UUID4).', primary_key=True, serialize=False)),
-                ('naam', models.CharField(help_text='Naam van de configuratie.', max_length=255, unique=True)),
-                ('omschrijving', models.TextField(blank=True, help_text='Omschrijving van de configuratie.', max_length=1000)),
-                ('status', models.CharField(choices=[('actief', 'Actief'), ('niet_actief', 'Niet actief')], default='actief', help_text='Status van de configuratie.', max_length=20)),
+                ('naam', models.CharField(help_text='Naam van het doeltype.', max_length=255, unique=True)),
+                ('omschrijving', models.TextField(blank=True, help_text='Omschrijving van het doeltype.', max_length=1000)),
+                ('status', models.CharField(choices=[('actief', 'Actief'), ('niet_actief', 'Niet actief')], default='actief', help_text='Status van het doeltype.', max_length=20)),
+                ('gewenst_resultaat', models.TextField(blank=True, help_text='Gewenst resultaat van het doeltype.', max_length=1000)),
+                ('toelichting_inwoner', models.TextField(blank=True, help_text='Toelichting inwoner van het doeltype.', max_length=1000)),
+                ('toelichting_medewerker', models.TextField(blank=True, help_text='Toelichting medewerker van het doeltype.', max_length=1000)),
             ],
             options={
-                'verbose_name': 'Configuratie',
-                'verbose_name_plural': 'Configuraties',
+                'verbose_name': 'Doeltype',
+                'verbose_name_plural': 'Doeltypen',
             },
         ),
         migrations.CreateModel(
@@ -83,6 +86,23 @@ class Migration(migrations.Migration):
             },
         ),
         migrations.CreateModel(
+            name='SubdoelType',
+            fields=[
+                ('uuid', models.UUIDField(default=uuid.uuid4, editable=False, help_text='Unieke resource identifier (UUID4).', primary_key=True, serialize=False)),
+                ('naam', models.CharField(help_text='Naam van het subdoeltype.', max_length=255, unique=True)),
+                ('omschrijving', models.TextField(blank=True, help_text='Omschrijving van het subdoeltype.', max_length=1000)),
+                ('status', models.CharField(choices=[('actief', 'Actief'), ('niet_actief', 'Niet actief')], default='actief', help_text='Status van het subdoeltype.', max_length=20)),
+                ('gewenst_resultaat', models.TextField(blank=True, help_text='Gewenst resultaat van het subdoeltype.', max_length=1000)),
+                ('toelichting_inwoner', models.TextField(blank=True, help_text='Toelichting inwoner van het subdoeltype.', max_length=1000)),
+                ('toelichting_medewerker', models.TextField(blank=True, help_text='Toelichting medewerker van het subdoeltype.', max_length=1000)),
+                ('facetten', models.JSONField(blank=True, default=list, help_text="Lijst met URN's naar facetten.", verbose_name='facetten')),
+            ],
+            options={
+                'verbose_name': 'Subdoeltype',
+                'verbose_name_plural': 'Subdoeltypen',
+            },
+        ),
+        migrations.CreateModel(
             name='Voortgang',
             fields=[
                 ('uuid', models.UUIDField(default=uuid.uuid4, editable=False, help_text='Unieke resource identifier (UUID4).', primary_key=True, serialize=False)),
@@ -92,23 +112,6 @@ class Migration(migrations.Migration):
             options={
                 'verbose_name': 'Voortgang',
                 'verbose_name_plural': 'Voortgangen',
-            },
-        ),
-        migrations.CreateModel(
-            name='DoelType',
-            fields=[
-                ('uuid', models.UUIDField(default=uuid.uuid4, editable=False, help_text='Unieke resource identifier (UUID4).', primary_key=True, serialize=False)),
-                ('naam', models.CharField(help_text='Naam van het doeltype.', max_length=255, unique=True)),
-                ('omschrijving', models.TextField(blank=True, help_text='Omschrijving van het doeltype.', max_length=1000)),
-                ('status', models.CharField(choices=[('actief', 'Actief'), ('niet_actief', 'Niet actief')], default='actief', help_text='Status van het doeltype.', max_length=20)),
-                ('gewenst_resultaat', models.TextField(blank=True, help_text='Gewenst resultaat van het doeltype.', max_length=1000)),
-                ('toelichting_inwoner', models.TextField(blank=True, help_text='Toelichting inwoner van het doeltype.', max_length=1000)),
-                ('toelichting_medewerker', models.TextField(blank=True, help_text='Toelichting medewerker van het doeltype.', max_length=1000)),
-                ('configuraties', models.ManyToManyField(blank=True, help_text='Configuraties gekoppeld aan dit doeltype.', related_name='doeltypen', to='plannen.configuratie')),
-            ],
-            options={
-                'verbose_name': 'Doeltype',
-                'verbose_name_plural': 'Doeltypen',
             },
         ),
         migrations.CreateModel(
@@ -137,10 +140,19 @@ class Migration(migrations.Migration):
                 'ordering': ('-startdatum',),
             },
         ),
-        migrations.AddField(
-            model_name='configuratie',
-            name='domein',
-            field=models.ForeignKey(help_text='De domein waar deze configuratie toe behoort.', on_delete=django.db.models.deletion.CASCADE, related_name='configuraties', to='plannen.domein'),
+        migrations.CreateModel(
+            name='Configuratie',
+            fields=[
+                ('uuid', models.UUIDField(default=uuid.uuid4, editable=False, help_text='Unieke resource identifier (UUID4).', primary_key=True, serialize=False)),
+                ('naam', models.CharField(help_text='Naam van de configuratie.', max_length=255, unique=True)),
+                ('omschrijving', models.TextField(blank=True, help_text='Omschrijving van de configuratie.', max_length=1000)),
+                ('status', models.CharField(choices=[('actief', 'Actief'), ('niet_actief', 'Niet actief')], default='actief', help_text='Status van de configuratie.', max_length=20)),
+                ('domein', models.ForeignKey(help_text='De domein waar deze configuratie toe behoort.', on_delete=django.db.models.deletion.CASCADE, related_name='configuraties', to='plannen.domein')),
+            ],
+            options={
+                'verbose_name': 'Configuratie',
+                'verbose_name_plural': 'Configuraties',
+            },
         ),
         migrations.CreateModel(
             name='Evaluatietype',
@@ -169,7 +181,6 @@ class Migration(migrations.Migration):
                 ('eindpositie', models.TextField(blank=True, help_text='Eindpositie van het positietype.', max_length=1000)),
                 ('toelichting_inwoner', models.TextField(blank=True, help_text='Toelichting inwoner van het positietype.')),
                 ('toelichting_medewerker', models.TextField(blank=True, help_text='Toelichting medewerker van het positietype.')),
-                ('configuraties', models.ManyToManyField(blank=True, help_text='Configuraties gekoppeld aan dit positietypen.', related_name='positietypen', to='plannen.configuratie')),
                 ('doelpositie', models.ForeignKey(blank=True, help_text='Doelpositie van het positietype.', null=True, on_delete=django.db.models.deletion.SET_NULL, to='plannen.positietype')),
             ],
             options={
@@ -181,6 +192,41 @@ class Migration(migrations.Migration):
             model_name='positie',
             name='positietype',
             field=models.ForeignKey(help_text='Het type van de positie.', on_delete=django.db.models.deletion.PROTECT, related_name='posities', to='plannen.positietype'),
+        ),
+        migrations.CreateModel(
+            name='PositietypeConfiguratie',
+            fields=[
+                ('uuid', models.UUIDField(default=uuid.uuid4, editable=False, help_text='Unieke resource identifier (UUID4).', primary_key=True, serialize=False)),
+                ('configuratie', models.ForeignKey(help_text='De configuratie.', on_delete=django.db.models.deletion.CASCADE, related_name='positietype_koppelingen', to='plannen.configuratie')),
+                ('positietype', models.ForeignKey(help_text='Het positietype.', on_delete=django.db.models.deletion.PROTECT, related_name='configuratie_koppelingen', to='plannen.positietype')),
+            ],
+            options={
+                'verbose_name': 'Positietype-configuratie koppeling',
+                'verbose_name_plural': 'Positietype-configuratie koppelingen',
+            },
+        ),
+        migrations.AddField(
+            model_name='positietype',
+            name='configuraties',
+            field=models.ManyToManyField(blank=True, help_text='Configuraties gekoppeld aan dit positietypen.', related_name='positietypen', through='plannen.PositietypeConfiguratie', to='plannen.configuratie'),
+        ),
+        migrations.CreateModel(
+            name='DoeltypeConfiguratie',
+            fields=[
+                ('uuid', models.UUIDField(default=uuid.uuid4, editable=False, help_text='Unieke resource identifier (UUID4).', primary_key=True, serialize=False)),
+                ('doeltype', models.ForeignKey(help_text='Het doeltype.', on_delete=django.db.models.deletion.PROTECT, related_name='sjabloon_koppelingen', to='plannen.doeltype')),
+                ('positietype_configuratie', models.ForeignKey(help_text='De positietype-configuratie koppeling.', on_delete=django.db.models.deletion.CASCADE, related_name='doeltype_koppelingen', to='plannen.positietypeconfiguratie')),
+            ],
+            options={
+                'verbose_name': 'Doeltype-koppeling',
+                'verbose_name_plural': 'Doeltype-koppelingen',
+                'ordering': ['positietype_configuratie'],
+            },
+        ),
+        migrations.AddField(
+            model_name='doeltype',
+            name='configuraties',
+            field=models.ManyToManyField(blank=True, help_text='Positietype-configuraties waarbinnen dit doeltype valt.', related_name='doeltypen', through='plannen.DoeltypeConfiguratie', to='plannen.positietypeconfiguratie'),
         ),
         migrations.CreateModel(
             name='Subdoel',
@@ -200,6 +246,8 @@ class Migration(migrations.Migration):
                 ('toelichting_reden', models.TextField(blank=True, help_text='Toelichting reden wijziging van het subdoel.', max_length=1000)),
                 ('producten', models.JSONField(blank=True, default=list, help_text="Lijst met URN's naar producten.", verbose_name='producten')),
                 ('doel', models.ForeignKey(help_text='Het doel waartoe dit subdoel behoort.', on_delete=django.db.models.deletion.CASCADE, related_name='subdoelen', to='plannen.doel')),
+                ('subdoeltype', models.ForeignKey(help_text='Type van het subdoel', on_delete=django.db.models.deletion.PROTECT, related_name='subdoelen', to='plannen.subdoeltype')),
+                ('voortgang', models.ForeignKey(blank=True, help_text='Voortgang van het subdoel.', null=True, on_delete=django.db.models.deletion.PROTECT, related_name='subdoelen', to='plannen.voortgang')),
             ],
             options={
                 'verbose_name': 'Subdoel',
@@ -232,27 +280,22 @@ class Migration(migrations.Migration):
             },
         ),
         migrations.CreateModel(
-            name='SubdoelType',
+            name='SubdoeltypeConfiguratie',
             fields=[
                 ('uuid', models.UUIDField(default=uuid.uuid4, editable=False, help_text='Unieke resource identifier (UUID4).', primary_key=True, serialize=False)),
-                ('naam', models.CharField(help_text='Naam van het subdoeltype.', max_length=255, unique=True)),
-                ('omschrijving', models.TextField(blank=True, help_text='Omschrijving van het subdoeltype.', max_length=1000)),
-                ('status', models.CharField(choices=[('actief', 'Actief'), ('niet_actief', 'Niet actief')], default='actief', help_text='Status van het subdoeltype.', max_length=20)),
-                ('gewenst_resultaat', models.TextField(blank=True, help_text='Gewenst resultaat van het subdoeltype.', max_length=1000)),
-                ('toelichting_inwoner', models.TextField(blank=True, help_text='Toelichting inwoner van het subdoeltype.', max_length=1000)),
-                ('toelichting_medewerker', models.TextField(blank=True, help_text='Toelichting medewerker van het subdoeltype.', max_length=1000)),
-                ('facetten', models.JSONField(blank=True, default=list, help_text="Lijst met URN's naar facetten.", verbose_name='facetten')),
-                ('configuraties', models.ManyToManyField(blank=True, help_text='Configuraties gekoppeld aan dit subdoeltype.', related_name='subdoeltypen', to='plannen.configuratie')),
+                ('doeltype_configuratie', models.ForeignKey(help_text='De doeltype-koppeling.', on_delete=django.db.models.deletion.CASCADE, related_name='subdoeltype_koppelingen', to='plannen.doeltypeconfiguratie')),
+                ('subdoeltype', models.ForeignKey(help_text='Het subdoeltype.', on_delete=django.db.models.deletion.PROTECT, related_name='sjabloon_koppelingen', to='plannen.subdoeltype')),
             ],
             options={
-                'verbose_name': 'Subdoeltype',
-                'verbose_name_plural': 'Subdoeltypen',
+                'verbose_name': 'Subdoeltype-koppeling',
+                'verbose_name_plural': 'Subdoeltype-koppelingen',
+                'ordering': ['doeltype_configuratie'],
             },
         ),
         migrations.AddField(
-            model_name='subdoel',
-            name='subdoeltype',
-            field=models.ForeignKey(help_text='Type van het subdoel', on_delete=django.db.models.deletion.PROTECT, related_name='subdoelen', to='plannen.subdoeltype'),
+            model_name='subdoeltype',
+            name='configuraties',
+            field=models.ManyToManyField(blank=True, help_text='Doeltype-koppelingen waarbinnen dit subdoeltype valt.', related_name='subdoeltypen', through='plannen.SubdoeltypeConfiguratie', to='plannen.doeltypeconfiguratie'),
         ),
         migrations.CreateModel(
             name='Subject',
@@ -275,10 +318,17 @@ class Migration(migrations.Migration):
             name='subject',
             field=models.ForeignKey(help_text='Het subject waartoe de positie behoort.', on_delete=django.db.models.deletion.CASCADE, related_name='posities', to='plannen.subject'),
         ),
-        migrations.AddField(
-            model_name='subdoel',
-            name='voortgang',
-            field=models.ForeignKey(blank=True, help_text='Voortgang van het subdoel.', null=True, on_delete=django.db.models.deletion.PROTECT, related_name='subdoelen', to='plannen.voortgang'),
+        migrations.AddConstraint(
+            model_name='positietypeconfiguratie',
+            constraint=models.UniqueConstraint(fields=('positietype', 'configuratie'), name='uniek_positietype_configuratie'),
+        ),
+        migrations.AddConstraint(
+            model_name='doeltypeconfiguratie',
+            constraint=models.UniqueConstraint(fields=('positietype_configuratie', 'doeltype'), name='uniek_positietypeconfiguratie_doeltype'),
+        ),
+        migrations.AddConstraint(
+            model_name='subdoeltypeconfiguratie',
+            constraint=models.UniqueConstraint(fields=('doeltype_configuratie', 'subdoeltype'), name='uniek_doeltypeconfiguratie_subdoeltype'),
         ),
         migrations.AddConstraint(
             model_name='positie',

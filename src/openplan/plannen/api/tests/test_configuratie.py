@@ -1,10 +1,20 @@
+import uuid
+
 from django.urls import reverse
 
 from rest_framework import status
 from rest_framework.test import APIClient
 
+from openplan.plannen.models import (
+    DoeltypeConfiguratie,
+    PositietypeConfiguratie,
+    SubdoelType,
+    SubdoeltypeConfiguratie,
+)
+from openplan.plannen.models.doeltype import DoelType
 from openplan.plannen.models.factories.configuratie import ConfiguratieFactory
 from openplan.plannen.models.factories.domein import DomeinFactory
+from openplan.plannen.models.positietype import PositieType
 
 from ...enums.status import Typestatus
 from ...models.configuratie import Configuratie
@@ -151,7 +161,7 @@ class ConfiguratieAPITests(APITestCase):
         url = reverse("plannen:configuratie-list")
         response = self.client.get(
             url,
-            {"domein__uuid": str(self.domein.uuid)},
+            {"domein": str(self.domein.uuid)},
         )
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
@@ -243,3 +253,190 @@ class ConfiguratieAPITests(APITestCase):
             response.data["results"][0]["uuid"],
             str(configuratie1.uuid),
         )
+
+
+class ConfiguratiePositietypenAPITests(APITestCase):
+    def setUp(self):
+        super().setUp()
+
+        self.configuratie = ConfiguratieFactory.create(domein=DomeinFactory.create())
+
+        self.werkzoekend = PositieType.objects.create(naam="Werkzoekend")
+        self.re_integratie = PositieType.objects.create(naam="Re-integratie")
+
+        self.werk_vinden = DoelType.objects.create(naam="Werk vinden")
+        self.scholing = DoelType.objects.create(naam="Scholing")
+
+        self.solliciteren = SubdoelType.objects.create(naam="Solliciteren")
+        self.jobcoach = SubdoelType.objects.create(naam="Jobcoach inzetten")
+
+        # Werkzoekend: Werk vinden (Solliciteren) en Scholing
+        sjabloon = PositietypeConfiguratie.objects.create(
+            configuratie=self.configuratie, positietype=self.werkzoekend
+        )
+        koppeling = DoeltypeConfiguratie.objects.create(
+            positietype_configuratie=sjabloon, doeltype=self.werk_vinden
+        )
+        SubdoeltypeConfiguratie.objects.create(
+            doeltype_configuratie=koppeling, subdoeltype=self.solliciteren
+        )
+        DoeltypeConfiguratie.objects.create(
+            positietype_configuratie=sjabloon, doeltype=self.scholing
+        )
+
+        # Re-integratie: Werk vinden (Jobcoach inzetten)
+        sjabloon = PositietypeConfiguratie.objects.create(
+            configuratie=self.configuratie, positietype=self.re_integratie
+        )
+        koppeling = DoeltypeConfiguratie.objects.create(
+            positietype_configuratie=sjabloon, doeltype=self.werk_vinden
+        )
+        SubdoeltypeConfiguratie.objects.create(
+            doeltype_configuratie=koppeling, subdoeltype=self.jobcoach
+        )
+
+    def test_list_positietypen(self):
+        url = reverse(
+            "plannen:configuratie-positietypen",
+            kwargs={"uuid": self.configuratie.uuid},
+        )
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 2)
+        self.assertEqual(
+            [str(item["positietype"]) for item in response.data],
+            [str(self.re_integratie.uuid), str(self.werkzoekend.uuid)],
+        )
+
+    def test_list_positietypen_lege_configuratie(self):
+        configuratie = ConfiguratieFactory.create(domein=self.configuratie.domein)
+
+        url = reverse(
+            "plannen:configuratie-positietypen",
+            kwargs={"uuid": configuratie.uuid},
+        )
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data, [])
+
+    def test_list_positietypen_onbekende_configuratie(self):
+        url = reverse(
+            "plannen:configuratie-positietypen",
+            kwargs={"uuid": uuid.uuid4()},
+        )
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_retrieve_positietype(self):
+        url = reverse(
+            "plannen:configuratie-positietype",
+            kwargs={
+                "uuid": self.configuratie.uuid,
+                "positietype_uuid": self.werkzoekend.uuid,
+            },
+        )
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(str(response.data["positietype"]), str(self.werkzoekend.uuid))
+
+        doeltypen = response.data["doeltypen"]
+        self.assertEqual(len(doeltypen), 2)
+        self.assertEqual(str(doeltypen[0]["doeltype"]), str(self.scholing.uuid))
+        self.assertEqual(doeltypen[0]["subdoeltypen"], [])
+        self.assertEqual(str(doeltypen[1]["doeltype"]), str(self.werk_vinden.uuid))
+        self.assertEqual(
+            [str(subdoeltype) for subdoeltype in doeltypen[1]["subdoeltypen"]],
+            [str(self.solliciteren.uuid)],
+        )
+
+    def test_retrieve_positietype_andere_subdoeltypen_per_positietype(self):
+        url = reverse(
+            "plannen:configuratie-positietype",
+            kwargs={
+                "uuid": self.configuratie.uuid,
+                "positietype_uuid": self.re_integratie.uuid,
+            },
+        )
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        doeltypen = response.data["doeltypen"]
+        self.assertEqual(len(doeltypen), 1)
+        self.assertEqual(str(doeltypen[0]["doeltype"]), str(self.werk_vinden.uuid))
+        self.assertEqual(
+            [str(subdoeltype) for subdoeltype in doeltypen[0]["subdoeltypen"]],
+            [str(self.jobcoach.uuid)],
+        )
+
+    def test_retrieve_positietype_niet_in_configuratie(self):
+        positietype = PositieType.objects.create(naam="Niet ingericht")
+
+        url = reverse(
+            "plannen:configuratie-positietype",
+            kwargs={
+                "uuid": self.configuratie.uuid,
+                "positietype_uuid": positietype.uuid,
+            },
+        )
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_retrieve_onbekend_positietype(self):
+        url = reverse(
+            "plannen:configuratie-positietype",
+            kwargs={
+                "uuid": self.configuratie.uuid,
+                "positietype_uuid": uuid.uuid4(),
+            },
+        )
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_positietype_alleen_lezen(self):
+        url = reverse(
+            "plannen:configuratie-positietype",
+            kwargs={
+                "uuid": self.configuratie.uuid,
+                "positietype_uuid": self.werkzoekend.uuid,
+            },
+        )
+
+        response = self.client.put(url, {}, format="json")
+        self.assertEqual(response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+
+        response = self.client.delete(url)
+        self.assertEqual(response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+
+    def test_delete_configuratie_verwijdert_inrichting(self):
+        url = reverse(
+            "plannen:configuratie-detail",
+            kwargs={"uuid": self.configuratie.uuid},
+        )
+        response = self.client.delete(url)
+
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertFalse(
+            PositietypeConfiguratie.objects.filter(
+                configuratie=self.configuratie
+            ).exists()
+        )
+        self.assertTrue(PositieType.objects.filter(uuid=self.werkzoekend.uuid).exists())
+        self.assertTrue(DoelType.objects.filter(uuid=self.werk_vinden.uuid).exists())
+
+    def test_positietypen_authentication_required(self):
+        client = APIClient()
+        url = reverse(
+            "plannen:configuratie-positietypen",
+            kwargs={"uuid": self.configuratie.uuid},
+        )
+
+        response = client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)

@@ -20,11 +20,11 @@ paths:
       summary: Alle configuraties opvragen.
       parameters:
       - in: query
-        name: domein__uuid
+        name: domein
         schema:
           type: string
           format: uuid
-        description: Unieke resource identifier (UUID4).
+        description: Alleen configuraties van dit domein.
       - in: query
         name: naam
         schema:
@@ -225,7 +225,9 @@ paths:
           description: ''
     delete:
       operationId: configuratie_destroy
-      description: Verwijder een specifieke configuratie.
+      description: Verwijder een specifieke configuratie, inclusief de inrichting
+        (welke doeltypen en subdoeltypen bij welke positietypen horen). De positietypen,
+        doeltypen en subdoeltypen zelf blijven bestaan.
       summary: Configuratie verwijderen.
       parameters:
       - in: path
@@ -248,6 +250,94 @@ paths:
               description: 'Geeft een specifieke API-versie aan in de context van
                 een specifieke aanroep. Voorbeeld: 1.2.1.'
           description: No response body
+  /configuratie/{uuid}/positietypen:
+    get:
+      operationId: configuratie_positietypen_list
+      description: 'Alle positietypen in deze configuratie, elk met hun doeltypen
+        en subdoeltypen. Alleen lezen: welke doeltypen en subdoeltypen bij welk positietype
+        horen, wordt ingericht in de beheeromgeving (admin).'
+      summary: Positietypen van een configuratie opvragen.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Een pagina binnen de gepagineerde set resultaten.
+        schema:
+          type: integer
+      - name: pageSize
+        required: false
+        in: query
+        description: 'Het aantal resultaten terug te geven per pagina. (default: 100,
+          maximum: 500).'
+        schema:
+          type: integer
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+          description: Unieke resource identifier (UUID4).
+        required: true
+      tags:
+      - Configuratie
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          headers:
+            API-version:
+              schema:
+                type: string
+              description: 'Geeft een specifieke API-versie aan in de context van
+                een specifieke aanroep. Voorbeeld: 1.2.1.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSjabloonList'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSjabloonList'
+          description: ''
+  /configuratie/{uuid}/positietypen/{positietype_uuid}:
+    get:
+      operationId: configuratie_positietypen_retrieve
+      description: Het positietype met zijn doeltypen en subdoeltypen.
+      summary: Eén positietype in een configuratie opvragen.
+      parameters:
+      - in: path
+        name: positietype_uuid
+        schema:
+          type: string
+          format: uuid
+        description: UUID van het positietype.
+        required: true
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+          description: Unieke resource identifier (UUID4).
+        required: true
+      tags:
+      - Configuratie
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          headers:
+            API-version:
+              schema:
+                type: string
+              description: 'Geeft een specifieke API-versie aan in de context van
+                een specifieke aanroep. Voorbeeld: 1.2.1.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sjabloon'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Sjabloon'
+          description: ''
   /doel:
     get:
       operationId: doel_list
@@ -572,21 +662,11 @@ paths:
       summary: Alle doeltypen opvragen.
       parameters:
       - in: query
-        name: configuraties__uuid
+        name: configuratie
         schema:
           type: string
           format: uuid
-        description: Unieke resource identifier (UUID4).
-      - in: query
-        name: configuraties__uuids
-        schema:
-          type: array
-          items:
-            type: string
-            format: uuid
-        description: Lijst van configuratie uuids waarop kan worden gezocht.
-        explode: false
-        style: form
+        description: Alleen doeltypen die in deze configuratie zitten.
       - in: query
         name: naam
         schema:
@@ -615,6 +695,13 @@ paths:
           maximum: 500).'
         schema:
           type: integer
+      - in: query
+        name: positietype
+        schema:
+          type: string
+          format: uuid
+        description: Alleen doeltypen die bij dit positietype horen. Combineer met
+          `configuratie` voor één configuratie.
       - in: query
         name: status
         schema:
@@ -2085,6 +2172,12 @@ paths:
       summary: Alle positietypes opvragen.
       parameters:
       - in: query
+        name: configuratie
+        schema:
+          type: string
+          format: uuid
+        description: Alleen positietypen die in deze configuratie zitten.
+      - in: query
         name: naam
         schema:
           type: string
@@ -2633,25 +2726,23 @@ paths:
   /subdoeltype:
     get:
       operationId: subdoeltype_list
-      description: Deze lijst kan gefilterd wordt met query-string parameters.
+      description: Deze lijst kan gefilterd worden met query-string parameters.
       summary: Alle subdoeltypen opvragen.
       parameters:
       - in: query
-        name: configuraties__uuid
+        name: configuratie
         schema:
           type: string
           format: uuid
-        description: Unieke resource identifier (UUID4).
+        description: Alleen subdoeltypen die in deze configuratie zitten.
       - in: query
-        name: configuraties__uuids
+        name: doeltype
         schema:
-          type: array
-          items:
-            type: string
-            format: uuid
-        description: Lijst van configuratie uuids waarop kan worden gezocht.
-        explode: false
-        style: form
+          type: string
+          format: uuid
+        description: Alleen subdoeltypen die onder dit doeltype hangen. Gebruik samen
+          met `configuratie` en `positietype` voor de subdoeltypen van één positie.
+          in één configuratie.
       - in: query
         name: facetten
         schema:
@@ -2686,6 +2777,13 @@ paths:
           maximum: 500).'
         schema:
           type: integer
+      - in: query
+        name: positietype
+        schema:
+          type: string
+          format: uuid
+        description: Alleen subdoeltypen die onder dit positietype horen. Combineer
+          met `configuratie` voor één configuratie.
       - in: query
         name: status
         schema:
@@ -2858,7 +2956,8 @@ paths:
           description: ''
     delete:
       operationId: subdoeltype_destroy
-      description: Verwijder een specifiek subdoeltype.
+      description: Verwijder een specifiek subdoeltype. Kan niet zolang het subdoeltype
+        in een configuratie zit of door subdoelen wordt gebruikt.
       summary: Subdoeltype verwijderen.
       parameters:
       - in: path
@@ -3237,11 +3336,13 @@ components:
           format: uuid
           readOnly: true
           description: Unieke resource identifier (UUID4).
-        configuraties:
+        positietypeConfiguraties:
           type: array
           items:
-            $ref: '#/components/schemas/NestedConfiguratie'
+            $ref: '#/components/schemas/DoeltypePositietypeConfiguratie'
           readOnly: true
+          description: De positietypen, per configuratie, waarbij dit doeltype kan
+            horen. Wordt ingericht in de beheeromgeving (admin).
         naam:
           type: string
           description: Naam van het doeltype.
@@ -3271,8 +3372,8 @@ components:
           description: Toelichting medewerker van het doeltype.
           maxLength: 1000
       required:
-      - configuraties
       - naam
+      - positietypeConfiguraties
       - uuid
     DoelUpdate:
       type: object
@@ -3390,6 +3491,23 @@ components:
         * `gestart` - Gestart
         * `behaald` - Behaald
         * `afgebroken` - Afgebroken
+    DoeltypePositietypeConfiguratie:
+      type: object
+      description: Een positietype in een configuratie waarbij dit doeltype kan horen.
+      properties:
+        configuratie:
+          type: string
+          format: uuid
+          readOnly: true
+          description: UUID van de configuratie.
+        positietype:
+          type: string
+          format: uuid
+          readOnly: true
+          description: UUID van het positietype binnen deze configuratie.
+      required:
+      - configuratie
+      - positietype
     Domein:
       type: object
       properties:
@@ -3713,6 +3831,24 @@ components:
       - configuraties
       - naam
       - uuid
+    InrichtingDoeltype:
+      type: object
+      properties:
+        doeltype:
+          type: string
+          format: uuid
+          readOnly: true
+          description: UUID van het doeltype.
+        subdoeltypen:
+          type: array
+          items:
+            type: string
+            format: uuid
+          readOnly: true
+          description: UUID's van de subdoeltypen onder dit doeltype.
+      required:
+      - doeltype
+      - subdoeltypen
     NestedConfiguratie:
       type: object
       properties:
@@ -4371,6 +4507,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Positietype'
+    PaginatedSjabloonList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sjabloon'
     PaginatedSubdoelList:
       type: object
       required:
@@ -4481,11 +4640,13 @@ components:
           format: uuid
           readOnly: true
           description: Unieke resource identifier (UUID4).
-        configuraties:
+        positietypeConfiguraties:
           type: array
           items:
-            $ref: '#/components/schemas/NestedConfiguratie'
+            $ref: '#/components/schemas/DoeltypePositietypeConfiguratie'
           readOnly: true
+          description: De positietypen, per configuratie, waarbij dit doeltype kan
+            horen. Wordt ingericht in de beheeromgeving (admin).
         naam:
           type: string
           description: Naam van het doeltype.
@@ -4951,16 +5112,11 @@ components:
         configuraties:
           type: array
           items:
-            $ref: '#/components/schemas/NestedConfiguratie'
-          readOnly: true
-        configuratieUuids:
-          type: array
-          items:
             type: string
             format: uuid
-            writeOnly: true
-          writeOnly: true
-          description: UUID's van de configuraties waarin dit positietype is vastgelegd.
+          readOnly: true
+          description: UUID's van de configuraties waarin dit positietype zit. Wordt
+            ingericht in de beheeromgeving (admin).
         naam:
           type: string
           description: Naam van het positietype.
@@ -5109,11 +5265,13 @@ components:
           format: uuid
           readOnly: true
           description: Unieke resource identifier (UUID4).
-        configuraties:
+        doeltypeConfiguraties:
           type: array
           items:
-            $ref: '#/components/schemas/NestedConfiguratie'
+            $ref: '#/components/schemas/SubdoeltypeDoeltypeConfiguratie'
           readOnly: true
+          description: De doeltypen, per positietype en configuratie, waarbij dit
+            subdoeltype kan horen. Wordt ingericht in de beheeromgeving (admin).
         facetten:
           type: array
           items:
@@ -5452,16 +5610,11 @@ components:
         configuraties:
           type: array
           items:
-            $ref: '#/components/schemas/NestedConfiguratie'
-          readOnly: true
-        configuratieUuids:
-          type: array
-          items:
             type: string
             format: uuid
-            writeOnly: true
-          writeOnly: true
-          description: UUID's van de configuraties waarin dit positietype is vastgelegd.
+          readOnly: true
+          description: UUID's van de configuraties waarin dit positietype zit. Wordt
+            ingericht in de beheeromgeving (admin).
         naam:
           type: string
           description: Naam van het positietype.
@@ -5520,6 +5673,25 @@ components:
         * `ongedaan_maken` - Ongedaan maken
         * `vernietigen` - Vernietigen
         * `overbrengen_depot` - Overbrengen depot
+    Sjabloon:
+      type: object
+      description: |-
+        Eén positietype binnen een configuratie, met zijn doeltypen en
+        subdoeltypen (alleen lezen).
+      properties:
+        positietype:
+          type: string
+          format: uuid
+          readOnly: true
+        doeltypen:
+          type: array
+          items:
+            $ref: '#/components/schemas/InrichtingDoeltype'
+          readOnly: true
+          description: De doeltypen van dit positietype, elk met hun subdoeltypen.
+      required:
+      - doeltypen
+      - positietype
     Subdoel:
       type: object
       properties:
@@ -5750,11 +5922,13 @@ components:
           format: uuid
           readOnly: true
           description: Unieke resource identifier (UUID4).
-        configuraties:
+        doeltypeConfiguraties:
           type: array
           items:
-            $ref: '#/components/schemas/NestedConfiguratie'
+            $ref: '#/components/schemas/SubdoeltypeDoeltypeConfiguratie'
           readOnly: true
+          description: De doeltypen, per positietype en configuratie, waarbij dit
+            subdoeltype kan horen. Wordt ingericht in de beheeromgeving (admin).
         facetten:
           type: array
           items:
@@ -5789,9 +5963,33 @@ components:
           description: Toelichting medewerker van het subdoeltype.
           maxLength: 1000
       required:
-      - configuraties
+      - doeltypeConfiguraties
       - naam
       - uuid
+    SubdoeltypeDoeltypeConfiguratie:
+      type: object
+      description: Een doeltype onder een positietype in een configuratie waarbij
+        dit subdoeltype kan horen.
+      properties:
+        configuratie:
+          type: string
+          format: uuid
+          readOnly: true
+          description: UUID van de configuratie.
+        positietype:
+          type: string
+          format: uuid
+          readOnly: true
+          description: UUID van het positietype binnen deze configuratie.
+        doeltype:
+          type: string
+          format: uuid
+          readOnly: true
+          description: UUID van het doeltype onder dit positietype.
+      required:
+      - configuratie
+      - doeltype
+      - positietype
     Subject:
       type: object
       properties:

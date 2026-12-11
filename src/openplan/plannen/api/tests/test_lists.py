@@ -17,6 +17,10 @@ from openplan.plannen.models.factories.positie import PositieFactory
 from openplan.plannen.models.factories.positietype import PositieTypeFactory
 from openplan.plannen.models.factories.subdoel import SubdoelFactory
 from openplan.plannen.models.factories.subdoeltype import SubdoelTypeFactory
+from openplan.plannen.models.koppelingen import (
+    DoeltypeConfiguratie,
+    PositietypeConfiguratie,
+)
 
 from ...models import Doel, DoelType, Evaluatie, Evaluatietype, Positie, PositieType
 from .api_testcase import APITestCase
@@ -67,11 +71,13 @@ class ListQueryCountTests(APITestCase):
         self.assert_no_query_per_row("doel", DoelFactory.create)
 
     def test_doeltype_list(self) -> None:
-        configuratie = ConfiguratieFactory.create()
-
         def add_doeltype() -> None:
             doeltype = DoelTypeFactory.create()
-            doeltype.configuraties.add(configuratie)
+            sjabloon = PositietypeConfiguratie.objects.create(
+                positietype=PositieTypeFactory.create(),
+                configuratie=ConfiguratieFactory.create(),
+            )
+            doeltype.configuraties.add(sjabloon)
 
         self.assert_no_query_per_row("doeltype", add_doeltype)
 
@@ -79,11 +85,17 @@ class ListQueryCountTests(APITestCase):
         self.assert_no_query_per_row("subdoel", SubdoelFactory.create)
 
     def test_subdoeltype_list(self) -> None:
-        configuratie = ConfiguratieFactory.create()
-
         def add_subdoeltype() -> None:
             subdoeltype = SubdoelTypeFactory.create()
-            subdoeltype.configuraties.add(configuratie)
+            positietype_configuratie = PositietypeConfiguratie.objects.create(
+                positietype=PositieTypeFactory.create(),
+                configuratie=ConfiguratieFactory.create(),
+            )
+            doeltype_configuratie = DoeltypeConfiguratie.objects.create(
+                positietype_configuratie=positietype_configuratie,
+                doeltype=DoelTypeFactory.create(),
+            )
+            subdoeltype.configuraties.add(doeltype_configuratie)
 
         self.assert_no_query_per_row("subdoeltype", add_subdoeltype)
 
