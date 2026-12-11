@@ -4519,4 +4519,4 @@ components:
       name: Authorization
       description: Token-based authentication with required prefix "Token"
 servers:
-- url: /plannen/api/v0
+- url: /plannen/api/v1
