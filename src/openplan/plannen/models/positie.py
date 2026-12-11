@@ -23,7 +23,7 @@ class Positie(models.Model):
     positietype = models.ForeignKey(
         "plannen.PositieType",
         on_delete=models.PROTECT,
-        related_name="postities",
+        related_name="posities",
         help_text=_("Het type van de positie."),
     )
     algoritme = models.CharField(
@@ -34,13 +34,12 @@ class Positie(models.Model):
     )
     naam = models.CharField(
         max_length=255,
-        unique=True,
         help_text=_("Naam van de positie."),
     )
     omschrijving = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Omschrijving van de postitie."),
+        help_text=_("Omschrijving van de positie."),
     )
     gewijzigd_op = models.DateTimeField(
         auto_now=True,
@@ -61,6 +60,15 @@ class Positie(models.Model):
     class Meta:
         verbose_name = _("Positie")
         verbose_name_plural = _("Posities")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["subject", "naam"],
+                name="uniek_positie_naam_per_subject",
+                violation_error_message=_(
+                    "Dit subject heeft al een positie met deze naam."
+                ),
+            ),
+        ]
 
     def __str__(self):
         return self.naam

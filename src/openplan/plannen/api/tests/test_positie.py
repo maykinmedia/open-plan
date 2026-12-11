@@ -81,6 +81,27 @@ class PositieAPITests(APITestCase):
         self.assertEqual(invalid_params[0]["name"], "subjectUuid")
         self.assertFalse(Positie.objects.exists())
 
+    def test_create_positie_dubbele_naam_zelfde_subject(self):
+        PositieFactory.create(subject=self.subject, naam="Test Positie")
+
+        url = reverse("plannen:positie-list")
+        response = self.client.post(url, self.data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        invalid_params = response.json()["invalidParams"]
+        self.assertEqual(invalid_params[0]["name"], "nonFieldErrors")
+        self.assertEqual(invalid_params[0]["code"], "unique")
+        self.assertEqual(Positie.objects.filter(subject=self.subject).count(), 1)
+
+    def test_create_positie_zelfde_naam_ander_subject(self):
+        PositieFactory.create(subject=SubjectFactory.create(), naam="Test Positie")
+
+        url = reverse("plannen:positie-list")
+        response = self.client.post(url, self.data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(Positie.objects.filter(naam="Test Positie").count(), 2)
+
     def test_list_posities(self):
         PositieFactory.create_batch(3, subject=self.subject)
 

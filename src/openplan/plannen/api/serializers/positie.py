@@ -1,6 +1,7 @@
 from django.utils.translation import gettext_lazy as _
 
 from rest_framework import serializers
+from rest_framework.validators import UniqueTogetherValidator
 
 from openplan.plannen.models import Positie, PositieType, Subject
 from openplan.utils.fields import UUIDRelatedField
@@ -68,6 +69,13 @@ class PositieSerializer(serializers.ModelSerializer):
             "uuid": {"read_only": True},
             "gewijzigd_op": {"read_only": True},
         }
+        validators = [
+            UniqueTogetherValidator(
+                queryset=Positie.objects.all(),
+                fields=["subject_uuid", "naam"],
+                message=_("Dit subject heeft al een positie met deze naam."),
+            ),
+        ]
 
 
 class PositieUpdateSerializer(PositieSerializer):

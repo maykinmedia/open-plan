@@ -1,18 +1,18 @@
-from datetime import date, datetime
+from datetime import date
 from unittest.mock import MagicMock, patch
 
 from django.urls import reverse
-from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from rest_framework import status
 from rest_framework.test import APIClient
 from vng_api_common.tests import get_validation_errors
 
-from openplan.plannen.enums.status import Doelstatus
+from openplan.plannen.enums.status import Doelstatus, Typestatus
 from openplan.plannen.models.factories.doel import DoelFactory
 from openplan.plannen.models.factories.doeltype import DoelTypeFactory
 from openplan.plannen.models.factories.positie import PositieFactory
+from openplan.plannen.models.factories.voortgang import VoortgangFactory
 
 from ...metrics import (
     doelen_create_counter,
@@ -31,6 +31,7 @@ class DoelAPITests(APITestCase):
         "De beoogde_einddatum mag niet op een eerdere of dezelfde dag vallen "
         "als de beoogde_startdatum."
     )
+    TYPE_NIET_ACTIEF_ERROR = _("Het gekozen type is niet actief. Kies een actief type.")
 
     def setUp(self):
         super().setUp()
@@ -54,6 +55,29 @@ class DoelAPITests(APITestCase):
 
         doel = Doel.objects.get(uuid=response.data["uuid"])
         self.assertEqual(doel.naam, "Test Doel")
+
+    def test_create_doel_dubbele_naam_zelfde_positie(self):
+        bestaand = DoelFactory.create(naam="Werk vinden")
+        url = reverse("plannen:doel-list")
+        data = {
+            "positieUuid": str(bestaand.positie.uuid),
+            "doeltypeUuid": str(bestaand.doeltype.uuid),
+            "naam": "Werk vinden",
+        }
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "nonFieldErrors")
+        self.assertEqual(error["code"], "unique")
+
+    def test_create_doel_zelfde_naam_andere_positie(self):
+        DoelFactory.create(positie=PositieFactory.create(), naam="Test Doel")
+
+        url = reverse("plannen:doel-list")
+        response = self.client.post(url, self.data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertEqual(Doel.objects.filter(naam="Test Doel").count(), 2)
 
     def test_list_doelens(self):
         DoelFactory.create_batch(3, positie=self.positie)
@@ -176,35 +200,101 @@ class DoelAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.json()["positie"]["uuid"], str(self.positie.uuid))
 
-    def test_update_doel_without_positie(self):
-        doel = DoelFactory.create(positie=self.positie)
+    def test_create_doel_with_niet_actief_doeltype(self):
+        doeltype = DoelTypeFactory.create(status=Typestatus.NIET_ACTIEF)
+
+        url = reverse("plannen:doel-list")
+        data = {**self.data, "doeltypeUuid": str(doeltype.uuid)}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "doeltypeUuid")
+        self.assertEqual(error["code"], "inactive-type")
+        self.assertEqual(error["reason"], self.TYPE_NIET_ACTIEF_ERROR)
+        self.assertFalse(Doel.objects.exists())
+
+    def test_create_doel_with_actief_doeltype(self):
+        doeltype = DoelTypeFactory.create(status=Typestatus.ACTIEF)
+
+        url = reverse("plannen:doel-list")
+        data = {**self.data, "doeltypeUuid": str(doeltype.uuid)}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertTrue(Doel.objects.filter(doeltype=doeltype).exists())
+
+    def test_partial_update_doel_with_niet_actief_doeltype(self):
+        doel = DoelFactory.create()
+        doel.doeltype.status = Typestatus.NIET_ACTIEF
+        doel.doeltype.save()
+
+        url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
+        response = self.client.patch(
+            url, {"naam": "Nog steeds bewerkbaar"}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        doel.refresh_from_db()
+        self.assertEqual(doel.naam, "Nog steeds bewerkbaar")
+
+    def test_update_doel_with_niet_actief_doeltype(self):
+        doel = DoelFactory.create()
+        doel.doeltype.status = Typestatus.NIET_ACTIEF
+        doel.doeltype.save()
+
         url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
         data = {
-            "naam": "Test update Doel",
+            "positieUuid": str(doel.positie.uuid),
+            "doeltypeUuid": str(doel.doeltype.uuid),
+            "naam": "Volledige update",
             "startdatum": str(date.today()),
             "beoogde_startdatum": date.today().isoformat(),
         }
         response = self.client.put(url, data, format="json")
 
-        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        error = get_validation_errors(response, "positieUuid")
-        self.assertEqual(error["code"], "required")
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
         doel.refresh_from_db()
-        self.assertEqual(doel.positie, self.positie)
+        self.assertEqual(doel.naam, "Volledige update")
 
-    def test_partial_update_positie(self):
-        doel = DoelFactory.create(positie=self.positie)
-        nieuwe_positie = PositieFactory.create()
+    def test_update_doel_to_other_niet_actief_doeltype(self):
+        doel = DoelFactory.create()
+        current_type = doel.doeltype
+        inactive_type = DoelTypeFactory.create(status=Typestatus.NIET_ACTIEF)
 
         url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
         response = self.client.patch(
-            url, {"positieUuid": str(nieuwe_positie.uuid)}, format="json"
+            url, {"doeltypeUuid": str(inactive_type.uuid)}, format="json"
         )
 
-        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
-        self.assertEqual(response.json()["positie"]["uuid"], str(nieuwe_positie.uuid))
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "doeltypeUuid")
+        self.assertIsNotNone(error)
+
         doel.refresh_from_db()
-        self.assertEqual(doel.positie, nieuwe_positie)
+        self.assertEqual(doel.doeltype, current_type)
+
+    def test_patch_positie_returns_400_and_does_not_write(self):
+        doel = DoelFactory.create(naam="Origineel")
+        original_positie = doel.positie
+
+        url = reverse("plannen:doel-detail", kwargs={"uuid": doel.uuid})
+        data = {
+            "positieUuid": str(PositieFactory.create().uuid),
+            "naam": "Gewijzigd",
+        }
+
+        response = self.client.patch(url, data, format="json")
+
+        self.assertEqual(
+            response.status_code, status.HTTP_400_BAD_REQUEST, response.json()
+        )
+        invalid_params = response.json()["invalidParams"]
+        self.assertEqual(len(invalid_params), 1)
+        self.assertEqual(invalid_params[0]["name"], "positieUuid")
+
+        doel.refresh_from_db()
+        self.assertEqual(doel.positie, original_positie)
+        self.assertEqual(doel.naam, "Origineel")
 
     def test_create_doel_with_valid_einddatums(self):
         url = reverse("plannen:doel-list")
@@ -329,70 +419,105 @@ class DoelAPITests(APITestCase):
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
 
-    def test_filter_naam_icontains(self):
+    def test_filter_naam(self):
         doel1 = DoelFactory(naam="taalcursus")
         DoelFactory(naam="Rijden")
 
         url = reverse("plannen:doel-list")
-        response = self.client.get(url, {"naam__icontains": "taal"})
 
-        self.assertEqual(response.status_code, 200)
+        with self.subTest("exact"):
+            response = self.client.get(url, {"naam": "taalcursus"})
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 1)
+            self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
+
+        with self.subTest("icontains"):
+            response = self.client.get(url, {"naam__icontains": "TAAL"})
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 1)
+            self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
+
+    def test_filter_omschrijving_icontains(self):
+        doel1 = DoelFactory(omschrijving="Leren fietsen in de stad")
+        DoelFactory(omschrijving="Iets anders")
+
+        url = reverse("plannen:doel-list")
+        response = self.client.get(url, {"omschrijving__icontains": "fietsen"})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
 
-    def test_startdatum_filter(self):
-        doel1 = DoelFactory(
-            startdatum=timezone.make_aware(datetime(2026, 1, 1)),
-        )
-        DoelFactory(
-            startdatum=timezone.make_aware(datetime(2026, 2, 1)),
-        )
+    def test_filter_voortgang_uuid(self):
+        voortgang = VoortgangFactory.create()
+        doel_met_voortgang = DoelFactory(voortgang=voortgang)
+        DoelFactory(voortgang=VoortgangFactory.create())
+        DoelFactory(voortgang=None)
 
         url = reverse("plannen:doel-list")
+        response = self.client.get(url, {"voortgang__uuid": str(voortgang.uuid)})
 
-        with self.subTest("exact"):
-            response = self.client.get(url, {"startdatum": "2026-01-01"})
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(
+            response.data["results"][0]["uuid"], str(doel_met_voortgang.uuid)
+        )
+
+    def _assert_date_filter(self, field, start, eind):
+        """Shared exact/lte/gte checks for a date field filter."""
+        url = reverse("plannen:doel-list")
+        first = DoelFactory(**start)
+        DoelFactory(**eind)
+
+        with self.subTest(f"{field} exact"):
+            response = self.client.get(url, {field: start[field].isoformat()})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             self.assertEqual(response.data["count"], 1)
-            self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
+            self.assertEqual(response.data["results"][0]["uuid"], str(first.uuid))
 
-        with self.subTest("lte"):
-            response = self.client.get(url, {"startdatum__lte": "2026-01-31"})
+        with self.subTest(f"{field} lte"):
+            response = self.client.get(url, {f"{field}__lte": start[field].isoformat()})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             self.assertEqual(response.data["count"], 1)
 
-        with self.subTest("gte"):
-            response = self.client.get(url, {"startdatum__gte": "2026-02-01"})
+        with self.subTest(f"{field} gte"):
+            response = self.client.get(url, {f"{field}__gte": eind[field].isoformat()})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             self.assertEqual(response.data["count"], 1)
+
+    def test_startdatum_filter(self):
+        self._assert_date_filter(
+            "startdatum",
+            {"startdatum": date(2026, 1, 1)},
+            {"startdatum": date(2026, 2, 1)},
+        )
 
     def test_einddatum_filter(self):
-        doel1 = DoelFactory(
-            startdatum=timezone.make_aware(datetime(2026, 1, 1)),
-            einddatum=timezone.make_aware(datetime(2026, 1, 15)),
-        )
-        DoelFactory(
-            startdatum=timezone.make_aware(datetime(2026, 2, 1)),
-            einddatum=timezone.make_aware(datetime(2026, 2, 15)),
+        self._assert_date_filter(
+            "einddatum",
+            {"startdatum": date(2026, 1, 1), "einddatum": date(2026, 1, 15)},
+            {"startdatum": date(2026, 2, 1), "einddatum": date(2026, 2, 15)},
         )
 
-        url = reverse("plannen:doel-list")
+    def test_beoogde_startdatum_filter(self):
+        self._assert_date_filter(
+            "beoogde_startdatum",
+            {"beoogde_startdatum": date(2026, 1, 1)},
+            {"beoogde_startdatum": date(2026, 2, 1)},
+        )
 
-        with self.subTest("exact"):
-            response = self.client.get(url, {"einddatum": "2026-01-15"})
-            self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(response.data["count"], 1)
-            self.assertEqual(response.data["results"][0]["uuid"], str(doel1.uuid))
-
-        with self.subTest("lte"):
-            response = self.client.get(url, {"einddatum__lte": "2026-01-31"})
-            self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(response.data["count"], 1)
-
-        with self.subTest("gte"):
-            response = self.client.get(url, {"einddatum__gte": "2026-02-01"})
-            self.assertEqual(response.status_code, status.HTTP_200_OK)
-            self.assertEqual(response.data["count"], 1)
+    def test_beoogde_einddatum_filter(self):
+        self._assert_date_filter(
+            "beoogde_einddatum",
+            {
+                "beoogde_startdatum": date(2026, 1, 1),
+                "beoogde_einddatum": date(2026, 1, 15),
+            },
+            {
+                "beoogde_startdatum": date(2026, 2, 1),
+                "beoogde_einddatum": date(2026, 2, 15),
+            },
+        )
 
     @patch.object(doelen_create_counter, "add", wraps=doelen_create_counter.add)
     def test_create_doel_increments_metric(self, mock_add: MagicMock):

@@ -5,6 +5,7 @@ from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
 
+from openplan.plannen.api.filtersets.doeltype import DoeltypeFilter
 from openplan.plannen.models.doeltype import DoelType
 from openplan.utils.mixins import ProtectedDestroyMixin
 
@@ -46,11 +47,9 @@ logger = structlog.stdlib.get_logger(__name__)
     ),
 )
 class DoelTypeViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
-    queryset = DoelType.objects.order_by("naam")
+    queryset = DoelType.objects.prefetch_related("configuraties").order_by("naam")
     serializer_class = DoelTypeSerializer
-    filterset_fields = {
-        "naam",
-    }
+    filterset_class = DoeltypeFilter
     lookup_field = "uuid"
     permission_classes = (IsAuthenticated,)
 

@@ -1,6 +1,7 @@
 from django.utils.translation import gettext_lazy as _
 
 from rest_framework import serializers
+from rest_framework.validators import UniqueTogetherValidator
 
 from openplan.plannen.models import Positie
 from openplan.plannen.models.doel import Doel
@@ -9,7 +10,7 @@ from openplan.utils.fields import UUIDRelatedField
 
 from .doeltype import NestedDoelTypeSerializer
 from .positie import NestedPositieSerializer
-from .validators import IsImmutableValidator, StartBeforeEndValidator
+from .validators import IsActiveValidator, IsImmutableValidator, StartBeforeEndValidator
 
 
 class NestedDoelSerializer(serializers.ModelSerializer):
@@ -46,7 +47,10 @@ class DoelSerializer(serializers.ModelSerializer):
         write_only=True,
         source="doeltype",
         help_text=_("UUID van de gekoppelde doeltype."),
-        validators=[IsImmutableValidator()],
+        validators=[
+            IsImmutableValidator(),
+            IsActiveValidator(),
+        ],
     )
     positie = NestedPositieSerializer(
         read_only=True,
@@ -56,6 +60,9 @@ class DoelSerializer(serializers.ModelSerializer):
         write_only=True,
         source="positie",
         help_text=_("UUID van de positie."),
+        validators=[
+            IsImmutableValidator(),
+        ],
     )
 
     class Meta:
@@ -87,10 +94,17 @@ class DoelSerializer(serializers.ModelSerializer):
         validators = [
             StartBeforeEndValidator("startdatum", "einddatum"),
             StartBeforeEndValidator("beoogde_startdatum", "beoogde_einddatum"),
+            UniqueTogetherValidator(
+                queryset=Doel.objects.all(),
+                fields=["positie_uuid", "naam"],
+                message=_("Deze positie heeft al een doel met deze naam."),
+            ),
         ]
 
+
+class DoelUpdateSerializer(DoelSerializer):
     def get_fields(self):
         fields = super().get_fields()
-        if self.instance is not None:
-            fields["doeltype_uuid"].required = False
+        fields["doeltype_uuid"].required = False
+        fields["positie_uuid"].required = False
         return fields

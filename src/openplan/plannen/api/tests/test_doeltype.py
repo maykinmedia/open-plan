@@ -5,11 +5,13 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 
+from openplan.plannen.enums.status import Typestatus
 from openplan.plannen.metrics import (
     doeltypen_create_counter,
     doeltypen_delete_counter,
     doeltypen_update_counter,
 )
+from openplan.plannen.models.factories.configuratie import ConfiguratieFactory
 from openplan.plannen.models.factories.doel import DoelFactory
 from openplan.plannen.models.factories.doeltype import DoelTypeFactory
 
@@ -139,6 +141,77 @@ class DoelTypeAPITests(APITestCase):
         self.assertEqual(data["count"], 1)
         self.assertEqual(data["results"][0]["uuid"], str(doeltype_match.uuid))
         self.assertEqual(data["results"][0]["naam"], "hoofddoel")
+
+    def test_filter_doeltype_by_naam_icontains(self):
+        doeltype_match = DoelTypeFactory.create(naam="Hoofddoel")
+        DoelTypeFactory.create(naam="werk")
+
+        url = reverse("plannen:doeltype-list")
+        response = self.client.get(url, {"naam__icontains": "hoofd"})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(doeltype_match.uuid))
+
+    def test_filter_doeltype_by_status(self):
+        doeltype_match = DoelTypeFactory.create(status=Typestatus.ACTIEF)
+        DoelTypeFactory.create(status=Typestatus.NIET_ACTIEF)
+
+        url = reverse("plannen:doeltype-list")
+        response = self.client.get(url, {"status": Typestatus.ACTIEF})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(doeltype_match.uuid))
+
+    def test_filter_doeltype_by_omschrijving_icontains(self):
+        doeltype_match = DoelTypeFactory.create(omschrijving="Werk vinden in de regio")
+        DoelTypeFactory.create(omschrijving="Iets anders")
+
+        url = reverse("plannen:doeltype-list")
+        response = self.client.get(url, {"omschrijving__icontains": "regio"})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(doeltype_match.uuid))
+
+    def test_filter_doeltype_by_configuratie_uuid(self):
+        configuratie = ConfiguratieFactory.create()
+        doeltype_match = DoelTypeFactory.create()
+        doeltype_match.configuraties.set([configuratie])
+        DoelTypeFactory.create().configuraties.set([ConfiguratieFactory.create()])
+
+        url = reverse("plannen:doeltype-list")
+        response = self.client.get(url, {"configuraties__uuid": str(configuratie.uuid)})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(doeltype_match.uuid))
+
+    def test_filter_doeltype_by_configuratie_uuids(self):
+        configuratie1 = ConfiguratieFactory.create()
+        configuratie2 = ConfiguratieFactory.create()
+
+        doeltype1 = DoelTypeFactory.create()
+        doeltype1.configuraties.set([configuratie1])
+        doeltype2 = DoelTypeFactory.create()
+        doeltype2.configuraties.set([configuratie2])
+        doeltype3 = DoelTypeFactory.create()
+        doeltype3.configuraties.set([configuratie1, configuratie2])
+        DoelTypeFactory.create().configuraties.set([ConfiguratieFactory.create()])
+
+        url = reverse("plannen:doeltype-list")
+        response = self.client.get(
+            url,
+            {"configuraties__uuids": f"{configuratie1.uuid},{configuratie2.uuid}"},
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 3)
+        self.assertEqual(
+            {result["uuid"] for result in response.data["results"]},
+            {str(doeltype1.uuid), str(doeltype2.uuid), str(doeltype3.uuid)},
+        )
 
     @patch.object(doeltypen_create_counter, "add", wraps=doeltypen_create_counter.add)
     def test_create_doeltype_increments_metric(self, mock_add: MagicMock):

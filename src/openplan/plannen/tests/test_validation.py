@@ -11,6 +11,7 @@ from openplan.plannen.models.factories.evaluatie import (
     EvaluatieTypeFactory,
 )
 from openplan.plannen.models.factories.plan import PlanFactory
+from openplan.plannen.models.factories.positie import PositieFactory
 from openplan.plannen.models.factories.subdoel import SubdoelFactory
 from openplan.plannen.models.factories.subdoeltype import SubdoelTypeFactory
 from openplan.plannen.models.positietype import PositieType
@@ -214,6 +215,15 @@ class SubDoelTests(TestCase):
         )
         subdoel.clean()
 
+    def test_clean_rejects_doel_change(self):
+        subdoel = SubdoelFactory.create()
+        subdoel.doel = DoelFactory.create()
+
+        with self.assertRaises(ValidationError) as cm:
+            subdoel.clean()
+
+        self.assertIn("doel", cm.exception.message_dict)
+
 
 class DoelModelTests(TestCase):
     def test_full_clean_rejects_doeltype_change(self):
@@ -225,11 +235,62 @@ class DoelModelTests(TestCase):
 
         self.assertIn("doeltype", cm.exception.message_dict)
 
+    def test_clean_rejects_positie_change(self):
+        doel = DoelFactory.create()
+        doel.positie = PositieFactory.create()
+
+        with self.assertRaises(ValidationError) as cm:
+            doel.clean()
+
+        self.assertIn("positie", cm.exception.message_dict)
+
     def test_full_clean_allows_other_changes(self):
         doel = DoelFactory.create()
         doel.naam = "Nieuwe naam"
 
         doel.clean()
+
+    def test_clean_rejects_niet_actief_doeltype_on_create(self):
+        doel = DoelFactory.build(
+            positie=PositieFactory.create(),
+            doeltype=DoelTypeFactory.create(status=Typestatus.NIET_ACTIEF),
+        )
+
+        with self.assertRaises(ValidationError) as cm:
+            doel.clean()
+
+        self.assertIn("doeltype", cm.exception.message_dict)
+
+    def test_clean_rejects_change_to_niet_actief_doeltype(self):
+        doel = DoelFactory.create()
+        doel.doeltype = DoelTypeFactory.create(status=Typestatus.NIET_ACTIEF)
+
+        with self.assertRaises(ValidationError) as cm:
+            doel.clean()
+
+        self.assertIn("doeltype", cm.exception.message_dict)
+
+    def test_clean_allows_keeping_niet_actief_doeltype(self):
+        doel = DoelFactory.create()
+        doel.doeltype.status = Typestatus.NIET_ACTIEF
+        doel.doeltype.save()
+
+        doel.clean()
+
+    def test_naam_uniek_per_positie(self):
+        bestaand = DoelFactory.create(naam="Werk vinden")
+        doel = DoelFactory.build(
+            positie=bestaand.positie, doeltype=bestaand.doeltype, naam="Werk vinden"
+        )
+
+        with self.assertRaises(ValidationError):
+            doel.validate_constraints()
+
+    def test_zelfde_naam_bij_andere_positie_mag(self):
+        DoelFactory.create(naam="Werk vinden")
+        doel = DoelFactory.create(naam="Werk vinden")
+
+        doel.validate_constraints()
 
 
 class SubdoelModelTests(TestCase):
@@ -247,6 +308,48 @@ class SubdoelModelTests(TestCase):
         subdoel.naam = "Nieuwe naam"
 
         subdoel.clean()
+
+    def test_clean_rejects_niet_actief_subdoeltype_on_create(self):
+        subdoel = SubdoelFactory.build(
+            doel=DoelFactory.create(),
+            subdoeltype=SubdoelTypeFactory.create(status=Typestatus.NIET_ACTIEF),
+        )
+
+        with self.assertRaises(ValidationError) as cm:
+            subdoel.clean()
+
+        self.assertIn("subdoeltype", cm.exception.message_dict)
+
+    def test_clean_rejects_change_to_niet_actief_subdoeltype(self):
+        subdoel = SubdoelFactory.create()
+        subdoel.subdoeltype = SubdoelTypeFactory.create(status=Typestatus.NIET_ACTIEF)
+
+        with self.assertRaises(ValidationError) as cm:
+            subdoel.clean()
+
+        self.assertIn("subdoeltype", cm.exception.message_dict)
+
+    def test_clean_allows_keeping_niet_actief_subdoeltype(self):
+        subdoel = SubdoelFactory.create()
+        subdoel.subdoeltype.status = Typestatus.NIET_ACTIEF
+        subdoel.subdoeltype.save()
+
+        subdoel.clean()
+
+    def test_naam_uniek_per_doel(self):
+        bestaand = SubdoelFactory.create(naam="CV maken")
+        subdoel = SubdoelFactory.build(
+            doel=bestaand.doel, subdoeltype=bestaand.subdoeltype, naam="CV maken"
+        )
+
+        with self.assertRaises(ValidationError):
+            subdoel.validate_constraints()
+
+    def test_zelfde_naam_bij_ander_doel_mag(self):
+        SubdoelFactory.create(naam="CV maken")
+        subdoel = SubdoelFactory.create(naam="CV maken")
+
+        subdoel.validate_constraints()
 
 
 class EvaluatieModelTests(TestCase):
