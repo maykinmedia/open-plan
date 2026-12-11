@@ -2,6 +2,10 @@
 Open Plan
 =========
 
+.. image:: https://raw.githubusercontent.com/maykinmedia/open-plan/refs/heads/main/.github/assets/open-plan-logo.svg
+    :height: 100px
+    :alt: Open Plan
+
 :Version: 0.1.0
 :Source: https://github.com/maykinmedia/open-plan
 :Keywords: ``Plannen``
@@ -100,7 +104,7 @@ Licensed under the EUPL_
 
 .. _`English version`: README.EN.rst
 
-.. _`Maykin B.V.`: https://www.maykinmedia.nl
+.. _`Maykin B.V.`: https://www.maykin.nl
 
 .. _`EUPL`: LICENSE.md
 

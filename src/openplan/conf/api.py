@@ -29,7 +29,7 @@ SPECTACULAR_SETTINGS = {
     "CONTACT": {
         "url": "https://github.com/maykinmedia/open-plan",
         "name": "Maykin Media",
-        "email": "support@maykinmedia.nl",
+        "email": "support@maykin.nl",
     },
     "SERVE_INCLUDE_SCHEMA": False,
     "SWAGGER_UI_DIST": "SIDECAR",
