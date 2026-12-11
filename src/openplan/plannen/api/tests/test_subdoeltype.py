@@ -7,8 +7,14 @@ from vng_api_common.tests import get_validation_errors
 
 from openplan.plannen.enums.status import Typestatus
 from openplan.plannen.models.factories.configuratie import ConfiguratieFactory
+from openplan.plannen.models.factories.doeltype import DoelTypeFactory
+from openplan.plannen.models.factories.positietype import PositieTypeFactory
 from openplan.plannen.models.factories.subdoel import SubdoelFactory
 from openplan.plannen.models.factories.subdoeltype import SubdoelTypeFactory
+from openplan.plannen.models.koppelingen import (
+    DoeltypeConfiguratie,
+    PositietypeConfiguratie,
+)
 
 from ...models.subdoeltype import SubdoelType
 from .api_testcase import APITestCase
@@ -24,6 +30,15 @@ class SubdoeltypeAPITests(APITestCase):
     def setUp(self):
         super().setUp()
         self.configuratie = ConfiguratieFactory.create()
+        self.positietype = PositieTypeFactory.create()
+        self.doeltype = DoelTypeFactory.create()
+        self.positietype_configuratie = PositietypeConfiguratie.objects.create(
+            positietype=self.positietype, configuratie=self.configuratie
+        )
+        self.doeltype_configuratie = DoeltypeConfiguratie.objects.create(
+            positietype_configuratie=self.positietype_configuratie,
+            doeltype=self.doeltype,
+        )
 
         self.data = {
             "naam": "Test Subdoeltype",
@@ -49,18 +64,23 @@ class SubdoeltypeAPITests(APITestCase):
             subdoeltype.toelichting_medewerker, "Toelichting voor de medewerker"
         )
 
-    def test_create_subdoeltype_configuraties_are_read_only(self):
+    def test_create_subdoeltype_doeltype_configuraties_are_read_only(self):
         url = reverse("plannen:subdoeltype-list")
         data = {
             **self.data,
-            "configuraties": [{"uuid": str(self.configuratie.uuid)}],
-            "configuratieUuids": [str(self.configuratie.uuid)],
+            "doeltypeConfiguraties": [
+                {
+                    "configuratie": str(self.configuratie.uuid),
+                    "positietype": str(self.positietype.uuid),
+                    "doeltype": str(self.doeltype.uuid),
+                }
+            ],
         }
         response = self.client.post(url, data, format="json")
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
-        self.assertEqual(response.json()["configuraties"], [])
-        self.assertNotIn("configuratieUuids", response.json())
+        self.assertEqual(response.json()["doeltypeConfiguraties"], [])
+        self.assertNotIn("configuraties", response.json())
 
         subdoeltype = SubdoelType.objects.get(uuid=response.data["uuid"])
         self.assertFalse(subdoeltype.configuraties.exists())
@@ -78,7 +98,7 @@ class SubdoeltypeAPITests(APITestCase):
         for subdoeltype_data in data:
             self.assertIn("uuid", subdoeltype_data)
             self.assertIn("facetten", subdoeltype_data)
-            self.assertIn("configuraties", subdoeltype_data)
+            self.assertIn("doeltypeConfiguraties", subdoeltype_data)
 
     def test_retrieve_subdoeltype(self):
         subdoeltype = SubdoelTypeFactory.create()
@@ -88,17 +108,19 @@ class SubdoeltypeAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["uuid"], str(subdoeltype.uuid))
 
-    def test_retrieve_subdoeltype_shows_nested_configuraties(self):
+    def test_retrieve_subdoeltype_returns_doeltype_configuraties(self):
         subdoeltype = SubdoelTypeFactory.create()
-        subdoeltype.configuraties.set([self.configuratie])
+        subdoeltype.configuraties.add(self.doeltype_configuratie)
 
         url = reverse("plannen:subdoeltype-detail", kwargs={"uuid": subdoeltype.uuid})
         response = self.client.get(url)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        data = response.json()
-        self.assertEqual(len(data["configuraties"]), 1)
-        self.assertEqual(data["configuraties"][0]["uuid"], str(self.configuratie.uuid))
+        data = response.json()["doeltypeConfiguraties"]
+        self.assertEqual(len(data), 1)
+        self.assertEqual(data[0]["configuratie"], str(self.configuratie.uuid))
+        self.assertEqual(data[0]["positietype"], str(self.positietype.uuid))
+        self.assertEqual(data[0]["doeltype"], str(self.doeltype.uuid))
 
     def test_retrieve_unknown_subdoeltype(self):
         url = reverse("plannen:subdoeltype-detail", kwargs={"uuid": ONBEKENDE_UUID})
@@ -120,15 +142,17 @@ class SubdoeltypeAPITests(APITestCase):
         self.assertEqual(subdoeltype.naam, "Test update Subdoeltype")
         self.assertEqual(subdoeltype.omschrijving, "Beschrijving update test")
 
-    def test_update_keeps_configuraties(self):
+    def test_update_keeps_doeltype_configuraties(self):
         subdoeltype = SubdoelTypeFactory.create()
-        subdoeltype.configuraties.set([self.configuratie])
+        subdoeltype.configuraties.add(self.doeltype_configuratie)
 
         url = reverse("plannen:subdoeltype-detail", kwargs={"uuid": subdoeltype.uuid})
         response = self.client.put(url, self.data, format="json")
 
         self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
-        self.assertEqual(list(subdoeltype.configuraties.all()), [self.configuratie])
+        self.assertEqual(
+            list(subdoeltype.configuraties.all()), [self.doeltype_configuratie]
+        )
 
     def test_partial_update_subdoeltype(self):
         subdoeltype = SubdoelTypeFactory.create(naam="Origineel")
@@ -291,6 +315,18 @@ class SubdoeltypeAPITests(APITestCase):
         )
         self.assertTrue(SubdoelType.objects.filter(uuid=subdoeltype.uuid).exists())
 
+    def test_delete_subdoeltype_in_configuratie_returns_400(self):
+        subdoeltype = SubdoelTypeFactory.create()
+        subdoeltype.configuraties.add(self.doeltype_configuratie)
+
+        url = reverse("plannen:subdoeltype-detail", kwargs={"uuid": subdoeltype.uuid})
+        response = self.client.delete(url)
+
+        self.assertEqual(
+            response.status_code, status.HTTP_400_BAD_REQUEST, response.json()
+        )
+        self.assertTrue(SubdoelType.objects.filter(uuid=subdoeltype.uuid).exists())
+
     def test_authentication_required(self):
         client = APIClient()
         url = reverse("plannen:subdoeltype-list")
@@ -398,43 +434,131 @@ class SubdoeltypeAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["count"], 0)
 
-    def test_filter_configuratie_uuid(self):
+    def test_filter_configuratie(self):
         subdoeltype1 = SubdoelTypeFactory()
-        subdoeltype1.configuraties.set([self.configuratie])
-        subdoeltype2 = SubdoelTypeFactory()
-        subdoeltype2.configuraties.set([ConfiguratieFactory.create()])
+        subdoeltype1.configuraties.add(self.doeltype_configuratie)
+
+        andere_positietype_configuratie = PositietypeConfiguratie.objects.create(
+            positietype=PositieTypeFactory.create(),
+            configuratie=ConfiguratieFactory.create(),
+        )
+        andere_doeltype_configuratie = DoeltypeConfiguratie.objects.create(
+            positietype_configuratie=andere_positietype_configuratie,
+            doeltype=DoelTypeFactory.create(),
+        )
+        SubdoelTypeFactory().configuraties.add(andere_doeltype_configuratie)
 
         url = reverse("plannen:subdoeltype-list")
-        response = self.client.get(
-            url, {"configuraties__uuid": str(self.configuratie.uuid)}
-        )
+        response = self.client.get(url, {"configuratie": str(self.configuratie.uuid)})
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(subdoeltype1.uuid))
 
-    def test_filter_configuratie_uuids(self):
-        configuratie2 = ConfiguratieFactory.create()
+    def test_filter_configuratie_geen_dubbelen(self):
+        tweede_doeltype_configuratie = DoeltypeConfiguratie.objects.create(
+            positietype_configuratie=self.positietype_configuratie,
+            doeltype=DoelTypeFactory.create(),
+        )
+        subdoeltype = SubdoelTypeFactory()
+        subdoeltype.configuraties.add(
+            self.doeltype_configuratie, tweede_doeltype_configuratie
+        )
+
+        url = reverse("plannen:subdoeltype-list")
+        response = self.client.get(url, {"configuratie": str(self.configuratie.uuid)})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+
+    def test_filter_positietype(self):
         subdoeltype1 = SubdoelTypeFactory()
-        subdoeltype1.configuraties.set([self.configuratie])
+        subdoeltype1.configuraties.add(self.doeltype_configuratie)
 
-        subdoeltype2 = SubdoelTypeFactory()
-        subdoeltype2.configuraties.set([configuratie2])
+        ander_positietype_configuratie = PositietypeConfiguratie.objects.create(
+            positietype=PositieTypeFactory.create(), configuratie=self.configuratie
+        )
+        andere_doeltype_configuratie = DoeltypeConfiguratie.objects.create(
+            positietype_configuratie=ander_positietype_configuratie,
+            doeltype=self.doeltype,
+        )
+        SubdoelTypeFactory().configuraties.add(andere_doeltype_configuratie)
 
-        subdoeltype3 = SubdoelTypeFactory()
-        subdoeltype3.configuraties.set([self.configuratie, configuratie2])
+        url = reverse("plannen:subdoeltype-list")
+        response = self.client.get(url, {"positietype": str(self.positietype.uuid)})
 
-        SubdoelTypeFactory().configuraties.set([ConfiguratieFactory.create()])
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subdoeltype1.uuid))
+
+    def test_filter_doeltype(self):
+        subdoeltype1 = SubdoelTypeFactory()
+        subdoeltype1.configuraties.add(self.doeltype_configuratie)
+
+        andere_doeltype_configuratie = DoeltypeConfiguratie.objects.create(
+            positietype_configuratie=self.positietype_configuratie,
+            doeltype=DoelTypeFactory.create(),
+        )
+        SubdoelTypeFactory().configuraties.add(andere_doeltype_configuratie)
+
+        url = reverse("plannen:subdoeltype-list")
+        response = self.client.get(url, {"doeltype": str(self.doeltype.uuid)})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subdoeltype1.uuid))
+
+    def test_filter_configuratie_positietype_en_doeltype(self):
+        werk_2027 = ConfiguratieFactory.create()
+        positietype_2027 = PositietypeConfiguratie.objects.create(
+            positietype=self.positietype, configuratie=werk_2027
+        )
+        doeltype_2027 = DoeltypeConfiguratie.objects.create(
+            positietype_configuratie=positietype_2027, doeltype=self.doeltype
+        )
+        subdoeltype_2026 = SubdoelTypeFactory()
+        subdoeltype_2026.configuraties.add(self.doeltype_configuratie)
+        SubdoelTypeFactory().configuraties.add(doeltype_2027)
 
         url = reverse("plannen:subdoeltype-list")
         response = self.client.get(
             url,
-            {"configuraties__uuids": f"{self.configuratie.uuid},{configuratie2.uuid}"},
+            {
+                "configuratie": str(self.configuratie.uuid),
+                "positietype": str(self.positietype.uuid),
+                "doeltype": str(self.doeltype.uuid),
+            },
         )
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(response.data["count"], 3)
+        self.assertEqual(response.data["count"], 1)
         self.assertEqual(
-            {result["uuid"] for result in response.data["results"]},
-            {str(subdoeltype1.uuid), str(subdoeltype2.uuid), str(subdoeltype3.uuid)},
+            response.data["results"][0]["uuid"], str(subdoeltype_2026.uuid)
         )
+
+    def test_filter_configuratie_en_doeltype_zelfde_koppeling(self):
+        werk_2027 = ConfiguratieFactory.create()
+        positietype_2027 = PositietypeConfiguratie.objects.create(
+            positietype=self.positietype, configuratie=werk_2027
+        )
+        doeltype_2027 = DoeltypeConfiguratie.objects.create(
+            positietype_configuratie=positietype_2027, doeltype=self.doeltype
+        )
+        ander_doeltype_2026 = DoeltypeConfiguratie.objects.create(
+            positietype_configuratie=self.positietype_configuratie,
+            doeltype=DoelTypeFactory.create(),
+        )
+        subdoeltype = SubdoelTypeFactory()
+        subdoeltype.configuraties.add(ander_doeltype_2026, doeltype_2027)
+
+        url = reverse("plannen:subdoeltype-list")
+        response = self.client.get(
+            url,
+            {
+                "configuratie": str(self.configuratie.uuid),
+                "doeltype": str(self.doeltype.uuid),
+            },
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 0)

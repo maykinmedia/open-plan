@@ -1,10 +1,12 @@
 from django.db import transaction
+from django.db.models import Prefetch
 
 import structlog
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
 
+from openplan.plannen.models.koppelingen import SubdoeltypeConfiguratie
 from openplan.plannen.models.subdoeltype import SubdoelType
 from openplan.utils.mixins import ProtectedDestroyMixin
 
@@ -18,7 +20,7 @@ logger = structlog.stdlib.get_logger(__name__)
 @extend_schema_view(
     list=extend_schema(
         summary="Alle subdoeltypen opvragen.",
-        description="Deze lijst kan gefilterd wordt met query-string parameters.",
+        description="Deze lijst kan gefilterd worden met query-string parameters.",
     ),
     retrieve=extend_schema(
         summary="Een specifiek subdoeltype opvragen.",
@@ -38,11 +40,27 @@ logger = structlog.stdlib.get_logger(__name__)
     ),
     destroy=extend_schema(
         summary="Subdoeltype verwijderen.",
-        description="Verwijder een specifiek subdoeltype.",
+        description=(
+            "Verwijder een specifiek subdoeltype. Kan niet zolang het "
+            "subdoeltype in een configuratie zit of door subdoelen wordt gebruikt."
+        ),
     ),
 )
 class SubdoelTypeViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
-    queryset = SubdoelType.objects.prefetch_related("configuraties").order_by("naam")
+    queryset = SubdoelType.objects.prefetch_related(
+        Prefetch(
+            "sjabloon_koppelingen",
+            queryset=SubdoeltypeConfiguratie.objects.select_related(
+                "doeltype_configuratie__doeltype",
+                "doeltype_configuratie__positietype_configuratie__configuratie",
+                "doeltype_configuratie__positietype_configuratie__positietype",
+            ).order_by(
+                "doeltype_configuratie__positietype_configuratie__configuratie__naam",
+                "doeltype_configuratie__positietype_configuratie__positietype__naam",
+                "doeltype_configuratie__doeltype__naam",
+            ),
+        ),
+    ).order_by("naam")
     serializer_class = SubdoeltypeSerializer
     filterset_class = SubdoeltypeFilter
     lookup_field = "uuid"
