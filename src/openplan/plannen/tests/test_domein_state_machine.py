@@ -3,6 +3,7 @@ Whatever sequence of validated writes (model full_clean / admin form) runs:
   I1  a positietype's configuraties span at most one domein
   I2  a positie's domein is its positietype's domein (if the type has one)
   I3  all posities of one positietype share one domein
+  I4  every positie still passes its own full_clean()
 """
 
 import itertools
@@ -19,7 +20,8 @@ from hypothesis.stateful import (
     run_state_machine_as_test,
 )
 
-from openplan.plannen.admin.positietype import PositieTypeAdminForm
+from openplan.plannen.admin.positietype import PositieTypeAdmin
+from openplan.plannen.api.serializers.configuratie import ConfiguratieSerializer
 from openplan.plannen.models import Configuratie, Domein, Positie, PositieType
 from openplan.plannen.models.factories.subject import SubjectFactory
 
@@ -88,7 +90,7 @@ class DomeinMachine(RuleBasedStateMachine):
     @rule(t=idx(N_TYPE), cs=st.sets(idx(N_CONFIG)))
     def set_configuraties(self, t, cs):
         positietype = self.types[t]
-        form = PositieTypeAdminForm(
+        form = PositieTypeAdmin.form(
             instance=positietype,
             data={
                 "naam": positietype.naam,
@@ -99,11 +101,26 @@ class DomeinMachine(RuleBasedStateMachine):
         if form.is_valid():
             form.save()
 
+    @rule(c=idx(N_CONFIG))
+    def delete_configuratie(self, c):  # admin delete / DELETE /configuratie
+        Configuratie.objects.filter(pk=self.configs[c].pk).delete()
+
     @rule(c=idx(N_CONFIG), d=idx(N_DOMEIN))
-    def change_configuratie_domein(self, c, d):
-        config = Configuratie.objects.get(pk=self.configs[c].pk)
-        config.domein = self.domeinen[d]
-        save_validated(config)
+    def change_configuratie_domein(self, c, d):  # replaces the existing rule
+        config = Configuratie.objects.filter(pk=self.configs[c].pk).first()
+        if config:
+            config.domein = self.domeinen[d]
+            save_validated(config)
+
+    @rule(c=idx(N_CONFIG), d=idx(N_DOMEIN))
+    def api_patch_configuratie_domein(self, c, d):
+        config = Configuratie.objects.filter(pk=self.configs[c].pk).first()
+        if config:
+            serializer = ConfiguratieSerializer(
+                config, data={"domein_uuid": str(self.domeinen[d].uuid)}, partial=True
+            )
+            if serializer.is_valid():
+                serializer.save()
 
     def type_domeinen(self):
         return {
@@ -130,6 +147,28 @@ class DomeinMachine(RuleBasedStateMachine):
         for t in PositieType.objects.all():
             ds = set(t.posities.values_list("domein_id", flat=True))
             assert len(ds) <= 1, (t.naam, ds)
+
+    @invariant()
+    def i4_every_positie_still_validates(self):
+        for p in Positie.objects.all():
+            try:
+                p.full_clean()
+            except ValidationError as e:
+                raise AssertionError((p.naam, e.message_dict)) from e
+
+    @invariant()
+    def i5_every_positietype_still_saves_unchanged(self):
+        for t in PositieType.objects.all():
+            form = PositieTypeAdmin.form(
+                instance=t,
+                data={
+                    "naam": t.naam,
+                    "status": t.status,
+                    "configuraties": [str(c.pk) for c in t.configuraties.all()],
+                },
+            )
+            if not form.is_valid():
+                raise AssertionError((t.naam, form.errors))
 
 
 class DomeinMachineTest(TestCase):

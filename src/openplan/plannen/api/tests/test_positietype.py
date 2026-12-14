@@ -78,7 +78,7 @@ class PositietypeAPITests(APITestCase):
         response = self.client.post(url, data, format="json")
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        error = get_validation_errors(response, "configuraties")
+        error = get_validation_errors(response, "configuratieUuids")
         self.assertEqual(error["code"], "invalid-domein")
         self.assertFalse(PositieType.objects.exists())
 
@@ -100,6 +100,54 @@ class PositietypeAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIsNotNone(get_validation_errors(response, "configuratieUuids"))
         self.assertFalse(PositieType.objects.exists())
+
+    def test_partial_update_after_last_configuratie_deleted(self):
+        positietype = PositieTypeFactory.create()
+        positietype.configuraties.set([self.configuratie])
+        PositieFactory.create(positietype=positietype)
+        self.configuratie.delete()
+
+        url = reverse("plannen:positietype-detail", kwargs={"uuid": positietype.uuid})
+        response = self.client.patch(url, {"omschrijving": "Nieuw"}, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        positietype.refresh_from_db()
+        self.assertEqual(positietype.omschrijving, "Nieuw")
+
+    def test_relink_configuratie_other_domein_after_last_configuratie_deleted(self):
+        positietype = PositieTypeFactory.create()
+        positietype.configuraties.set([self.configuratie])
+        PositieFactory.create(positietype=positietype)
+        self.configuratie.delete()
+
+        url = reverse("plannen:positietype-detail", kwargs={"uuid": positietype.uuid})
+        response = self.client.patch(
+            url,
+            {"configuratieUuids": [str(self.inkomen_configuratie.uuid)]},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "configuratieUuids")
+        self.assertEqual(error["code"], "invalid-domein")
+        self.assertFalse(positietype.configuraties.exists())
+
+    def test_relink_configuratie_same_domein_after_last_configuratie_deleted(self):
+        positietype = PositieTypeFactory.create()
+        positietype.configuraties.set([self.configuratie])
+        PositieFactory.create(positietype=positietype)
+        self.configuratie.delete()
+        configuratie2 = ConfiguratieFactory.create(domein=self.werk)
+
+        url = reverse("plannen:positietype-detail", kwargs={"uuid": positietype.uuid})
+        response = self.client.patch(
+            url,
+            {"configuratieUuids": [str(configuratie2.uuid)]},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        self.assertEqual(list(positietype.configuraties.all()), [configuratie2])
 
     def test_create_positietype_with_doelpositie(self):
         doelpositie = PositieTypeFactory.create()
@@ -224,7 +272,7 @@ class PositietypeAPITests(APITestCase):
         response = self.client.patch(url, data, format="json")
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        error = get_validation_errors(response, "configuraties")
+        error = get_validation_errors(response, "configuratieUuids")
         self.assertEqual(error["code"], "invalid-domein")
         self.assertEqual(list(positietype.configuraties.all()), [self.configuratie])
 
@@ -256,7 +304,7 @@ class PositietypeAPITests(APITestCase):
         )
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        error = get_validation_errors(response, "configuraties")
+        error = get_validation_errors(response, "configuratieUuids")
         self.assertEqual(error["code"], "invalid-domein")
         self.assertEqual(list(positietype.configuraties.all()), [self.configuratie])
 
@@ -269,7 +317,7 @@ class PositietypeAPITests(APITestCase):
         response = self.client.patch(url, {"configuratieUuids": []}, format="json")
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        error = get_validation_errors(response, "configuraties")
+        error = get_validation_errors(response, "configuratieUuids")
         self.assertEqual(error["code"], "invalid-domein")
         self.assertEqual(list(positietype.configuraties.all()), [self.configuratie])
 

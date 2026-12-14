@@ -129,7 +129,7 @@ class PositieAPITests(APITestCase):
         response = self.client.post(url, data, format="json")
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        error = get_validation_errors(response, "positietype")
+        error = get_validation_errors(response, "positietypeUuid")
         self.assertEqual(error["code"], "invalid-domein")
         self.assertFalse(Positie.objects.exists())
 
@@ -144,7 +144,7 @@ class PositieAPITests(APITestCase):
         response = self.client.post(url, data, format="json")
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        error = get_validation_errors(response, "subject")
+        error = get_validation_errors(response, "subjectUuid")
         self.assertEqual(error["code"], "invalid-domein")
         self.assertEqual(self.subject.posities.count(), 1)
 
@@ -253,7 +253,7 @@ class PositieAPITests(APITestCase):
         )
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        error = get_validation_errors(response, "positietype")
+        error = get_validation_errors(response, "positietypeUuid")
         self.assertEqual(error["code"], "invalid-domein")
 
         positie.refresh_from_db()
@@ -303,6 +303,43 @@ class PositieAPITests(APITestCase):
         positie.refresh_from_db()
         self.assertEqual(positie.subject, subject)
         self.assertEqual(positie.naam, "Zonder subject")
+
+    def test_partial_update_after_last_configuratie_deleted(self):
+        positie = PositieFactory.create(
+            subject=self.subject, positietype=self.positietype
+        )
+
+        response = self.client.delete(
+            reverse(
+                "plannen:configuratie-detail",
+                kwargs={"uuid": self.werk_configuratie.uuid},
+            )
+        )
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+
+        url = reverse("plannen:positie-detail", kwargs={"uuid": positie.uuid})
+        response = self.client.patch(url, {"naam": "Nieuwe naam"}, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        positie.refresh_from_db()
+        self.assertEqual(positie.naam, "Nieuwe naam")
+        self.assertEqual(positie.domein, self.werk)
+
+    def test_update_same_positietype_after_last_configuratie_deleted(self):
+        positie = PositieFactory.create(
+            subject=self.subject, positietype=self.positietype
+        )
+        self.werk_configuratie.delete()
+
+        url = reverse("plannen:positie-detail", kwargs={"uuid": positie.uuid})
+        response = self.client.put(
+            url, {**self.data, "naam": "Nieuwe naam"}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        positie.refresh_from_db()
+        self.assertEqual(positie.naam, "Nieuwe naam")
+        self.assertEqual(positie.domein, self.werk)
 
     def test_delete_positie(self):
         positie = PositieFactory.create()
