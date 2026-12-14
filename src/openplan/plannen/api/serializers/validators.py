@@ -172,6 +172,8 @@ class PositieDomeinValidator:
         )
         subject = get_from_serializer_data_or_instance("subject", attrs, serializer)
         instance = serializer.instance
+        if instance is not None and positietype == instance.positietype:
+            return
         try:
             domein_id = bepaal_domein_id(
                 positietype, getattr(instance, "domein_id", None)
@@ -180,7 +182,10 @@ class PositieDomeinValidator:
                 subject.pk, domein_id, getattr(instance, "pk", None)
             )
         except ValidationError as exc:
-            raise serializers.ValidationError(exc.message_dict, code=self.code)
+            raise serializers.ValidationError(
+                {f"{field}_uuid": msgs for field, msgs in exc.message_dict.items()},
+                code=self.code,
+            ) from exc
 
 
 class ConfiguratiesZelfdeDomeinValidator:
@@ -201,10 +206,17 @@ class ConfiguratiesZelfdeDomeinValidator:
             return
 
         instance = serializer.instance
+        if instance is not None and set(configuraties) == set(
+            instance.configuraties.all()
+        ):
+            return
         try:
             validate_configuraties_zelfde_domein(
                 instance,
                 [configuratie.domein_id for configuratie in configuraties],
             )
         except ValidationError as exc:
-            raise serializers.ValidationError(exc.message_dict, code=self.code)
+            raise serializers.ValidationError(
+                {"configuratie_uuids": exc.message_dict["configuraties"]},
+                code=self.code,
+            ) from exc

@@ -98,7 +98,11 @@ class Positie(models.Model):
             _("Het subject kan niet worden gewijzigd. Maak een nieuwe positie aan."),
         )
 
-        if not self.positietype_id:
+        if not self.positietype_id or self.positietype_id == (
+            Positie.objects.filter(pk=self.pk)
+            .values_list("positietype_id", flat=True)
+            .first()
+        ):
             return
 
         self.domein_id = bepaal_domein_id(
