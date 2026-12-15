@@ -38,7 +38,6 @@ class DoeltypePositietypeConfiguratieSerializer(serializers.ModelSerializer):
     class Meta:
         model = DoeltypeConfiguratie
         fields = ["configuratie", "positietype"]
-        read_only_fields = fields
 
 
 class DoelTypeSerializer(serializers.ModelSerializer):

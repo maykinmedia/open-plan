@@ -29,8 +29,11 @@ class DoelTypeFilter(FilterSet):
         }
 
     def filter_inrichting(self, queryset, name, value):
-        # Eén subquery voor beide filters.
+        # Elke gegeven parameter roept deze methode aan; filter alleen bij de eerste.
         data = self.form.cleaned_data
+        if name != next(n for n in ("configuratie", "positietype") if data.get(n)):
+            return queryset
+
         koppelingen = DoeltypeConfiguratie.objects.filter(doeltype_id=OuterRef("pk"))
         if data.get("configuratie"):
             koppelingen = koppelingen.filter(

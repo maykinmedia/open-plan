@@ -54,7 +54,6 @@ class SubdoeltypeDoeltypeConfiguratieSerializer(serializers.ModelSerializer):
     class Meta:
         model = SubdoeltypeConfiguratie
         fields = ["configuratie", "positietype", "doeltype"]
-        read_only_fields = fields
 
 
 class SubdoeltypeSerializer(serializers.ModelSerializer):
