@@ -62,7 +62,6 @@ class DoelTypeViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
         ),
     ).order_by("naam")
     serializer_class = DoelTypeSerializer
-    # TODO: Do same for subdoeltype when api is merged
     filterset_class = DoelTypeFilter
     lookup_field = "uuid"
     permission_classes = (IsAuthenticated,)

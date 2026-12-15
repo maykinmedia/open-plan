@@ -5683,6 +5683,7 @@ components:
           type: string
           format: uuid
           readOnly: true
+          description: UUID van het positietype.
         doeltypen:
           type: array
           items:

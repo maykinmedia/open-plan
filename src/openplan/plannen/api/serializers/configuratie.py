@@ -13,6 +13,20 @@ from openplan.utils.fields import UUIDRelatedField
 from .domein import DomeinSerializer
 
 
+class NestedConfiguratieSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Configuratie
+        fields = [
+            "uuid",
+            "naam",
+            "omschrijving",
+            "status",
+        ]
+        extra_kwargs = {
+            "uuid": {"read_only": True},
+        }
+
+
 class ConfiguratieSerializer(serializers.ModelSerializer):
     domein = DomeinSerializer(
         read_only=True,
@@ -53,7 +67,6 @@ class InrichtingDoeltypeSerializer(serializers.ModelSerializer):
     class Meta:
         model = DoeltypeConfiguratie
         fields = ["doeltype", "subdoeltypen"]
-        read_only_fields = fields
 
 
 class SjabloonSerializer(serializers.ModelSerializer):
@@ -62,7 +75,10 @@ class SjabloonSerializer(serializers.ModelSerializer):
     subdoeltypen (alleen lezen).
     """
 
-    positietype = UUIDRelatedField(read_only=True)
+    positietype = UUIDRelatedField(
+        read_only=True,
+        help_text=_("UUID van het positietype."),
+    )
     doeltypen = InrichtingDoeltypeSerializer(
         source="doeltype_koppelingen",
         many=True,
@@ -73,4 +89,3 @@ class SjabloonSerializer(serializers.ModelSerializer):
     class Meta:
         model = PositietypeConfiguratie
         fields = ["positietype", "doeltypen"]
-        read_only_fields = fields

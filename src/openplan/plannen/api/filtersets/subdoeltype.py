@@ -45,8 +45,13 @@ class SubdoeltypeFilter(FilterSet):
         }
 
     def filter_inrichting(self, queryset, name, value):
-        # Eén subquery voor alle drie de filters.
+        # Elke gegeven parameter roept deze methode aan; filter alleen bij de eerste.
         data = self.form.cleaned_data
+        if name != next(
+            n for n in ("configuratie", "positietype", "doeltype") if data.get(n)
+        ):
+            return queryset
+
         pad = "doeltype_configuratie__positietype_configuratie"
         koppelingen = SubdoeltypeConfiguratie.objects.filter(
             subdoeltype_id=OuterRef("pk")
