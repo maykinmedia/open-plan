@@ -14,10 +14,11 @@ class DoelType(models.Model):
         help_text=_("Unieke resource identifier (UUID4)."),
     )
     configuraties = models.ManyToManyField(
-        "plannen.Configuratie",
+        "plannen.PositietypeConfiguratie",
+        through="plannen.DoeltypeConfiguratie",
         blank=True,
         related_name="doeltypen",
-        help_text=_("Configuraties gekoppeld aan dit doeltype."),
+        help_text=_("Positietype-configuraties waarbinnen dit doeltype valt."),
     )
     naam = models.CharField(
         max_length=255,
