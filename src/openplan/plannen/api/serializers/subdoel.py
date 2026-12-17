@@ -3,7 +3,9 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework.validators import UniqueTogetherValidator
 
+from openplan.plannen.api.serializers.voortgang import VoortgangSerializer
 from openplan.plannen.models import Doel, Subdoel, SubdoelType
+from openplan.plannen.models.voortgang import Voortgang
 from openplan.utils.fields import UUIDRelatedField
 from openplan.utils.serializers import URNSerializer
 
@@ -78,6 +80,17 @@ class SubdoelSerializer(serializers.ModelSerializer):
             IsImmutableValidator(),
         ],
     )
+    voortgang = VoortgangSerializer(
+        read_only=True,
+    )
+    voortgang_uuid = UUIDRelatedField(
+        queryset=Voortgang.objects.all(),
+        write_only=True,
+        source="voortgang",
+        required=False,
+        allow_null=True,
+        help_text=_("UUID van de voortgang."),
+    )
 
     producten = URNSerializer(
         many=True,
@@ -96,6 +109,8 @@ class SubdoelSerializer(serializers.ModelSerializer):
             "doel_uuid",
             "subdoeltype",
             "subdoeltype_uuid",
+            "voortgang",
+            "voortgang_uuid",
             "producten",
             "naam",
             "omschrijving",
@@ -107,7 +122,6 @@ class SubdoelSerializer(serializers.ModelSerializer):
             "beoogde_startdatum",
             "beoogde_einddatum",
             "gewijzigd_op",
-            "voortgang",
             "reden_wijziging",
             "toelichting_reden",
         ]

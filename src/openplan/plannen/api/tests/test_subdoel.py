@@ -511,6 +511,90 @@ class SubdoelAPITests(APITestCase):
         subdoel.refresh_from_db()
         self.assertEqual(subdoel.producten, [])
 
+    def test_create_subdoel_with_voortgang_returns_nested_voortgang(self):
+        voortgang = VoortgangFactory.create()
+
+        url = reverse("plannen:subdoel-list")
+        data = {**self.data, "voortgangUuid": str(voortgang.uuid)}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        data = response.json()
+        self.assertEqual(data["voortgang"]["uuid"], str(voortgang.uuid))
+        self.assertEqual(data["voortgang"]["naam"], voortgang.naam)
+        self.assertEqual(data["voortgang"]["omschrijving"], voortgang.omschrijving)
+        self.assertNotIn("voortgangUuid", data)
+
+        subdoel = Subdoel.objects.get(uuid=data["uuid"])
+        self.assertEqual(subdoel.voortgang, voortgang)
+
+    def test_create_subdoel_unknown_voortgang(self):
+        url = reverse("plannen:subdoel-list")
+        data = {
+            **self.data,
+            "voortgangUuid": "00000000-0000-4000-8000-000000000000",
+        }
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "voortgangUuid")
+        self.assertEqual(error["code"], "does_not_exist")
+        self.assertFalse(Subdoel.objects.exists())
+
+    def test_retrieve_subdoel_includes_voortgang(self):
+        voortgang = VoortgangFactory.create()
+        subdoel = SubdoelFactory.create(voortgang=voortgang)
+
+        url = reverse("plannen:subdoel-detail", kwargs={"uuid": subdoel.uuid})
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["voortgang"]["uuid"], str(voortgang.uuid))
+
+    def test_partial_update_voortgang(self):
+        subdoel = SubdoelFactory.create(voortgang=VoortgangFactory.create())
+        nieuwe_voortgang = VoortgangFactory.create()
+
+        url = reverse("plannen:subdoel-detail", kwargs={"uuid": subdoel.uuid})
+        response = self.client.patch(
+            url, {"voortgangUuid": str(nieuwe_voortgang.uuid)}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        self.assertEqual(
+            response.json()["voortgang"]["uuid"], str(nieuwe_voortgang.uuid)
+        )
+        subdoel.refresh_from_db()
+        self.assertEqual(subdoel.voortgang, nieuwe_voortgang)
+
+    def test_partial_update_voortgang_to_null(self):
+        subdoel = SubdoelFactory.create(voortgang=VoortgangFactory.create())
+
+        url = reverse("plannen:subdoel-detail", kwargs={"uuid": subdoel.uuid})
+        response = self.client.patch(url, {"voortgangUuid": None}, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        self.assertIsNone(response.json()["voortgang"])
+        subdoel.refresh_from_db()
+        self.assertIsNone(subdoel.voortgang)
+
+    def test_update_subdoel_without_voortgang_keeps_voortgang(self):
+        voortgang = VoortgangFactory.create()
+        subdoel = SubdoelFactory.create(doel=self.doel, voortgang=voortgang)
+
+        url = reverse("plannen:subdoel-detail", kwargs={"uuid": subdoel.uuid})
+        data = {
+            "doelUuid": str(self.doel.uuid),
+            "naam": "Test update Subdoel",
+            "startdatum": str(date.today()),
+            "beoogde_startdatum": date.today().isoformat(),
+        }
+        response = self.client.put(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        subdoel.refresh_from_db()
+        self.assertEqual(subdoel.voortgang, voortgang)
+
     def test_authentication_required(self):
         client = APIClient()
         url = reverse("plannen:subdoel-list")
