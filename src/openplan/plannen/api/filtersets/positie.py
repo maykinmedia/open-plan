@@ -9,6 +9,7 @@ class PositieFilter(FilterSet):
         fields = {
             "subject__uuid": ["exact"],
             "positietype__uuid": ["exact"],
+            "domein__uuid": ["exact"],
             "naam": ["exact", "icontains"],
             "omschrijving": ["icontains"],
         }

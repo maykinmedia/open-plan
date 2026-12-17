@@ -438,6 +438,8 @@ grpcio==1.76.0
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   opentelemetry-exporter-otlp-proto-grpc
+hypothesis==6.170.40
+    # via -r requirements/test-tools.in
 idna==3.21
     # via
     #   -c requirements/base.txt
@@ -879,6 +881,8 @@ snowballstemmer==3.0.1
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   sphinx
+sortedcontainers==2.4.0
+    # via hypothesis
 soupsieve==4.1.4
     # via beautifulsoup4
 sphinx==9.1.0

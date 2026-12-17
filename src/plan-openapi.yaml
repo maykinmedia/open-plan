@@ -1856,6 +1856,12 @@ paths:
       summary: Alle posities opvragen.
       parameters:
       - in: query
+        name: domein__uuid
+        schema:
+          type: string
+          format: uuid
+        description: Unieke resource identifier (UUID4).
+      - in: query
         name: naam
         schema:
           type: string
@@ -5147,6 +5153,11 @@ components:
           format: uuid
           writeOnly: true
           description: UUID van de gekoppelde positietype.
+        domein:
+          allOf:
+          - $ref: '#/components/schemas/Domein'
+          readOnly: true
+          description: Het domein van de positie; volgt uit het positietype.
         algoritme:
           type: string
           description: Algoritme van de positie.
@@ -5594,6 +5605,11 @@ components:
           format: uuid
           writeOnly: true
           description: UUID van de gekoppelde positietype.
+        domein:
+          allOf:
+          - $ref: '#/components/schemas/Domein'
+          readOnly: true
+          description: Het domein van de positie; volgt uit het positietype.
         algoritme:
           type: string
           description: Algoritme van de positie.
@@ -5630,6 +5646,7 @@ components:
           description: Toelichting reden wijziging van de positie.
           maxLength: 1000
       required:
+      - domein
       - gewijzigdOp
       - naam
       - positietype
@@ -5663,6 +5680,11 @@ components:
           format: uuid
           writeOnly: true
           description: UUID van de gekoppelde positietype.
+        domein:
+          allOf:
+          - $ref: '#/components/schemas/Domein'
+          readOnly: true
+          description: Het domein van de positie; volgt uit het positietype.
         algoritme:
           type: string
           description: Algoritme van de positie.
@@ -5699,6 +5721,7 @@ components:
           description: Toelichting reden wijziging van de positie.
           maxLength: 1000
       required:
+      - domein
       - gewijzigdOp
       - naam
       - positietype

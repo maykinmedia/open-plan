@@ -11,7 +11,7 @@ class PositieAdmin(admin.ModelAdmin):
         "omschrijving",
     )
     search_fields = ("uuid",)
-    readonly_fields = ("uuid", "gewijzigd_op")
+    readonly_fields = ("uuid", "gewijzigd_op", "domein")
 
     fieldsets = (
         (
@@ -21,6 +21,7 @@ class PositieAdmin(admin.ModelAdmin):
                     "uuid",
                     "subject",
                     "positietype",
+                    "domein",
                     "naam",
                     "omschrijving",
                     "algoritme",
