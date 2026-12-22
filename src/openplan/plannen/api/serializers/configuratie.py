@@ -47,3 +47,18 @@ class ConfiguratieSerializer(serializers.ModelSerializer):
         extra_kwargs = {
             "uuid": {"read_only": True},
         }
+
+    def validate_domein_uuid(self, domein: Domein) -> Domein:
+        instance = self.instance
+        if (
+            instance is not None
+            and domein != instance.domein
+            and instance.positietypen.exists()
+        ):
+            raise serializers.ValidationError(
+                _(
+                    "Het domein kan niet gewijzigd worden, deze configuratie is "
+                    "gekoppeld aan een positietype."
+                )
+            )
+        return domein

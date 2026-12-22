@@ -2,9 +2,11 @@ from django.urls import reverse
 
 from rest_framework import status
 from rest_framework.test import APIClient
+from vng_api_common.tests import get_validation_errors
 
 from openplan.plannen.models.factories.configuratie import ConfiguratieFactory
 from openplan.plannen.models.factories.domein import DomeinFactory
+from openplan.plannen.models.factories.positietype import PositieTypeFactory
 
 from ...enums.status import Typestatus
 from ...models.configuratie import Configuratie
@@ -135,6 +137,41 @@ class ConfiguratieAPITests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertFalse(Configuratie.objects.filter(uuid=configuratie.uuid).exists())
+
+    def test_partial_update_domein_with_positietype_gives_400(self):
+        configuratie = ConfiguratieFactory.create(domein=self.domein)
+        PositieTypeFactory.create().configuraties.add(configuratie)
+        nieuw_domein = DomeinFactory.create()
+
+        url = reverse(
+            "plannen:configuratie-detail",
+            kwargs={"uuid": configuratie.uuid},
+        )
+        response = self.client.patch(
+            url, {"domein_uuid": str(nieuw_domein.uuid)}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "domeinUuid")
+        self.assertEqual(error["code"], "invalid")
+        configuratie.refresh_from_db()
+        self.assertEqual(configuratie.domein, self.domein)
+
+    def test_update_configuratie_with_positietype_same_domein(self):
+        configuratie = ConfiguratieFactory.create(domein=self.domein)
+        PositieTypeFactory.create().configuraties.add(configuratie)
+
+        url = reverse(
+            "plannen:configuratie-detail",
+            kwargs={"uuid": configuratie.uuid},
+        )
+        data = {**self.data, "naam": "Nieuwe naam"}
+        response = self.client.put(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        configuratie.refresh_from_db()
+        self.assertEqual(configuratie.naam, "Nieuwe naam")
+        self.assertEqual(configuratie.domein, self.domein)
 
     def test_authentication_required(self):
         client = APIClient()
