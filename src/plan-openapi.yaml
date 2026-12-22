@@ -2893,6 +2893,18 @@ paths:
       description: Deze lijst kan gefilterd wordt met query-string parameters.
       summary: Alle subjecten opvragen.
       parameters:
+      - in: query
+        name: bsn
+        schema:
+          type: string
+        description: BSN voor BRP-koppeling. Verplicht bij subjecttype `persoon` als
+          er geen `klant` is opgegeven. Niet toegestaan bij subjecttype `fysiek_object`.
+      - in: query
+        name: klant
+        schema:
+          type: string
+        description: Filtert op een exacte match van een volledig segment van de URN
+          (gescheiden door `:`) in het veld `klant`.
       - name: page
         required: false
         in: query
@@ -2906,6 +2918,36 @@ paths:
           maximum: 500).'
         schema:
           type: integer
+      - in: query
+        name: plan__uuid
+        schema:
+          type: string
+          format: uuid
+        description: Unieke resource identifier (UUID4).
+      - in: query
+        name: profiel
+        schema:
+          type: string
+        description: Filtert op een exacte match van een volledig segment van de URN
+          (gescheiden door `:`) in het veld `profiel`.
+      - in: query
+        name: ruimtelijkObject
+        schema:
+          type: string
+        description: Filtert op een exacte match van een volledig segment van de URN
+          (gescheiden door `:`) in het veld `ruimtelijk_object`.
+      - in: query
+        name: subjecttype
+        schema:
+          type: string
+          enum:
+          - fysiek_object
+          - persoon
+        description: |-
+          Het type subject. Bij `persoon` is `klant` en/of `bsn` verplicht en mag `ruimtelijk_object` niet worden opgegeven. Bij `fysiek_object` is `ruimtelijk_object` verplicht en mogen `klant` en `bsn` niet worden opgegeven.
+
+          * `persoon` - Persoon
+          * `fysiek_object` - Fysiek object
       tags:
       - Subject
       security:

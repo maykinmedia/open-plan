@@ -5,6 +5,7 @@ from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
 
+from openplan.plannen.api.filtersets.subject import SubjectFilter
 from openplan.plannen.models.subject import Subject
 
 from ...metrics import (
@@ -47,6 +48,7 @@ logger = structlog.stdlib.get_logger(__name__)
 class SubjectViewSet(viewsets.ModelViewSet):
     queryset = Subject.objects.all()
     serializer_class = SubjectSerializer
+    filterset_class = SubjectFilter
     lookup_field = "uuid"
     permission_classes = (IsAuthenticated,)
 
