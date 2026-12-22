@@ -10,7 +10,7 @@ from openplan.utils.fields import UUIDRelatedField
 from .domein import DomeinSerializer
 from .positietype import NestedPositietypeSerializer
 from .subject import NestedSubjectSerializer
-from .validators import IsImmutableValidator, PositieDomeinValidator
+from .validators import IsActiveValidator, IsImmutableValidator, PositieDomeinValidator
 
 
 class NestedPositieSerializer(serializers.ModelSerializer):
@@ -50,6 +50,9 @@ class PositieSerializer(serializers.ModelSerializer):
         write_only=True,
         source="positietype",
         help_text=_("UUID van de gekoppelde positietype."),
+        validators=[
+            IsActiveValidator(),
+        ],
     )
     domein = DomeinSerializer(
         read_only=True,
