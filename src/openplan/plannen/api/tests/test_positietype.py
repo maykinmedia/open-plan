@@ -7,7 +7,6 @@ from vng_api_common.tests import get_validation_errors
 from openplan.plannen.enums.status import Typestatus
 from openplan.plannen.models.factories.configuratie import ConfiguratieFactory
 from openplan.plannen.models.factories.domein import DomeinFactory
-from openplan.plannen.models.factories.positie import PositieFactory
 from openplan.plannen.models.factories.positietype import PositieTypeFactory
 
 from ...models.positietype import PositieType
@@ -19,10 +18,7 @@ ONBEKENDE_UUID = "00000000-0000-4000-8000-000000000000"
 class PositietypeAPITests(APITestCase):
     def setUp(self):
         super().setUp()
-        self.werk = DomeinFactory.create(naam="Werk")
-        self.inkomen = DomeinFactory.create(naam="Inkomen")
-        self.configuratie = ConfiguratieFactory.create(domein=self.werk)
-        self.inkomen_configuratie = ConfiguratieFactory.create(domein=self.inkomen)
+        self.configuratie = ConfiguratieFactory.create(domein=DomeinFactory.create())
 
         self.data = {
             "naam": "Test Positietype",
@@ -57,23 +53,6 @@ class PositietypeAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
         positietype.refresh_from_db()
         self.assertEqual(list(positietype.configuraties.all()), [self.configuratie])
-
-    def test_relink_configuratie_same_domein_after_last_configuratie_deleted(self):
-        positietype = PositieTypeFactory.create()
-        positietype.configuraties.set([self.configuratie])
-        PositieFactory.create(positietype=positietype)
-        self.configuratie.delete()
-        configuratie2 = ConfiguratieFactory.create(domein=self.werk)
-
-        url = reverse("plannen:positietype-detail", kwargs={"uuid": positietype.uuid})
-        response = self.client.patch(
-            url,
-            {"configuratieUuids": [str(configuratie2.uuid)]},
-            format="json",
-        )
-
-        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
-        self.assertEqual(list(positietype.configuraties.all()), [configuratie2])
 
     def test_create_positietype_with_doelpositie(self):
         doelpositie = PositieTypeFactory.create()

@@ -1,46 +1,31 @@
-from django import forms
 from django.contrib import admin
+from django.core.exceptions import ValidationError
+from django.forms.models import BaseInlineFormSet
 
 from ..models.koppelingen import PositietypeConfiguratie
 from ..models.positietype import PositieType
 from ..models.validators import validate_configuraties_zelfde_domein
 
 
-class PositieTypeAdminForm(forms.ModelForm):
-    class Meta:
-        model = PositieType
-        fields = [
-            "naam",
-            "omschrijving",
-            "status",
-            "configuraties",
-            "startpositie",
-            "eindpositie",
-            "toelichting_inwoner",
-            "toelichting_medewerker",
-            "doelpositie",
-        ]
-
+class PositietypeConfiguratieFormSet(BaseInlineFormSet):
     def clean(self):
-        cleaned_data = super().clean()
-        configuraties = cleaned_data.get("configuraties")
-        if configuraties is None:
-            return cleaned_data
-
-        if self.instance.pk and set(configuraties) == set(
-            self.instance.configuraties.all()
-        ):
-            return cleaned_data
-
-        validate_configuraties_zelfde_domein(
-            self.instance,
-            configuraties.values_list("domein_id", flat=True),
-        )
-        return cleaned_data
+        super().clean()
+        domein_ids = [
+            form.cleaned_data["configuratie"].domein_id
+            for form in self.forms
+            if form.cleaned_data
+            and not form.cleaned_data.get("DELETE")
+            and form.cleaned_data.get("configuratie")
+        ]
+        try:
+            validate_configuraties_zelfde_domein(self.instance, domein_ids)
+        except ValidationError as error:
+            raise ValidationError(error.messages) from error
 
 
 class PositietypeConfiguratieInline(admin.StackedInline):
     model = PositietypeConfiguratie
+    formset = PositietypeConfiguratieFormSet
     extra = 0
     fields = ("configuratie",)
     show_change_link = True
@@ -50,7 +35,6 @@ class PositietypeConfiguratieInline(admin.StackedInline):
 
 @admin.register(PositieType)
 class PositieTypeAdmin(admin.ModelAdmin):
-    form = PositieTypeAdminForm
     list_display = (
         "uuid",
         "naam",

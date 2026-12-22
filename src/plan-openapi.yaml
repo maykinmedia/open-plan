@@ -2747,7 +2747,7 @@ paths:
           type: string
           format: uuid
         description: Alleen subdoeltypen die onder dit doeltype hangen. Gebruik samen
-          met `configuratie` en `positietype` voor de subdoeltypen van één positie.
+          met `configuratie` en `positietype` voor de subdoeltypen van één positietype
           in één configuratie.
       - in: query
         name: facetten

@@ -20,10 +20,10 @@ from hypothesis.stateful import (
     run_state_machine_as_test,
 )
 
-from openplan.plannen.admin.positietype import PositieTypeAdmin
 from openplan.plannen.api.serializers.configuratie import ConfiguratieSerializer
 from openplan.plannen.models import Configuratie, Domein, Positie, PositieType
 from openplan.plannen.models.factories.subject import SubjectFactory
+from openplan.plannen.models.koppelingen import PositietypeConfiguratie
 
 N_DOMEIN, N_CONFIG, N_TYPE, N_SUBJECT = 2, 3, 2, 2
 _naam = itertools.count()
@@ -87,19 +87,19 @@ class DomeinMachine(RuleBasedStateMachine):
         if p := self.pick_positie(data):
             p.delete()
 
-    @rule(t=idx(N_TYPE), cs=st.sets(idx(N_CONFIG)))
-    def set_configuraties(self, t, cs):
-        positietype = self.types[t]
-        form = PositieTypeAdmin.form(
-            instance=positietype,
-            data={
-                "naam": positietype.naam,
-                "status": positietype.status,
-                "configuraties": [str(self.configs[c].pk) for c in sorted(cs)],
-            },
-        )
-        if form.is_valid():
-            form.save()
+    @rule(t=idx(N_TYPE), c=idx(N_CONFIG))
+    def link_configuratie(self, t, c):  # admin-inline, één rij
+        config = Configuratie.objects.filter(pk=self.configs[c].pk).first()
+        if config:
+            save_validated(
+                PositietypeConfiguratie(positietype=self.types[t], configuratie=config)
+            )
+
+    @rule(t=idx(N_TYPE), c=idx(N_CONFIG))
+    def unlink_configuratie(self, t, c):
+        PositietypeConfiguratie.objects.filter(
+            positietype=self.types[t], configuratie_id=self.configs[c].pk
+        ).delete()
 
     @rule(c=idx(N_CONFIG))
     def delete_configuratie(self, c):  # admin delete / DELETE /configuratie
@@ -157,18 +157,12 @@ class DomeinMachine(RuleBasedStateMachine):
                 raise AssertionError((p.naam, e.message_dict)) from e
 
     @invariant()
-    def i5_every_positietype_still_saves_unchanged(self):
-        for t in PositieType.objects.all():
-            form = PositieTypeAdmin.form(
-                instance=t,
-                data={
-                    "naam": t.naam,
-                    "status": t.status,
-                    "configuraties": [str(c.pk) for c in t.configuraties.all()],
-                },
-            )
-            if not form.is_valid():
-                raise AssertionError((t.naam, form.errors))
+    def i5_every_koppeling_still_validates(self):
+        for k in PositietypeConfiguratie.objects.all():
+            try:
+                k.full_clean()
+            except ValidationError as e:
+                raise AssertionError((str(k), e.message_dict)) from e
 
 
 class DomeinMachineTest(TestCase):

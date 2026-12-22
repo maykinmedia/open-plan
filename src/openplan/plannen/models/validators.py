@@ -247,7 +247,7 @@ def validate_configuraties_zelfde_domein(positietype, domein_ids):
     if len(domein_ids) > 1:
         raise ValidationError(
             {
-                "configuraties": _(
+                "configuratie": _(
                     "Alle configuraties van een positietype moeten bij hetzelfde domein horen."
                 )
             }
@@ -260,7 +260,7 @@ def validate_configuraties_zelfde_domein(positietype, domein_ids):
         if positietype.posities.exists():
             raise ValidationError(
                 {
-                    "configuraties": _(
+                    "configuratie": _(
                         "Dit positietype heeft posities en moet daarom een "
                         "configuratie houden."
                     )
@@ -272,7 +272,7 @@ def validate_configuraties_zelfde_domein(positietype, domein_ids):
     if positietype.posities.exclude(domein_id=domein_id).exists():
         raise ValidationError(
             {
-                "configuraties": _(
+                "configuratie": _(
                     "Dit positietype heeft al posities in een ander domein."
                 )
             }

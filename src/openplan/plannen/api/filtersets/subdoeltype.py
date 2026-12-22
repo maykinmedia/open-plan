@@ -24,7 +24,7 @@ class SubdoeltypeFilter(FilterSet):
         method="filter_inrichting",
         help_text=_(
             "Alleen subdoeltypen die onder dit doeltype hangen. Gebruik samen met "
-            "`configuratie` en `positietype` voor de subdoeltypen van één positie. "
+            "`configuratie` en `positietype` voor de subdoeltypen van één positietype "
             "in één configuratie."
         ),
     )

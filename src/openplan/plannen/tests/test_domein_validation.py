@@ -8,6 +8,7 @@ from openplan.plannen.models.factories.plan import PlanFactory
 from openplan.plannen.models.factories.positie import PositieFactory
 from openplan.plannen.models.factories.positietype import PositieTypeFactory
 from openplan.plannen.models.factories.subject import SubjectFactory
+from openplan.plannen.models.koppelingen import PositietypeConfiguratie
 from openplan.plannen.models.validators import validate_configuraties_zelfde_domein
 
 
@@ -162,7 +163,7 @@ class ValidateConfiguratiesZelfdeDomeinTests(TestCase):
                 positietype, [self.werk.pk, self.inkomen.pk]
             )
 
-        self.assertIn("configuraties", cm.exception.message_dict)
+        self.assertIn("configuratie", cm.exception.message_dict)
 
     def test_configuraties_from_same_domein_are_valid(self):
         positietype = PositieTypeFactory.build()
@@ -183,7 +184,7 @@ class ValidateConfiguratiesZelfdeDomeinTests(TestCase):
         with self.assertRaises(ValidationError) as cm:
             validate_configuraties_zelfde_domein(positietype, [])
 
-        self.assertIn("configuraties", cm.exception.message_dict)
+        self.assertIn("configuratie", cm.exception.message_dict)
 
     def test_existing_posities_in_other_domein_fail(self):
         positietype = PositieTypeFactory(
@@ -194,7 +195,7 @@ class ValidateConfiguratiesZelfdeDomeinTests(TestCase):
         with self.assertRaises(ValidationError) as cm:
             validate_configuraties_zelfde_domein(positietype, [self.inkomen.pk])
 
-        self.assertIn("configuraties", cm.exception.message_dict)
+        self.assertIn("configuratie", cm.exception.message_dict)
 
     def test_existing_posities_in_same_domein_are_valid(self):
         positietype = PositieTypeFactory(
@@ -203,3 +204,41 @@ class ValidateConfiguratiesZelfdeDomeinTests(TestCase):
         PositieFactory.create(subject=self.subject, positietype=positietype)
 
         validate_configuraties_zelfde_domein(positietype, [self.werk.pk])
+
+
+class PositietypeConfiguratieCleanTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.werk = DomeinFactory(naam="Werk")
+        cls.inkomen = DomeinFactory(naam="Inkomen")
+
+    def test_tweede_configuratie_zelfde_domein_is_valid(self):
+        positietype = PositieTypeFactory(
+            configuraties=[ConfiguratieFactory(domein=self.werk)]
+        )
+        koppeling = PositietypeConfiguratie(
+            positietype=positietype, configuratie=ConfiguratieFactory(domein=self.werk)
+        )
+
+        koppeling.clean()
+
+    def test_configuratie_ander_domein_fails(self):
+        positietype = PositieTypeFactory(
+            configuraties=[ConfiguratieFactory(domein=self.werk)]
+        )
+        koppeling = PositietypeConfiguratie(
+            positietype=positietype,
+            configuratie=ConfiguratieFactory(domein=self.inkomen),
+        )
+
+        with self.assertRaises(ValidationError) as cm:
+            koppeling.clean()
+
+        self.assertIn("configuratie", cm.exception.message_dict)
+
+    def test_bestaande_koppeling_ziet_zichzelf_niet_als_ander_domein(self):
+        configuratie = ConfiguratieFactory(domein=self.werk)
+        positietype = PositieTypeFactory(configuraties=[configuratie])
+        koppeling = positietype.configuratie_koppelingen.get()
+
+        koppeling.clean()

@@ -3,6 +3,8 @@ import uuid
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from openplan.plannen.models.validators import validate_configuraties_zelfde_domein
+
 
 class PositietypeConfiguratie(models.Model):
     uuid = models.UUIDField(
@@ -36,6 +38,19 @@ class PositietypeConfiguratie(models.Model):
 
     def __str__(self):
         return f"Configuratie: {self.configuratie}, Positietype: {self.positietype}"
+
+    def clean(self):
+        super().clean()
+        if not (self.positietype_id and self.configuratie_id):
+            return
+        bestaande_domeinen = (
+            PositietypeConfiguratie.objects.filter(positietype_id=self.positietype_id)
+            .exclude(pk=self.pk)
+            .values_list("configuratie__domein_id", flat=True)
+        )
+        validate_configuraties_zelfde_domein(
+            self.positietype, [*bestaande_domeinen, self.configuratie.domein_id]
+        )
 
 
 class DoeltypeConfiguratie(models.Model):
