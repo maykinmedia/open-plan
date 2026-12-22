@@ -1,11 +1,14 @@
 from django.db import transaction
+from django.db.models import Prefetch
 
 import structlog
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import viewsets
+from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 
-from openplan.plannen.models.plan import Plan
+from openplan.plannen.models import Doel, Plan, Positie, Subdoel
 
 from ...metrics import (
     plannen_create_counter,
@@ -14,6 +17,7 @@ from ...metrics import (
 )
 from ..filtersets.plan import PlanFilter
 from ..serializers.plan import PlanSerializer
+from ..serializers.plan_inzage import PlanInzageSerializer
 
 logger = structlog.stdlib.get_logger(__name__)
 
@@ -22,7 +26,7 @@ logger = structlog.stdlib.get_logger(__name__)
 @extend_schema_view(
     list=extend_schema(
         summary="Alle plannen opvragen.",
-        description="Deze lijst kan gefilterd wordt met query-string parameters.",
+        description="Deze lijst kan gefilterd worden met query-string parameters.",
     ),
     retrieve=extend_schema(
         summary="Een specifiek plan opvragen.",
@@ -52,6 +56,31 @@ class PlanViewSet(viewsets.ModelViewSet):
     lookup_field = "uuid"
     permission_classes = (IsAuthenticated,)
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        if self.action == "inzage":
+            queryset = queryset.prefetch_related(
+                Prefetch(
+                    "subjecten__posities",
+                    queryset=Positie.objects.select_related("positietype").order_by(
+                        "naam"
+                    ),
+                ),
+                Prefetch(
+                    "subjecten__posities__doelen",
+                    queryset=Doel.objects.select_related(
+                        "doeltype", "voortgang"
+                    ).order_by("beoogde_startdatum", "naam"),
+                ),
+                Prefetch(
+                    "subjecten__posities__doelen__subdoelen",
+                    queryset=Subdoel.objects.select_related(
+                        "subdoeltype", "voortgang"
+                    ).order_by("beoogde_startdatum", "naam"),
+                ),
+            )
+        return queryset
+
     @transaction.atomic
     def perform_create(self, serializer):
         super().perform_create(serializer)
@@ -80,3 +109,22 @@ class PlanViewSet(viewsets.ModelViewSet):
             uuid=str(instance.uuid),
         )
         plannen_delete_counter.add(1)
+
+    @extend_schema(
+        summary="Plan-inzage",
+        description=(
+            "Het plan met zijn subjecten, posities, doelen en subdoelen in één "
+            "response. Alleen lezen: wijzigen gaat via de afzonderlijke endpoints."
+        ),
+    )
+    @action(
+        detail=True,
+        methods=["get"],
+        url_path="inzage",
+        serializer_class=PlanInzageSerializer,
+        filterset_class=None,
+        pagination_class=None,
+    )
+    def inzage(self, request, uuid=None):
+        plan = self.get_object()
+        return Response(self.get_serializer(plan).data)
