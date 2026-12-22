@@ -12,6 +12,7 @@ from openplan.plannen.models.factories.evaluatie import (
 )
 from openplan.plannen.models.factories.plan import PlanFactory
 from openplan.plannen.models.factories.positie import PositieFactory
+from openplan.plannen.models.factories.positietype import PositieTypeFactory
 from openplan.plannen.models.factories.subdoel import SubdoelFactory
 from openplan.plannen.models.factories.subdoeltype import SubdoelTypeFactory
 from openplan.plannen.models.positietype import PositieType
@@ -110,6 +111,34 @@ class PlanTests(TestCase):
             beoogde_einddatum=None,
         )
         plan.clean()
+
+
+class PositieModelTests(TestCase):
+    def test_clean_rejects_niet_actief_positietype_on_create(self):
+        positie = PositieFactory.build(
+            positietype=PositieTypeFactory.create(status=Typestatus.NIET_ACTIEF),
+        )
+
+        with self.assertRaises(ValidationError) as cm:
+            positie.clean()
+
+        self.assertIn("positietype", cm.exception.message_dict)
+
+    def test_clean_rejects_change_to_niet_actief_positietype(self):
+        positie = PositieFactory.create()
+        positie.positietype = PositieTypeFactory.create(status=Typestatus.NIET_ACTIEF)
+
+        with self.assertRaises(ValidationError) as cm:
+            positie.clean()
+
+        self.assertIn("positietype", cm.exception.message_dict)
+
+    def test_clean_allows_keeping_niet_actief_positietype(self):
+        positie = PositieFactory.create()
+        positie.positietype.status = Typestatus.NIET_ACTIEF
+        positie.positietype.save()
+
+        positie.clean()
 
 
 class DoelTests(TestCase):

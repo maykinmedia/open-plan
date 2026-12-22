@@ -9,6 +9,7 @@ from .validators import (
     nummer_validatie,
     validate_een_positie_per_domein,
     validate_immutable_field,
+    validate_newly_linked_type_active,
 )
 
 
@@ -111,3 +112,4 @@ class Positie(models.Model):
         )
 
         validate_een_positie_per_domein(self.subject_id, self.domein_id, self.pk)
+        validate_newly_linked_type_active(self, "positietype")

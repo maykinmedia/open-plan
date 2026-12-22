@@ -4,6 +4,7 @@ from rest_framework import status
 from rest_framework.test import APIClient
 from vng_api_common.tests import get_validation_errors
 
+from openplan.plannen.enums.status import Typestatus
 from openplan.plannen.models.factories.configuratie import ConfiguratieFactory
 from openplan.plannen.models.factories.domein import DomeinFactory
 from openplan.plannen.models.factories.positie import PositieFactory
@@ -271,6 +272,79 @@ class PositieAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
         positie.refresh_from_db()
         self.assertEqual(positie.domein, self.werk)
+
+    def test_create_positie_with_niet_actief_positietype(self):
+        positietype = PositieTypeFactory.create(status=Typestatus.NIET_ACTIEF)
+
+        url = reverse("plannen:positie-list")
+        data = {**self.data, "positietypeUuid": str(positietype.uuid)}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "positietypeUuid")
+        self.assertEqual(error["code"], "inactive-type")
+        self.assertFalse(Positie.objects.exists())
+
+    def test_create_positie_with_actief_positietype(self):
+        positietype = PositieTypeFactory.create(
+            status=Typestatus.ACTIEF,
+            configuraties=[ConfiguratieFactory.create()],
+        )
+
+        url = reverse("plannen:positie-list")
+        data = {**self.data, "positietypeUuid": str(positietype.uuid)}
+        response = self.client.post(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.json())
+        self.assertTrue(Positie.objects.filter(positietype=positietype).exists())
+
+    def test_partial_update_positie_with_niet_actief_positietype(self):
+        positie = PositieFactory.create()
+        positie.positietype.status = Typestatus.NIET_ACTIEF
+        positie.positietype.save()
+
+        url = reverse("plannen:positie-detail", kwargs={"uuid": positie.uuid})
+        response = self.client.patch(
+            url, {"naam": "Nog steeds bewerkbaar"}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        positie.refresh_from_db()
+        self.assertEqual(positie.naam, "Nog steeds bewerkbaar")
+
+    def test_update_positie_with_niet_actief_positietype(self):
+        positie = PositieFactory.create()
+        positie.positietype.status = Typestatus.NIET_ACTIEF
+        positie.positietype.save()
+
+        url = reverse("plannen:positie-detail", kwargs={"uuid": positie.uuid})
+        data = {
+            "subjectUuid": str(positie.subject.uuid),
+            "positietypeUuid": str(positie.positietype.uuid),
+            "naam": "Volledige update",
+        }
+        response = self.client.put(url, data, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.json())
+        positie.refresh_from_db()
+        self.assertEqual(positie.naam, "Volledige update")
+
+    def test_update_positie_to_other_niet_actief_positietype(self):
+        positie = PositieFactory.create()
+        current_type = positie.positietype
+        inactive_type = PositieTypeFactory.create(status=Typestatus.NIET_ACTIEF)
+
+        url = reverse("plannen:positie-detail", kwargs={"uuid": positie.uuid})
+        response = self.client.patch(
+            url, {"positietypeUuid": str(inactive_type.uuid)}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "positietypeUuid")
+        self.assertEqual(error["code"], "inactive-type")
+
+        positie.refresh_from_db()
+        self.assertEqual(positie.positietype, current_type)
 
     def test_subject_cannot_change(self) -> None:
         positie = PositieFactory.create()
