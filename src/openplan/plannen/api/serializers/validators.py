@@ -9,7 +9,6 @@ from rest_framework.serializers import Serializer
 
 from openplan.plannen.models.validators import (
     bepaal_domein_id,
-    validate_configuraties_zelfde_domein,
     validate_dates,
     validate_een_positie_per_domein,
     validate_subject_velden,
@@ -184,39 +183,5 @@ class PositieDomeinValidator:
         except ValidationError as exc:
             raise serializers.ValidationError(
                 {f"{field}_uuid": msgs for field, msgs in exc.message_dict.items()},
-                code=self.code,
-            ) from exc
-
-
-class ConfiguratiesZelfdeDomeinValidator:
-    """
-    Validate the domein of the configuraties of a positietype:
-    - all configuraties belong to the same domein
-    - that domein matches the domein of its existing posities
-    """
-
-    code = "invalid-domein"
-    requires_context = True
-
-    def __call__(self, attrs, serializer):
-        configuraties = get_from_serializer_data_or_instance(
-            "configuratie_uuids", attrs, serializer
-        )
-        if configuraties is None:
-            return
-
-        instance = serializer.instance
-        if instance is not None and set(configuraties) == set(
-            instance.configuraties.all()
-        ):
-            return
-        try:
-            validate_configuraties_zelfde_domein(
-                instance,
-                [configuratie.domein_id for configuratie in configuraties],
-            )
-        except ValidationError as exc:
-            raise serializers.ValidationError(
-                {"configuratie_uuids": exc.message_dict["configuraties"]},
                 code=self.code,
             ) from exc

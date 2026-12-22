@@ -3,6 +3,8 @@ import uuid
 import factory
 
 from ..positie import Positie
+from .configuratie import ConfiguratieFactory
+from .domein import DomeinFactory
 from .positietype import PositieTypeFactory
 from .subject import SubjectFactory
 
@@ -12,9 +14,17 @@ class PositieFactory(factory.django.DjangoModelFactory):
     subject = factory.SubFactory(SubjectFactory)
     positietype = factory.SubFactory(PositieTypeFactory)
     naam = factory.Sequence(lambda n: f"Positie {n}")
-    domein = factory.LazyAttribute(
-        lambda o: getattr(o.positietype.configuraties.first(), "domein", None)
-    )
 
     class Meta:
         model = Positie
+
+    @factory.lazy_attribute
+    def domein(self):
+        if self.positietype._state.adding:
+            return DomeinFactory.build()
+
+        configuratie = self.positietype.configuraties.first()
+        if configuratie is None:
+            configuratie = ConfiguratieFactory.create()
+            self.positietype.configuraties.add(configuratie)
+        return configuratie.domein

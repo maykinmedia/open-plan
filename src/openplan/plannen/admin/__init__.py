@@ -4,6 +4,7 @@ from .doeltype import DoelType
 from .domein import Domein
 from .evaluatie import Evaluatie
 from .evaluatietype import Evaluatietype
+from .koppeling import DoeltypeConfiguratie, PositietypeConfiguratie
 from .plan import Plan
 from .positie import Positie
 from .positietype import PositieType
@@ -26,4 +27,6 @@ __all__ = [
     "SubdoelType",
     "Subject",
     "Voortgang",
+    "DoeltypeConfiguratie",
+    "PositietypeConfiguratie",
 ]

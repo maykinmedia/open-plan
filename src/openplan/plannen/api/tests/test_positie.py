@@ -325,6 +325,23 @@ class PositieAPITests(APITestCase):
         self.assertEqual(positie.naam, "Nieuwe naam")
         self.assertEqual(positie.domein, self.werk)
 
+    def test_update_to_other_positietype_without_configuratie(self):
+        positie = PositieFactory.create(
+            subject=self.subject, positietype=self.positietype
+        )
+        ander_positietype = PositieTypeFactory.create()
+
+        url = reverse("plannen:positie-detail", kwargs={"uuid": positie.uuid})
+        response = self.client.patch(
+            url, {"positietypeUuid": str(ander_positietype.uuid)}, format="json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "positietypeUuid")
+        self.assertEqual(error["code"], "invalid-domein")
+        positie.refresh_from_db()
+        self.assertEqual(positie.positietype, self.positietype)
+
     def test_update_same_positietype_after_last_configuratie_deleted(self):
         positie = PositieFactory.create(
             subject=self.subject, positietype=self.positietype
