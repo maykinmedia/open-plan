@@ -22,7 +22,7 @@ logger = structlog.stdlib.get_logger(__name__)
 @extend_schema_view(
     list=extend_schema(
         summary="Alle doelen opvragen.",
-        description="Deze lijst kan gefilterd wordt met query-string parameters.",
+        description="Deze lijst kan gefilterd worden met query-string parameters.",
     ),
     retrieve=extend_schema(
         summary="Een specifiek doel opvragen.",

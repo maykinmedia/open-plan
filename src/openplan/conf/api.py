@@ -48,4 +48,8 @@ SPECTACULAR_SETTINGS = {
         "Typestatus": "openplan.plannen.enums.status.Typestatus",
         "Planstatus": "openplan.plannen.enums.status.Planstatus",
     },
+    # Needed for the plan-inzage endpoint
+    "REDOC_UI_SETTINGS": {
+        "generatedPayloadSamplesMaxDepth": 15,
+    },
 }

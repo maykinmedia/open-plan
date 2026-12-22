@@ -16,7 +16,7 @@ paths:
   /configuratie:
     get:
       operationId: configuratie_list
-      description: Deze lijst kan gefilterd wordt met query-string parameters.
+      description: Deze lijst kan gefilterd worden met query-string parameters.
       summary: Alle configuraties opvragen.
       parameters:
       - in: query
@@ -341,7 +341,7 @@ paths:
   /doel:
     get:
       operationId: doel_list
-      description: Deze lijst kan gefilterd wordt met query-string parameters.
+      description: Deze lijst kan gefilterd worden met query-string parameters.
       summary: Alle doelen opvragen.
       parameters:
       - in: query
@@ -658,7 +658,7 @@ paths:
   /doeltype:
     get:
       operationId: doeltype_list
-      description: Deze lijst kan gefilterd wordt met query-string parameters.
+      description: Deze lijst kan gefilterd worden met query-string parameters.
       summary: Alle doeltypen opvragen.
       parameters:
       - in: query
@@ -900,7 +900,7 @@ paths:
   /domein:
     get:
       operationId: domein_list
-      description: Deze lijst kan gefilterd wordt met query-string parameters.
+      description: Deze lijst kan gefilterd worden met query-string parameters.
       summary: Alle domeinen opvragen.
       parameters:
       - in: query
@@ -1129,7 +1129,7 @@ paths:
   /evaluatie:
     get:
       operationId: evaluatie_list
-      description: Deze lijst kan gefilterd wordt met query-string parameters.
+      description: Deze lijst kan gefilterd worden met query-string parameters.
       summary: Alle evaluaties opvragen.
       parameters:
       - in: query
@@ -1410,7 +1410,7 @@ paths:
   /evaluatietype:
     get:
       operationId: evaluatietype_list
-      description: Deze lijst kan gefilterd wordt met query-string parameters.
+      description: Deze lijst kan gefilterd worden met query-string parameters.
       summary: Alle evaluatietypes opvragen.
       parameters:
       - in: query
@@ -1655,7 +1655,7 @@ paths:
   /plan:
     get:
       operationId: plan_list
-      description: Deze lijst kan gefilterd wordt met query-string parameters.
+      description: Deze lijst kan gefilterd worden met query-string parameters.
       summary: Alle plannen opvragen.
       parameters:
       - in: query
@@ -1936,10 +1936,44 @@ paths:
               description: 'Geeft een specifieke API-versie aan in de context van
                 een specifieke aanroep. Voorbeeld: 1.2.1.'
           description: No response body
+  /plan/{uuid}/inzage:
+    get:
+      operationId: plan_inzage_retrieve
+      description: 'Het plan met zijn subjecten, posities, doelen en subdoelen in
+        één response. Alleen lezen: wijzigen gaat via de afzonderlijke endpoints.'
+      summary: Plan-inzage
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+          description: Unieke resource identifier (UUID4).
+        required: true
+      tags:
+      - Plan
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          headers:
+            API-version:
+              schema:
+                type: string
+              description: 'Geeft een specifieke API-versie aan in de context van
+                een specifieke aanroep. Voorbeeld: 1.2.1.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanInzage'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/PlanInzage'
+          description: ''
   /positie:
     get:
       operationId: positie_list
-      description: Deze lijst kan gefilterd wordt met query-string parameters.
+      description: Deze lijst kan gefilterd worden met query-string parameters.
       summary: Alle posities opvragen.
       parameters:
       - in: query
@@ -2174,7 +2208,7 @@ paths:
   /positietype:
     get:
       operationId: positietype_list
-      description: Deze lijst kan gefilterd wordt met query-string parameters.
+      description: Deze lijst kan gefilterd worden met query-string parameters.
       summary: Alle positietypes opvragen.
       parameters:
       - in: query
@@ -2409,7 +2443,7 @@ paths:
   /subdoel:
     get:
       operationId: subdoel_list
-      description: Deze lijst kan gefilterd wordt met query-string parameters.
+      description: Deze lijst kan gefilterd worden met query-string parameters.
       summary: Alle subdoelen opvragen.
       parameters:
       - in: query
@@ -2989,7 +3023,7 @@ paths:
   /subject:
     get:
       operationId: subject_list
-      description: Deze lijst kan gefilterd wordt met query-string parameters.
+      description: Deze lijst kan gefilterd worden met query-string parameters.
       summary: Alle subjecten opvragen.
       parameters:
       - name: page
@@ -3191,7 +3225,7 @@ paths:
   /voortgang:
     get:
       operationId: voortgang_list
-      description: Deze lijst kan gefilterd wordt met query-string parameters.
+      description: Deze lijst kan gefilterd worden met query-string parameters.
       summary: Alle voortgangen opvragen.
       parameters:
       - name: page
@@ -4069,6 +4103,299 @@ components:
       required:
       - doeltype
       - subdoeltypen
+    InzageDoel:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Doelstatus'
+          description: |-
+            Status van het doel.
+
+            * `gepland` - Gepland
+            * `gestart` - Gestart
+            * `behaald` - Behaald
+            * `afgebroken` - Afgebroken
+        naam:
+          type: string
+          description: Naam van het doel.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: omschrijving van het doel.
+        notitieIntern:
+          type: string
+          description: Notitie intern.
+          maxLength: 1000
+        notitieExtern:
+          type: string
+          description: Notitie extern.
+          maxLength: 1000
+        startdatum:
+          type: string
+          format: date
+          nullable: true
+          description: Startdatum van het doel.
+        einddatum:
+          type: string
+          format: date
+          nullable: true
+          description: Einddatum van het doel.
+        beoogdeStartdatum:
+          type: string
+          format: date
+          nullable: true
+          description: Beoogde startdatum van het doel.
+        beoogdeEinddatum:
+          type: string
+          format: date
+          nullable: true
+          description: Beoogde einddatum van het doel.
+        gewijzigdOp:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Datum en tijd waarop het doel voor het laatst is gewijzigd.
+        voortgang:
+          type: string
+          format: uuid
+          readOnly: true
+        redenWijziging:
+          allOf:
+          - $ref: '#/components/schemas/RedenWijzigingEnum'
+          description: |-
+            Reden waarom het gewijzigd is.
+
+            * `registreren` - Registreren
+            * `wijzigen` - Wijzigen
+            * `corrigeren` - Corrigeren
+            * `herzien` - Herzien
+            * `ongedaan_maken` - Ongedaan maken
+            * `vernietigen` - Vernietigen
+            * `overbrengen_depot` - Overbrengen depot
+        toelichtingReden:
+          type: string
+          description: Toelichting reden wijziging van het doel.
+          maxLength: 1000
+        doeltype:
+          type: string
+          format: uuid
+          readOnly: true
+        subdoelen:
+          type: array
+          items:
+            $ref: '#/components/schemas/InzageSubdoel'
+          readOnly: true
+      required:
+      - doeltype
+      - gewijzigdOp
+      - naam
+      - subdoelen
+      - uuid
+      - voortgang
+    InzagePositie:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        algoritme:
+          type: string
+          description: Algoritme van de positie.
+          pattern: ^[0-9]+$
+          maxLength: 20
+        naam:
+          type: string
+          description: Naam van de positie.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van de positie.
+          maxLength: 1000
+        gewijzigdOp:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Datum en tijd waarop de positie voor het laatst is gewijzigd.
+        redenWijziging:
+          allOf:
+          - $ref: '#/components/schemas/RedenWijzigingEnum'
+          description: |-
+            Reden waarom de positie gewijzigd is.
+
+            * `registreren` - Registreren
+            * `wijzigen` - Wijzigen
+            * `corrigeren` - Corrigeren
+            * `herzien` - Herzien
+            * `ongedaan_maken` - Ongedaan maken
+            * `vernietigen` - Vernietigen
+            * `overbrengen_depot` - Overbrengen depot
+        toelichtingReden:
+          type: string
+          description: Toelichting reden wijziging van de positie.
+          maxLength: 1000
+        positietype:
+          type: string
+          format: uuid
+          readOnly: true
+        doelen:
+          type: array
+          items:
+            $ref: '#/components/schemas/InzageDoel'
+          readOnly: true
+      required:
+      - doelen
+      - gewijzigdOp
+      - naam
+      - positietype
+      - uuid
+    InzageSubdoel:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Doelstatus'
+          description: |-
+            Status van het subdoel.
+
+            * `gepland` - Gepland
+            * `gestart` - Gestart
+            * `behaald` - Behaald
+            * `afgebroken` - Afgebroken
+        naam:
+          type: string
+          description: Naam van het subdoel.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van het subdoel.
+          maxLength: 1000
+        notitieIntern:
+          type: string
+          description: Notitie intern.
+          maxLength: 1000
+        notitieExtern:
+          type: string
+          description: Notitie extern.
+          maxLength: 1000
+        startdatum:
+          type: string
+          format: date
+          nullable: true
+          description: Startdatum van het subdoel.
+        einddatum:
+          type: string
+          format: date
+          nullable: true
+          description: Einddatum van het subdoel.
+        beoogdeStartdatum:
+          type: string
+          format: date
+          nullable: true
+          description: Beoogde startdatum van het subdoel.
+        beoogdeEinddatum:
+          type: string
+          format: date
+          nullable: true
+          description: Beoogde einddatum van het subdoel.
+        gewijzigdOp:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Datum en tijd waarop het subdoel voor het laatst is gewijzigd.
+        voortgang:
+          type: string
+          format: uuid
+          readOnly: true
+        producten:
+          type: array
+          items:
+            $ref: '#/components/schemas/URN'
+          description: 'Lijst met URN''s naar PRODUCTen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
+        redenWijziging:
+          allOf:
+          - $ref: '#/components/schemas/RedenWijzigingEnum'
+          description: |-
+            Reden waarom het gewijzigd is.
+
+            * `registreren` - Registreren
+            * `wijzigen` - Wijzigen
+            * `corrigeren` - Corrigeren
+            * `herzien` - Herzien
+            * `ongedaan_maken` - Ongedaan maken
+            * `vernietigen` - Vernietigen
+            * `overbrengen_depot` - Overbrengen depot
+        toelichtingReden:
+          type: string
+          description: Toelichting reden wijziging van het subdoel.
+          maxLength: 1000
+        subdoeltype:
+          type: string
+          format: uuid
+          readOnly: true
+      required:
+      - gewijzigdOp
+      - naam
+      - subdoeltype
+      - uuid
+      - voortgang
+    InzageSubject:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        profiel:
+          type: string
+          format: urn
+          example: urn:namespace:component:resource:uuid
+          description: URN naar het profiel.
+          pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
+          maxLength: 255
+        klant:
+          type: string
+          format: urn
+          example: urn:namespace:component:resource:uuid
+          description: URN naar de Klant. Verplicht bij subjecttype `persoon` als
+            er geen `bsn` is opgegeven. Niet toegestaan bij subjecttype `fysiek_object`.
+          pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
+          maxLength: 255
+        bsn:
+          type: string
+          description: BSN voor BRP-koppeling. Verplicht bij subjecttype `persoon`
+            als er geen `klant` is opgegeven. Niet toegestaan bij subjecttype `fysiek_object`.
+          maxLength: 9
+          minLength: 9
+        ruimtelijkObject:
+          type: string
+          format: urn
+          example: urn:namespace:component:resource:uuid
+          description: URN naar een ruimtelijk object. Verplicht bij subjecttype `fysiek_object`.
+            Niet toegestaan bij subjecttype `persoon`.
+          pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
+          maxLength: 255
+        posities:
+          type: array
+          items:
+            $ref: '#/components/schemas/InzagePositie'
+          readOnly: true
+      required:
+      - posities
+      - uuid
     NestedConfiguratie:
       type: object
       properties:
@@ -5722,6 +6049,101 @@ components:
       required:
       - gewijzigdOp
       - naam
+      - uuid
+    PlanInzage:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke resource identifier (UUID4).
+        naam:
+          type: string
+          description: Naam van het plan.
+          maxLength: 255
+        omschrijving:
+          type: string
+          description: Omschrijving van het plan.
+          maxLength: 1000
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Planstatus'
+          description: |-
+            Status van het plan.
+
+            * `concept` - Concept
+            * `vastgesteld` - Vastgesteld
+            * `pauze` - Pauze
+            * `afgerond` - Afgerond
+            * `afgebroken` - Afgebroken
+        startdatum:
+          type: string
+          format: date
+          nullable: true
+          description: Startdatum van het plan.
+        einddatum:
+          type: string
+          format: date
+          nullable: true
+          description: Einddatum van het plan.
+        beoogdeStartdatum:
+          type: string
+          format: date
+          nullable: true
+          description: Beoogde startdatum van het plan.
+        beoogdeEinddatum:
+          type: string
+          format: date
+          nullable: true
+          description: Beoogde einddatum van het plan.
+        gewijzigdOp:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Datum en tijd waarop het plan voor het laatst is gewijzigd.
+        tsaverwijzing:
+          type: string
+          format: urn
+          example: urn:namespace:component:resource:uuid
+          description: URN-verwijzing naar het dossier van de ZAAK in een taak specifieke
+            applicatie (TSA).
+          pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
+          maxLength: 255
+        zaken:
+          type: array
+          items:
+            $ref: '#/components/schemas/URN'
+          description: 'Lijst met URN''s naar ZAAKen. Bijvoorbeeld: `urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
+        contactmomenten:
+          type: array
+          items:
+            $ref: '#/components/schemas/URN'
+          description: 'Lijst met URN''s naar CONTACTMOMENTen. Bijvoorbeeld: `urn:nld:gemeente:contactmoment:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
+        eigenaar:
+          type: string
+          format: urn
+          example: urn:namespace:component:resource:uuid
+          description: URN naar de eigenaar in het HR-systeem.
+          pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
+          maxLength: 255
+        redenWijziging:
+          type: string
+          description: Reden waarom het plan is gewijzigd.
+          maxLength: 1000
+        toelichtingReden:
+          type: string
+          description: Toelichting reden wijziging van het plan.
+          maxLength: 1000
+        subjecten:
+          type: array
+          items:
+            $ref: '#/components/schemas/InzageSubject'
+          readOnly: true
+      required:
+      - gewijzigdOp
+      - naam
+      - subjecten
       - uuid
     Planstatus:
       enum:

@@ -1,6 +1,8 @@
 from datetime import date, datetime
 from unittest.mock import MagicMock, patch
 
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -15,7 +17,11 @@ from openplan.plannen.metrics import (
     plannen_delete_counter,
     plannen_update_counter,
 )
+from openplan.plannen.models.factories.doel import DoelFactory
 from openplan.plannen.models.factories.plan import PlanFactory
+from openplan.plannen.models.factories.positie import PositieFactory
+from openplan.plannen.models.factories.subdoel import SubdoelFactory
+from openplan.plannen.models.factories.subject import SubjectFactory
 
 from ...models.plan import Plan
 from ..serializers.validators import UniqueURNsValidator
@@ -523,3 +529,138 @@ class PlanAPITests(APITestCase):
         response = self.client.delete(url)
         self.assertIn(response.status_code, (200, 204))
         mock_add.assert_called_once_with(1)
+
+
+class PlanInzageAPITests(APITestCase):
+    ZAAK_URN = "urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3"
+    CONTACTMOMENT_URN = (
+        "urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"
+    )
+    PRODUCT_URN = "urn:nld:gemeente:product:uuid:9b1e2c4a-7d3f-4e8a-b6c1-2f5d8e9a0b17"
+
+    def setUp(self):
+        super().setUp()
+        self.plan = PlanFactory.create()
+        self.subject = SubjectFactory.create(plan=self.plan)
+        self.positie = PositieFactory.create(subject=self.subject)
+        self.doel = DoelFactory.create(positie=self.positie)
+        self.subdoel = SubdoelFactory.create(
+            doel=self.doel, producten=[{"urn": self.PRODUCT_URN}]
+        )
+
+    def test_inzage_plan(self):
+        url = reverse("plannen:plan-inzage", kwargs={"uuid": self.plan.uuid})
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        data = response.json()
+        self.assertEqual(data["uuid"], str(self.plan.uuid))
+
+        subject = data["subjecten"][0]
+        self.assertEqual(subject["uuid"], str(self.subject.uuid))
+
+        positie = subject["posities"][0]
+        self.assertEqual(positie["uuid"], str(self.positie.uuid))
+        self.assertEqual(positie["positietype"], str(self.positie.positietype.uuid))
+
+        doel = positie["doelen"][0]
+        self.assertEqual(doel["uuid"], str(self.doel.uuid))
+        self.assertEqual(doel["doeltype"], str(self.doel.doeltype.uuid))
+
+        subdoel = doel["subdoelen"][0]
+        self.assertEqual(subdoel["uuid"], str(self.subdoel.uuid))
+        self.assertEqual(subdoel["subdoeltype"], str(self.subdoel.subdoeltype.uuid))
+        self.assertEqual(subdoel["producten"], [{"urn": self.PRODUCT_URN}])
+
+    def test_inzage_plan_includes_zaken_and_contactmomenten(self):
+        plan = PlanFactory.create(
+            zaken=[{"urn": self.ZAAK_URN}],
+            contactmomenten=[{"urn": self.CONTACTMOMENT_URN}],
+        )
+
+        url = reverse("plannen:plan-inzage", kwargs={"uuid": plan.uuid})
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["zaken"], [{"urn": self.ZAAK_URN}])
+        self.assertEqual(
+            response.json()["contactmomenten"], [{"urn": self.CONTACTMOMENT_URN}]
+        )
+
+    def test_inzage_plan_zonder_subjecten(self):
+        plan = PlanFactory.create()
+
+        url = reverse("plannen:plan-inzage", kwargs={"uuid": plan.uuid})
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["subjecten"], [])
+
+    def test_inzage_plan_toont_alleen_eigen_onderdelen(self):
+        ander_plan = PlanFactory.create()
+        ander_subject = SubjectFactory.create(plan=ander_plan)
+        PositieFactory.create(subject=ander_subject)
+
+        url = reverse("plannen:plan-inzage", kwargs={"uuid": self.plan.uuid})
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        subjecten = response.json()["subjecten"]
+        self.assertEqual([s["uuid"] for s in subjecten], [str(self.subject.uuid)])
+        self.assertEqual(
+            [p["uuid"] for p in subjecten[0]["posities"]], [str(self.positie.uuid)]
+        )
+
+    def test_inzage_unknown_plan(self):
+        url = reverse(
+            "plannen:plan-inzage",
+            kwargs={"uuid": "00000000-0000-4000-8000-000000000000"},
+        )
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_inzage_is_read_only(self):
+        url = reverse("plannen:plan-inzage", kwargs={"uuid": self.plan.uuid})
+
+        for method in ("post", "put", "patch", "delete"):
+            with self.subTest(method):
+                response = getattr(self.client, method)(url, {}, format="json")
+                self.assertEqual(
+                    response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED
+                )
+
+        self.assertTrue(Plan.objects.filter(uuid=self.plan.uuid).exists())
+
+    def test_inzage_ignores_list_filters(self):
+        url = reverse("plannen:plan-inzage", kwargs={"uuid": self.plan.uuid})
+        response = self.client.get(url, {"naam": "bestaat niet"})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["uuid"], str(self.plan.uuid))
+
+    def test_inzage_no_query_per_row(self):
+        url = reverse("plannen:plan-inzage", kwargs={"uuid": self.plan.uuid})
+        with CaptureQueriesContext(connection) as before:
+            self.client.get(url)
+
+        positie = PositieFactory.create(subject=self.subject)
+        doel = DoelFactory.create(positie=positie)
+        SubdoelFactory.create(doel=doel)
+        SubdoelFactory.create(doel=self.doel)
+
+        with CaptureQueriesContext(connection) as after:
+            self.client.get(url)
+
+        self.assertEqual(
+            len(after),
+            len(before),
+            f"{len(before)} queries, {len(after)} with more rows",
+        )
+
+    def test_inzage_authentication_required(self):
+        client = APIClient()
+        url = reverse("plannen:plan-inzage", kwargs={"uuid": self.plan.uuid})
+
+        response = client.get(url)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
