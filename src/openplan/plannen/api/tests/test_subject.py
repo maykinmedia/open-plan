@@ -351,6 +351,28 @@ class SubjectAPITests(APITestCase):
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(subject1.uuid))
 
+    def test_filter_invalid_plan_uuid(self):
+        SubjectFactory.create(plan=self.plan)
+
+        url = reverse("plannen:subject-list")
+        response = self.client.get(url, {"plan__uuid": "geen-uuid"})
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "plan__uuid")
+        self.assertIsNotNone(error)
+        self.assertEqual(error["code"], "invalid")
+
+    def test_filter_bsn(self):
+        subject1 = SubjectFactory.create(bsn="963773215")
+        SubjectFactory.create(bsn="111222333")
+
+        url = reverse("plannen:subject-list")
+        response = self.client.get(url, {"bsn": "963773215"})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subject1.uuid))
+
     def test_filter_subjecttype(self):
         subject1 = SubjectFactory.create(
             subjecttype=SubjectType.PERSOON, bsn="963773215"
@@ -368,6 +390,16 @@ class SubjectAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["uuid"], str(subject1.uuid))
+
+    def test_filter_invalid_subjecttype(self):
+        SubjectFactory.create()
+
+        url = reverse("plannen:subject-list")
+        response = self.client.get(url, {"subjecttype": "onbekend"})
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "subjecttype")
+        self.assertEqual(error["code"], "invalid_choice")
 
     def test_filter_klant(self):
         subject1 = SubjectFactory.create(klant=self.KLANT_URN_1)
