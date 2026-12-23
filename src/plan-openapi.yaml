@@ -82,6 +82,23 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedConfiguratieList'
+              examples:
+                ConfiguratieResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - uuid: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      domein:
+                        uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                        naam: Werk
+                        omschrijving: Begeleiding naar werk en dagbesteding.
+                        status: actief
+                      naam: Werk 2026
+                      omschrijving: Inrichting van het domein Werk voor 2026.
+                      status: actief
+                  summary: configuratie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedConfiguratieList'
@@ -97,6 +114,14 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Configuratie'
+            examples:
+              ConfiguratieRequest:
+                value:
+                  domeinUuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                  naam: Werk 2026
+                  omschrijving: Inrichting van het domein Werk voor 2026.
+                  status: actief
+                summary: configuratie request
         required: true
       security:
       - tokenAuth: []
@@ -112,6 +137,19 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Configuratie'
+              examples:
+                ConfiguratieResponse:
+                  value:
+                    uuid: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                    domein:
+                      uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                      naam: Werk
+                      omschrijving: Begeleiding naar werk en dagbesteding.
+                      status: actief
+                    naam: Werk 2026
+                    omschrijving: Inrichting van het domein Werk voor 2026.
+                    status: actief
+                  summary: configuratie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Configuratie'
@@ -145,6 +183,19 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Configuratie'
+              examples:
+                ConfiguratieResponse:
+                  value:
+                    uuid: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                    domein:
+                      uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                      naam: Werk
+                      omschrijving: Begeleiding naar werk en dagbesteding.
+                      status: actief
+                    naam: Werk 2026
+                    omschrijving: Inrichting van het domein Werk voor 2026.
+                    status: actief
+                  summary: configuratie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Configuratie'
@@ -168,6 +219,14 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Configuratie'
+            examples:
+              ConfiguratieRequest:
+                value:
+                  domeinUuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                  naam: Werk 2026
+                  omschrijving: Inrichting van het domein Werk voor 2026.
+                  status: actief
+                summary: configuratie request
         required: true
       security:
       - tokenAuth: []
@@ -183,6 +242,19 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Configuratie'
+              examples:
+                ConfiguratieResponse:
+                  value:
+                    uuid: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                    domein:
+                      uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                      naam: Werk
+                      omschrijving: Begeleiding naar werk en dagbesteding.
+                      status: actief
+                    naam: Werk 2026
+                    omschrijving: Inrichting van het domein Werk voor 2026.
+                    status: actief
+                  summary: configuratie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Configuratie'
@@ -206,6 +278,14 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PatchedConfiguratie'
+            examples:
+              ConfiguratieRequest:
+                value:
+                  domeinUuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                  naam: Werk 2026
+                  omschrijving: Inrichting van het domein Werk voor 2026.
+                  status: actief
+                summary: configuratie request
       security:
       - tokenAuth: []
       responses:
@@ -220,6 +300,19 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Configuratie'
+              examples:
+                ConfiguratieResponse:
+                  value:
+                    uuid: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                    domein:
+                      uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                      naam: Werk
+                      omschrijving: Begeleiding naar werk en dagbesteding.
+                      status: actief
+                    naam: Werk 2026
+                    omschrijving: Inrichting van het domein Werk voor 2026.
+                    status: actief
+                  summary: configuratie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Configuratie'
@@ -295,6 +388,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedSjabloonList'
+              examples:
+                SjabloonResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      doeltypen:
+                      - doeltype: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                        subdoeltypen:
+                        - 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                        - 3a9c5e1b-7d2f-4b6a-9c8e-1d3f5a7b9c0e
+                      - doeltype: 9b1d3f5a-2c4e-4a6b-8d0f-3e5a7c9b1d2f
+                        subdoeltypen: []
+                  summary: sjabloon response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedSjabloonList'
@@ -335,6 +444,18 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Sjabloon'
+              examples:
+                SjabloonResponse:
+                  value:
+                    positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                    doeltypen:
+                    - doeltype: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                      subdoeltypen:
+                      - 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                      - 3a9c5e1b-7d2f-4b6a-9c8e-1d3f5a7b9c0e
+                    - doeltype: 9b1d3f5a-2c4e-4a6b-8d0f-3e5a7c9b1d2f
+                      subdoeltypen: []
+                  summary: sjabloon response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Sjabloon'
@@ -495,6 +616,46 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedDoelList'
+              examples:
+                DoelResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                      positie:
+                        uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                        algoritme: ''
+                        naam: Werkzoekend
+                        omschrijving: ''
+                        gewijzigdOp: '2026-01-12T09:00:00Z'
+                        redenWijziging: registreren
+                        toelichtingReden: ''
+                      doeltype:
+                        uuid: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                        naam: Werk vinden
+                        omschrijving: Toeleiding naar betaald werk.
+                        status: actief
+                        gewenstResultaat: De inwoner heeft een betaalde baan.
+                        toelichtingInwoner: We helpen je bij het vinden van werk.
+                        toelichtingMedewerker: Gebruik bij werkzoekenden met een uitkering.
+                      voortgang:
+                        uuid: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                        naam: Op schema
+                      naam: Werk vinden
+                      omschrijving: Binnen een jaar een betaalde baan.
+                      status: gestart
+                      notitieIntern: Eerste gesprek met werkcoach gepland.
+                      notitieExtern: ''
+                      startdatum: '2026-01-19'
+                      einddatum: '2026-12-19'
+                      beoogdeStartdatum: '2026-01-19'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                  summary: doel response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedDoelList'
@@ -510,6 +671,22 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Doel'
+            examples:
+              DoelRequest:
+                value:
+                  positieUuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                  doeltypeUuid: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                  voortgangUuid: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                  naam: Werk vinden
+                  omschrijving: Binnen een jaar een betaalde baan.
+                  status: gepland
+                  notitieIntern: ''
+                  notitieExtern: ''
+                  beoogdeStartdatum: '2026-01-19'
+                  beoogdeEinddatum: '2026-12-31'
+                  redenWijziging: registreren
+                  toelichtingReden: ''
+                summary: doel request
         required: true
       security:
       - tokenAuth: []
@@ -525,6 +702,42 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Doel'
+              examples:
+                DoelResponse:
+                  value:
+                    uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                    positie:
+                      uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                      algoritme: ''
+                      naam: Werkzoekend
+                      omschrijving: ''
+                      gewijzigdOp: '2026-01-12T09:00:00Z'
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    doeltype:
+                      uuid: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                      naam: Werk vinden
+                      omschrijving: Toeleiding naar betaald werk.
+                      status: actief
+                      gewenstResultaat: De inwoner heeft een betaalde baan.
+                      toelichtingInwoner: We helpen je bij het vinden van werk.
+                      toelichtingMedewerker: Gebruik bij werkzoekenden met een uitkering.
+                    voortgang:
+                      uuid: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                      naam: Op schema
+                    naam: Werk vinden
+                    omschrijving: Binnen een jaar een betaalde baan.
+                    status: gestart
+                    notitieIntern: Eerste gesprek met werkcoach gepland.
+                    notitieExtern: ''
+                    startdatum: '2026-01-19'
+                    einddatum: '2026-12-19'
+                    beoogdeStartdatum: '2026-01-19'
+                    beoogdeEinddatum: '2026-12-31'
+                    gewijzigdOp: '2026-02-03T10:15:00Z'
+                    redenWijziging: registreren
+                    toelichtingReden: ''
+                  summary: doel response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Doel'
@@ -558,6 +771,42 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Doel'
+              examples:
+                DoelResponse:
+                  value:
+                    uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                    positie:
+                      uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                      algoritme: ''
+                      naam: Werkzoekend
+                      omschrijving: ''
+                      gewijzigdOp: '2026-01-12T09:00:00Z'
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    doeltype:
+                      uuid: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                      naam: Werk vinden
+                      omschrijving: Toeleiding naar betaald werk.
+                      status: actief
+                      gewenstResultaat: De inwoner heeft een betaalde baan.
+                      toelichtingInwoner: We helpen je bij het vinden van werk.
+                      toelichtingMedewerker: Gebruik bij werkzoekenden met een uitkering.
+                    voortgang:
+                      uuid: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                      naam: Op schema
+                    naam: Werk vinden
+                    omschrijving: Binnen een jaar een betaalde baan.
+                    status: gestart
+                    notitieIntern: Eerste gesprek met werkcoach gepland.
+                    notitieExtern: ''
+                    startdatum: '2026-01-19'
+                    einddatum: '2026-12-19'
+                    beoogdeStartdatum: '2026-01-19'
+                    beoogdeEinddatum: '2026-12-31'
+                    gewijzigdOp: '2026-02-03T10:15:00Z'
+                    redenWijziging: registreren
+                    toelichtingReden: ''
+                  summary: doel response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Doel'
@@ -581,6 +830,22 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/DoelUpdate'
+            examples:
+              DoelRequest:
+                value:
+                  positieUuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                  doeltypeUuid: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                  voortgangUuid: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                  naam: Werk vinden
+                  omschrijving: Binnen een jaar een betaalde baan.
+                  status: gepland
+                  notitieIntern: ''
+                  notitieExtern: ''
+                  beoogdeStartdatum: '2026-01-19'
+                  beoogdeEinddatum: '2026-12-31'
+                  redenWijziging: registreren
+                  toelichtingReden: ''
+                summary: doel request
         required: true
       security:
       - tokenAuth: []
@@ -596,6 +861,42 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DoelUpdate'
+              examples:
+                DoelResponse:
+                  value:
+                    uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                    positie:
+                      uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                      algoritme: ''
+                      naam: Werkzoekend
+                      omschrijving: ''
+                      gewijzigdOp: '2026-01-12T09:00:00Z'
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    doeltype:
+                      uuid: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                      naam: Werk vinden
+                      omschrijving: Toeleiding naar betaald werk.
+                      status: actief
+                      gewenstResultaat: De inwoner heeft een betaalde baan.
+                      toelichtingInwoner: We helpen je bij het vinden van werk.
+                      toelichtingMedewerker: Gebruik bij werkzoekenden met een uitkering.
+                    voortgang:
+                      uuid: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                      naam: Op schema
+                    naam: Werk vinden
+                    omschrijving: Binnen een jaar een betaalde baan.
+                    status: gestart
+                    notitieIntern: Eerste gesprek met werkcoach gepland.
+                    notitieExtern: ''
+                    startdatum: '2026-01-19'
+                    einddatum: '2026-12-19'
+                    beoogdeStartdatum: '2026-01-19'
+                    beoogdeEinddatum: '2026-12-31'
+                    gewijzigdOp: '2026-02-03T10:15:00Z'
+                    redenWijziging: registreren
+                    toelichtingReden: ''
+                  summary: doel response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/DoelUpdate'
@@ -619,6 +920,22 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PatchedDoelUpdate'
+            examples:
+              DoelRequest:
+                value:
+                  positieUuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                  doeltypeUuid: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                  voortgangUuid: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                  naam: Werk vinden
+                  omschrijving: Binnen een jaar een betaalde baan.
+                  status: gepland
+                  notitieIntern: ''
+                  notitieExtern: ''
+                  beoogdeStartdatum: '2026-01-19'
+                  beoogdeEinddatum: '2026-12-31'
+                  redenWijziging: registreren
+                  toelichtingReden: ''
+                summary: doel request
       security:
       - tokenAuth: []
       responses:
@@ -633,6 +950,42 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DoelUpdate'
+              examples:
+                DoelResponse:
+                  value:
+                    uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                    positie:
+                      uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                      algoritme: ''
+                      naam: Werkzoekend
+                      omschrijving: ''
+                      gewijzigdOp: '2026-01-12T09:00:00Z'
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    doeltype:
+                      uuid: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                      naam: Werk vinden
+                      omschrijving: Toeleiding naar betaald werk.
+                      status: actief
+                      gewenstResultaat: De inwoner heeft een betaalde baan.
+                      toelichtingInwoner: We helpen je bij het vinden van werk.
+                      toelichtingMedewerker: Gebruik bij werkzoekenden met een uitkering.
+                    voortgang:
+                      uuid: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                      naam: Op schema
+                    naam: Werk vinden
+                    omschrijving: Binnen een jaar een betaalde baan.
+                    status: gestart
+                    notitieIntern: Eerste gesprek met werkcoach gepland.
+                    notitieExtern: ''
+                    startdatum: '2026-01-19'
+                    einddatum: '2026-12-19'
+                    beoogdeStartdatum: '2026-01-19'
+                    beoogdeEinddatum: '2026-12-31'
+                    gewijzigdOp: '2026-02-03T10:15:00Z'
+                    redenWijziging: registreren
+                    toelichtingReden: ''
+                  summary: doel response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/DoelUpdate'
@@ -737,6 +1090,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedDoelTypeList'
+              examples:
+                DoeltypeResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - uuid: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                      positietypeConfiguraties:
+                      - configuratie: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                        positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      - configuratie: 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                        positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      naam: Werk vinden
+                      omschrijving: Toeleiding naar betaald werk.
+                      status: actief
+                      gewenstResultaat: De inwoner heeft een betaalde baan.
+                      toelichtingInwoner: We helpen je bij het vinden van werk.
+                      toelichtingMedewerker: Gebruik bij werkzoekenden met een uitkering.
+                  summary: doeltype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedDoelTypeList'
@@ -752,6 +1125,16 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/DoelType'
+            examples:
+              DoeltypeRequest:
+                value:
+                  naam: Werk vinden
+                  omschrijving: Toeleiding naar betaald werk.
+                  status: actief
+                  gewenstResultaat: De inwoner heeft een betaalde baan.
+                  toelichtingInwoner: We helpen je bij het vinden van werk.
+                  toelichtingMedewerker: Gebruik bij werkzoekenden met een uitkering.
+                summary: doeltype request
         required: true
       security:
       - tokenAuth: []
@@ -767,6 +1150,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DoelType'
+              examples:
+                DoeltypeResponse:
+                  value:
+                    uuid: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                    positietypeConfiguraties:
+                    - configuratie: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                    - configuratie: 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                    naam: Werk vinden
+                    omschrijving: Toeleiding naar betaald werk.
+                    status: actief
+                    gewenstResultaat: De inwoner heeft een betaalde baan.
+                    toelichtingInwoner: We helpen je bij het vinden van werk.
+                    toelichtingMedewerker: Gebruik bij werkzoekenden met een uitkering.
+                  summary: doeltype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/DoelType'
@@ -800,6 +1199,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DoelType'
+              examples:
+                DoeltypeResponse:
+                  value:
+                    uuid: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                    positietypeConfiguraties:
+                    - configuratie: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                    - configuratie: 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                    naam: Werk vinden
+                    omschrijving: Toeleiding naar betaald werk.
+                    status: actief
+                    gewenstResultaat: De inwoner heeft een betaalde baan.
+                    toelichtingInwoner: We helpen je bij het vinden van werk.
+                    toelichtingMedewerker: Gebruik bij werkzoekenden met een uitkering.
+                  summary: doeltype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/DoelType'
@@ -823,6 +1238,16 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/DoelType'
+            examples:
+              DoeltypeRequest:
+                value:
+                  naam: Werk vinden
+                  omschrijving: Toeleiding naar betaald werk.
+                  status: actief
+                  gewenstResultaat: De inwoner heeft een betaalde baan.
+                  toelichtingInwoner: We helpen je bij het vinden van werk.
+                  toelichtingMedewerker: Gebruik bij werkzoekenden met een uitkering.
+                summary: doeltype request
         required: true
       security:
       - tokenAuth: []
@@ -838,6 +1263,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DoelType'
+              examples:
+                DoeltypeResponse:
+                  value:
+                    uuid: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                    positietypeConfiguraties:
+                    - configuratie: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                    - configuratie: 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                    naam: Werk vinden
+                    omschrijving: Toeleiding naar betaald werk.
+                    status: actief
+                    gewenstResultaat: De inwoner heeft een betaalde baan.
+                    toelichtingInwoner: We helpen je bij het vinden van werk.
+                    toelichtingMedewerker: Gebruik bij werkzoekenden met een uitkering.
+                  summary: doeltype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/DoelType'
@@ -861,6 +1302,16 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PatchedDoelType'
+            examples:
+              DoeltypeRequest:
+                value:
+                  naam: Werk vinden
+                  omschrijving: Toeleiding naar betaald werk.
+                  status: actief
+                  gewenstResultaat: De inwoner heeft een betaalde baan.
+                  toelichtingInwoner: We helpen je bij het vinden van werk.
+                  toelichtingMedewerker: Gebruik bij werkzoekenden met een uitkering.
+                summary: doeltype request
       security:
       - tokenAuth: []
       responses:
@@ -875,6 +1326,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DoelType'
+              examples:
+                DoeltypeResponse:
+                  value:
+                    uuid: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                    positietypeConfiguraties:
+                    - configuratie: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                    - configuratie: 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                    naam: Werk vinden
+                    omschrijving: Toeleiding naar betaald werk.
+                    status: actief
+                    gewenstResultaat: De inwoner heeft een betaalde baan.
+                    toelichtingInwoner: We helpen je bij het vinden van werk.
+                    toelichtingMedewerker: Gebruik bij werkzoekenden met een uitkering.
+                  summary: doeltype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/DoelType'
@@ -966,6 +1433,18 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedDomeinList'
+              examples:
+                DomeinResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                      naam: Werk
+                      omschrijving: Begeleiding naar werk en dagbesteding.
+                      status: actief
+                  summary: domein response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedDomeinList'
@@ -981,6 +1460,13 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Domein'
+            examples:
+              DomeinRequest:
+                value:
+                  naam: Werk
+                  omschrijving: Begeleiding naar werk en dagbesteding.
+                  status: actief
+                summary: domein request
         required: true
       security:
       - tokenAuth: []
@@ -996,6 +1482,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Domein'
+              examples:
+                DomeinResponse:
+                  value:
+                    uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                    naam: Werk
+                    omschrijving: Begeleiding naar werk en dagbesteding.
+                    status: actief
+                  summary: domein response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Domein'
@@ -1029,6 +1523,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Domein'
+              examples:
+                DomeinResponse:
+                  value:
+                    uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                    naam: Werk
+                    omschrijving: Begeleiding naar werk en dagbesteding.
+                    status: actief
+                  summary: domein response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Domein'
@@ -1052,6 +1554,13 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Domein'
+            examples:
+              DomeinRequest:
+                value:
+                  naam: Werk
+                  omschrijving: Begeleiding naar werk en dagbesteding.
+                  status: actief
+                summary: domein request
         required: true
       security:
       - tokenAuth: []
@@ -1067,6 +1576,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Domein'
+              examples:
+                DomeinResponse:
+                  value:
+                    uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                    naam: Werk
+                    omschrijving: Begeleiding naar werk en dagbesteding.
+                    status: actief
+                  summary: domein response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Domein'
@@ -1090,6 +1607,13 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PatchedDomein'
+            examples:
+              DomeinRequest:
+                value:
+                  naam: Werk
+                  omschrijving: Begeleiding naar werk en dagbesteding.
+                  status: actief
+                summary: domein request
       security:
       - tokenAuth: []
       responses:
@@ -1104,6 +1628,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Domein'
+              examples:
+                DomeinResponse:
+                  value:
+                    uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                    naam: Werk
+                    omschrijving: Begeleiding naar werk en dagbesteding.
+                    status: actief
+                  summary: domein response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Domein'
@@ -1247,6 +1779,88 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedEvaluatieList'
+              examples:
+                EvaluatieResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - uuid: b3d5f7a9-1c2e-4a4b-8d6f-9e1a3c5b7d0f
+                      plan:
+                        uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                        naam: Werkplan 2026
+                        omschrijving: Begeleiding naar betaald werk.
+                        status: vastgesteld
+                        startdatum: '2026-01-12'
+                        einddatum: '2026-12-01'
+                        beoogdeStartdatum: '2026-01-12'
+                        beoogdeEinddatum: '2026-12-31'
+                        gewijzigdOp: '2026-02-03T10:15:00Z'
+                        tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                        zaken:
+                        - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                        contactmomenten: []
+                        eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                        redenWijziging: ''
+                        toelichtingReden: ''
+                      evaluatietype:
+                        uuid: c4e6a8b0-2d3f-4b5c-9e7a-0f2b4d6c8e1a
+                        naam: Tussenevaluatie
+                        omschrijving: Evaluatie halverwege het plan.
+                        status: actief
+                        toelichtingInwoner: We bespreken samen hoe het gaat.
+                        toelichtingMedewerker: Plan binnen zes maanden na start.
+                      posities:
+                      - uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                        algoritme: ''
+                        naam: Werkzoekend
+                        omschrijving: ''
+                        gewijzigdOp: '2026-01-12T09:00:00Z'
+                        redenWijziging: registreren
+                        toelichtingReden: ''
+                      doelen:
+                      - uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                        status: gestart
+                        naam: Werk vinden
+                        omschrijving: Binnen een jaar een betaalde baan.
+                        notitieIntern: ''
+                        notitieExtern: ''
+                        startdatum: '2026-01-19'
+                        einddatum: '2026-12-01'
+                        beoogdeStartdatum: '2026-01-19'
+                        beoogdeEinddatum: '2026-12-31'
+                        gewijzigdOp: '2026-02-03T10:15:00Z'
+                        voortgang: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                        redenWijziging: registreren
+                        toelichtingReden: ''
+                      subdoelen:
+                      - uuid: 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                        status: gepland
+                        naam: CV maken
+                        omschrijving: ''
+                        notitieIntern: ''
+                        notitieExtern: ''
+                        startdatum: '2026-02-01'
+                        einddatum: '2026-08-01'
+                        beoogdeStartdatum: '2026-02-01'
+                        beoogdeEinddatum: '2026-02-28'
+                        gewijzigdOp: '2026-01-19T14:30:00Z'
+                        voortgang: null
+                        producten:
+                        - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                        redenWijziging: registreren
+                        toelichtingReden: ''
+                      naam: Tussenevaluatie juni 2026
+                      omschrijving: Voortgang op werk en scholing besproken.
+                      status: gepland
+                      datum: '2026-06-15'
+                      contactmoment: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                      eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                      zaken:
+                      - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      verslag: urn:nld:gemeente:document:uuid:99a8bd4f-4144-4105-9850-e477628852fc
+                  summary: evaluatie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedEvaluatieList'
@@ -1262,6 +1876,27 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Evaluatie'
+            examples:
+              EvaluatieRequest:
+                value:
+                  planUuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                  evaluatietypeUuid: c4e6a8b0-2d3f-4b5c-9e7a-0f2b4d6c8e1a
+                  positieUuids:
+                  - 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                  doelUuids:
+                  - 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                  subdoelUuids:
+                  - 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                  naam: Tussenevaluatie juni 2026
+                  omschrijving: Voortgang op werk en scholing bespreken.
+                  status: gepland
+                  datum: '2026-06-15'
+                  contactmoment: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                  eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                  zaken:
+                  - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                  verslag: ''
+                summary: evaluatie request
         required: true
       security:
       - tokenAuth: []
@@ -1277,6 +1912,84 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Evaluatie'
+              examples:
+                EvaluatieResponse:
+                  value:
+                    uuid: b3d5f7a9-1c2e-4a4b-8d6f-9e1a3c5b7d0f
+                    plan:
+                      uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                      naam: Werkplan 2026
+                      omschrijving: Begeleiding naar betaald werk.
+                      status: vastgesteld
+                      startdatum: '2026-01-12'
+                      einddatum: '2026-12-01'
+                      beoogdeStartdatum: '2026-01-12'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                      zaken:
+                      - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      contactmomenten: []
+                      eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                      redenWijziging: ''
+                      toelichtingReden: ''
+                    evaluatietype:
+                      uuid: c4e6a8b0-2d3f-4b5c-9e7a-0f2b4d6c8e1a
+                      naam: Tussenevaluatie
+                      omschrijving: Evaluatie halverwege het plan.
+                      status: actief
+                      toelichtingInwoner: We bespreken samen hoe het gaat.
+                      toelichtingMedewerker: Plan binnen zes maanden na start.
+                    posities:
+                    - uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                      algoritme: ''
+                      naam: Werkzoekend
+                      omschrijving: ''
+                      gewijzigdOp: '2026-01-12T09:00:00Z'
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    doelen:
+                    - uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                      status: gestart
+                      naam: Werk vinden
+                      omschrijving: Binnen een jaar een betaalde baan.
+                      notitieIntern: ''
+                      notitieExtern: ''
+                      startdatum: '2026-01-19'
+                      einddatum: '2026-12-01'
+                      beoogdeStartdatum: '2026-01-19'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      voortgang: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    subdoelen:
+                    - uuid: 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                      status: gepland
+                      naam: CV maken
+                      omschrijving: ''
+                      notitieIntern: ''
+                      notitieExtern: ''
+                      startdatum: '2026-02-01'
+                      einddatum: '2026-08-01'
+                      beoogdeStartdatum: '2026-02-01'
+                      beoogdeEinddatum: '2026-02-28'
+                      gewijzigdOp: '2026-01-19T14:30:00Z'
+                      voortgang: null
+                      producten:
+                      - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    naam: Tussenevaluatie juni 2026
+                    omschrijving: Voortgang op werk en scholing besproken.
+                    status: gepland
+                    datum: '2026-06-15'
+                    contactmoment: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                    eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                    zaken:
+                    - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                    verslag: urn:nld:gemeente:document:uuid:99a8bd4f-4144-4105-9850-e477628852fc
+                  summary: evaluatie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Evaluatie'
@@ -1310,6 +2023,84 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Evaluatie'
+              examples:
+                EvaluatieResponse:
+                  value:
+                    uuid: b3d5f7a9-1c2e-4a4b-8d6f-9e1a3c5b7d0f
+                    plan:
+                      uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                      naam: Werkplan 2026
+                      omschrijving: Begeleiding naar betaald werk.
+                      status: vastgesteld
+                      startdatum: '2026-01-12'
+                      einddatum: '2026-12-01'
+                      beoogdeStartdatum: '2026-01-12'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                      zaken:
+                      - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      contactmomenten: []
+                      eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                      redenWijziging: ''
+                      toelichtingReden: ''
+                    evaluatietype:
+                      uuid: c4e6a8b0-2d3f-4b5c-9e7a-0f2b4d6c8e1a
+                      naam: Tussenevaluatie
+                      omschrijving: Evaluatie halverwege het plan.
+                      status: actief
+                      toelichtingInwoner: We bespreken samen hoe het gaat.
+                      toelichtingMedewerker: Plan binnen zes maanden na start.
+                    posities:
+                    - uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                      algoritme: ''
+                      naam: Werkzoekend
+                      omschrijving: ''
+                      gewijzigdOp: '2026-01-12T09:00:00Z'
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    doelen:
+                    - uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                      status: gestart
+                      naam: Werk vinden
+                      omschrijving: Binnen een jaar een betaalde baan.
+                      notitieIntern: ''
+                      notitieExtern: ''
+                      startdatum: '2026-01-19'
+                      einddatum: '2026-12-01'
+                      beoogdeStartdatum: '2026-01-19'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      voortgang: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    subdoelen:
+                    - uuid: 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                      status: gepland
+                      naam: CV maken
+                      omschrijving: ''
+                      notitieIntern: ''
+                      notitieExtern: ''
+                      startdatum: '2026-02-01'
+                      einddatum: '2026-08-01'
+                      beoogdeStartdatum: '2026-02-01'
+                      beoogdeEinddatum: '2026-02-28'
+                      gewijzigdOp: '2026-01-19T14:30:00Z'
+                      voortgang: null
+                      producten:
+                      - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    naam: Tussenevaluatie juni 2026
+                    omschrijving: Voortgang op werk en scholing besproken.
+                    status: gepland
+                    datum: '2026-06-15'
+                    contactmoment: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                    eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                    zaken:
+                    - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                    verslag: urn:nld:gemeente:document:uuid:99a8bd4f-4144-4105-9850-e477628852fc
+                  summary: evaluatie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Evaluatie'
@@ -1333,6 +2124,27 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/EvaluatieUpdate'
+            examples:
+              EvaluatieRequest:
+                value:
+                  planUuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                  evaluatietypeUuid: c4e6a8b0-2d3f-4b5c-9e7a-0f2b4d6c8e1a
+                  positieUuids:
+                  - 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                  doelUuids:
+                  - 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                  subdoelUuids:
+                  - 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                  naam: Tussenevaluatie juni 2026
+                  omschrijving: Voortgang op werk en scholing bespreken.
+                  status: gepland
+                  datum: '2026-06-15'
+                  contactmoment: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                  eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                  zaken:
+                  - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                  verslag: ''
+                summary: evaluatie request
         required: true
       security:
       - tokenAuth: []
@@ -1348,6 +2160,84 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/EvaluatieUpdate'
+              examples:
+                EvaluatieResponse:
+                  value:
+                    uuid: b3d5f7a9-1c2e-4a4b-8d6f-9e1a3c5b7d0f
+                    plan:
+                      uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                      naam: Werkplan 2026
+                      omschrijving: Begeleiding naar betaald werk.
+                      status: vastgesteld
+                      startdatum: '2026-01-12'
+                      einddatum: '2026-12-01'
+                      beoogdeStartdatum: '2026-01-12'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                      zaken:
+                      - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      contactmomenten: []
+                      eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                      redenWijziging: ''
+                      toelichtingReden: ''
+                    evaluatietype:
+                      uuid: c4e6a8b0-2d3f-4b5c-9e7a-0f2b4d6c8e1a
+                      naam: Tussenevaluatie
+                      omschrijving: Evaluatie halverwege het plan.
+                      status: actief
+                      toelichtingInwoner: We bespreken samen hoe het gaat.
+                      toelichtingMedewerker: Plan binnen zes maanden na start.
+                    posities:
+                    - uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                      algoritme: ''
+                      naam: Werkzoekend
+                      omschrijving: ''
+                      gewijzigdOp: '2026-01-12T09:00:00Z'
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    doelen:
+                    - uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                      status: gestart
+                      naam: Werk vinden
+                      omschrijving: Binnen een jaar een betaalde baan.
+                      notitieIntern: ''
+                      notitieExtern: ''
+                      startdatum: '2026-01-19'
+                      einddatum: '2026-12-01'
+                      beoogdeStartdatum: '2026-01-19'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      voortgang: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    subdoelen:
+                    - uuid: 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                      status: gepland
+                      naam: CV maken
+                      omschrijving: ''
+                      notitieIntern: ''
+                      notitieExtern: ''
+                      startdatum: '2026-02-01'
+                      einddatum: '2026-08-01'
+                      beoogdeStartdatum: '2026-02-01'
+                      beoogdeEinddatum: '2026-02-28'
+                      gewijzigdOp: '2026-01-19T14:30:00Z'
+                      voortgang: null
+                      producten:
+                      - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    naam: Tussenevaluatie juni 2026
+                    omschrijving: Voortgang op werk en scholing besproken.
+                    status: gepland
+                    datum: '2026-06-15'
+                    contactmoment: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                    eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                    zaken:
+                    - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                    verslag: urn:nld:gemeente:document:uuid:99a8bd4f-4144-4105-9850-e477628852fc
+                  summary: evaluatie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/EvaluatieUpdate'
@@ -1371,6 +2261,27 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PatchedEvaluatieUpdate'
+            examples:
+              EvaluatieRequest:
+                value:
+                  planUuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                  evaluatietypeUuid: c4e6a8b0-2d3f-4b5c-9e7a-0f2b4d6c8e1a
+                  positieUuids:
+                  - 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                  doelUuids:
+                  - 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                  subdoelUuids:
+                  - 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                  naam: Tussenevaluatie juni 2026
+                  omschrijving: Voortgang op werk en scholing bespreken.
+                  status: gepland
+                  datum: '2026-06-15'
+                  contactmoment: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                  eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                  zaken:
+                  - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                  verslag: ''
+                summary: evaluatie request
       security:
       - tokenAuth: []
       responses:
@@ -1385,6 +2296,84 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/EvaluatieUpdate'
+              examples:
+                EvaluatieResponse:
+                  value:
+                    uuid: b3d5f7a9-1c2e-4a4b-8d6f-9e1a3c5b7d0f
+                    plan:
+                      uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                      naam: Werkplan 2026
+                      omschrijving: Begeleiding naar betaald werk.
+                      status: vastgesteld
+                      startdatum: '2026-01-12'
+                      einddatum: '2026-12-01'
+                      beoogdeStartdatum: '2026-01-12'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                      zaken:
+                      - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      contactmomenten: []
+                      eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                      redenWijziging: ''
+                      toelichtingReden: ''
+                    evaluatietype:
+                      uuid: c4e6a8b0-2d3f-4b5c-9e7a-0f2b4d6c8e1a
+                      naam: Tussenevaluatie
+                      omschrijving: Evaluatie halverwege het plan.
+                      status: actief
+                      toelichtingInwoner: We bespreken samen hoe het gaat.
+                      toelichtingMedewerker: Plan binnen zes maanden na start.
+                    posities:
+                    - uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                      algoritme: ''
+                      naam: Werkzoekend
+                      omschrijving: ''
+                      gewijzigdOp: '2026-01-12T09:00:00Z'
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    doelen:
+                    - uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                      status: gestart
+                      naam: Werk vinden
+                      omschrijving: Binnen een jaar een betaalde baan.
+                      notitieIntern: ''
+                      notitieExtern: ''
+                      startdatum: '2026-01-19'
+                      einddatum: '2026-12-01'
+                      beoogdeStartdatum: '2026-01-19'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      voortgang: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    subdoelen:
+                    - uuid: 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                      status: gepland
+                      naam: CV maken
+                      omschrijving: ''
+                      notitieIntern: ''
+                      notitieExtern: ''
+                      startdatum: '2026-02-01'
+                      einddatum: '2026-08-01'
+                      beoogdeStartdatum: '2026-02-01'
+                      beoogdeEinddatum: '2026-02-28'
+                      gewijzigdOp: '2026-01-19T14:30:00Z'
+                      voortgang: null
+                      producten:
+                      - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    naam: Tussenevaluatie juni 2026
+                    omschrijving: Voortgang op werk en scholing besproken.
+                    status: gepland
+                    datum: '2026-06-15'
+                    contactmoment: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                    eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                    zaken:
+                    - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                    verslag: urn:nld:gemeente:document:uuid:99a8bd4f-4144-4105-9850-e477628852fc
+                  summary: evaluatie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/EvaluatieUpdate'
@@ -1492,6 +2481,25 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedEvaluatietypeList'
+              examples:
+                EvaluatietypeResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - uuid: c4e6a8b0-2d3f-4b5c-9e7a-0f2b4d6c8e1a
+                      configuraties:
+                      - uuid: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                        naam: Werk 2026
+                        omschrijving: Inrichting van het domein Werk voor 2026.
+                        status: actief
+                      naam: Tussenevaluatie
+                      omschrijving: Evaluatie halverwege het plan.
+                      status: actief
+                      toelichtingInwoner: We bespreken samen hoe het gaat.
+                      toelichtingMedewerker: Plan binnen zes maanden na start.
+                  summary: evaluatietype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedEvaluatietypeList'
@@ -1507,6 +2515,17 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Evaluatietype'
+            examples:
+              EvaluatietypeRequest:
+                value:
+                  configuratieUuids:
+                  - 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                  naam: Tussenevaluatie
+                  omschrijving: Evaluatie halverwege het plan.
+                  status: actief
+                  toelichtingInwoner: We bespreken samen hoe het gaat.
+                  toelichtingMedewerker: Plan binnen zes maanden na start.
+                summary: evaluatietype request
         required: true
       security:
       - tokenAuth: []
@@ -1522,6 +2541,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Evaluatietype'
+              examples:
+                EvaluatietypeResponse:
+                  value:
+                    uuid: c4e6a8b0-2d3f-4b5c-9e7a-0f2b4d6c8e1a
+                    configuraties:
+                    - uuid: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      naam: Werk 2026
+                      omschrijving: Inrichting van het domein Werk voor 2026.
+                      status: actief
+                    naam: Tussenevaluatie
+                    omschrijving: Evaluatie halverwege het plan.
+                    status: actief
+                    toelichtingInwoner: We bespreken samen hoe het gaat.
+                    toelichtingMedewerker: Plan binnen zes maanden na start.
+                  summary: evaluatietype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Evaluatietype'
@@ -1555,6 +2589,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Evaluatietype'
+              examples:
+                EvaluatietypeResponse:
+                  value:
+                    uuid: c4e6a8b0-2d3f-4b5c-9e7a-0f2b4d6c8e1a
+                    configuraties:
+                    - uuid: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      naam: Werk 2026
+                      omschrijving: Inrichting van het domein Werk voor 2026.
+                      status: actief
+                    naam: Tussenevaluatie
+                    omschrijving: Evaluatie halverwege het plan.
+                    status: actief
+                    toelichtingInwoner: We bespreken samen hoe het gaat.
+                    toelichtingMedewerker: Plan binnen zes maanden na start.
+                  summary: evaluatietype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Evaluatietype'
@@ -1578,6 +2627,17 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Evaluatietype'
+            examples:
+              EvaluatietypeRequest:
+                value:
+                  configuratieUuids:
+                  - 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                  naam: Tussenevaluatie
+                  omschrijving: Evaluatie halverwege het plan.
+                  status: actief
+                  toelichtingInwoner: We bespreken samen hoe het gaat.
+                  toelichtingMedewerker: Plan binnen zes maanden na start.
+                summary: evaluatietype request
         required: true
       security:
       - tokenAuth: []
@@ -1593,6 +2653,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Evaluatietype'
+              examples:
+                EvaluatietypeResponse:
+                  value:
+                    uuid: c4e6a8b0-2d3f-4b5c-9e7a-0f2b4d6c8e1a
+                    configuraties:
+                    - uuid: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      naam: Werk 2026
+                      omschrijving: Inrichting van het domein Werk voor 2026.
+                      status: actief
+                    naam: Tussenevaluatie
+                    omschrijving: Evaluatie halverwege het plan.
+                    status: actief
+                    toelichtingInwoner: We bespreken samen hoe het gaat.
+                    toelichtingMedewerker: Plan binnen zes maanden na start.
+                  summary: evaluatietype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Evaluatietype'
@@ -1616,6 +2691,17 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PatchedEvaluatietype'
+            examples:
+              EvaluatietypeRequest:
+                value:
+                  configuratieUuids:
+                  - 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                  naam: Tussenevaluatie
+                  omschrijving: Evaluatie halverwege het plan.
+                  status: actief
+                  toelichtingInwoner: We bespreken samen hoe het gaat.
+                  toelichtingMedewerker: Plan binnen zes maanden na start.
+                summary: evaluatietype request
       security:
       - tokenAuth: []
       responses:
@@ -1630,6 +2716,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Evaluatietype'
+              examples:
+                EvaluatietypeResponse:
+                  value:
+                    uuid: c4e6a8b0-2d3f-4b5c-9e7a-0f2b4d6c8e1a
+                    configuraties:
+                    - uuid: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      naam: Werk 2026
+                      omschrijving: Inrichting van het domein Werk voor 2026.
+                      status: actief
+                    naam: Tussenevaluatie
+                    omschrijving: Evaluatie halverwege het plan.
+                    status: actief
+                    toelichtingInwoner: We bespreken samen hoe het gaat.
+                    toelichtingMedewerker: Plan binnen zes maanden na start.
+                  summary: evaluatietype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Evaluatietype'
@@ -1779,6 +2880,31 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedPlanList'
+              examples:
+                PlanResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                      naam: Werkplan 2026
+                      omschrijving: Begeleiding naar betaald werk.
+                      status: vastgesteld
+                      startdatum: '2026-01-12'
+                      einddatum: '2026-08-12'
+                      beoogdeStartdatum: '2026-01-12'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                      zaken:
+                      - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      contactmomenten:
+                      - urn: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                      eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                      redenWijziging: ''
+                      toelichtingReden: ''
+                  summary: plan response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedPlanList'
@@ -1794,6 +2920,21 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Plan'
+            examples:
+              PlanRequest:
+                value:
+                  naam: Werkplan 2026
+                  omschrijving: Begeleiding naar betaald werk.
+                  status: concept
+                  beoogdeStartdatum: '2026-01-12'
+                  beoogdeEinddatum: '2026-12-31'
+                  tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                  zaken:
+                  - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                  contactmomenten:
+                  - urn: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                  eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                summary: plan request
         required: true
       security:
       - tokenAuth: []
@@ -1809,6 +2950,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Plan'
+              examples:
+                PlanResponse:
+                  value:
+                    uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                    naam: Werkplan 2026
+                    omschrijving: Begeleiding naar betaald werk.
+                    status: vastgesteld
+                    startdatum: '2026-01-12'
+                    einddatum: '2026-08-12'
+                    beoogdeStartdatum: '2026-01-12'
+                    beoogdeEinddatum: '2026-12-31'
+                    gewijzigdOp: '2026-02-03T10:15:00Z'
+                    tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                    zaken:
+                    - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                    contactmomenten:
+                    - urn: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                    eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                    redenWijziging: ''
+                    toelichtingReden: ''
+                  summary: plan response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Plan'
@@ -1842,6 +3004,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Plan'
+              examples:
+                PlanResponse:
+                  value:
+                    uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                    naam: Werkplan 2026
+                    omschrijving: Begeleiding naar betaald werk.
+                    status: vastgesteld
+                    startdatum: '2026-01-12'
+                    einddatum: '2026-08-12'
+                    beoogdeStartdatum: '2026-01-12'
+                    beoogdeEinddatum: '2026-12-31'
+                    gewijzigdOp: '2026-02-03T10:15:00Z'
+                    tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                    zaken:
+                    - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                    contactmomenten:
+                    - urn: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                    eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                    redenWijziging: ''
+                    toelichtingReden: ''
+                  summary: plan response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Plan'
@@ -1865,6 +3048,21 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Plan'
+            examples:
+              PlanRequest:
+                value:
+                  naam: Werkplan 2026
+                  omschrijving: Begeleiding naar betaald werk.
+                  status: concept
+                  beoogdeStartdatum: '2026-01-12'
+                  beoogdeEinddatum: '2026-12-31'
+                  tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                  zaken:
+                  - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                  contactmomenten:
+                  - urn: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                  eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                summary: plan request
         required: true
       security:
       - tokenAuth: []
@@ -1880,6 +3078,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Plan'
+              examples:
+                PlanResponse:
+                  value:
+                    uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                    naam: Werkplan 2026
+                    omschrijving: Begeleiding naar betaald werk.
+                    status: vastgesteld
+                    startdatum: '2026-01-12'
+                    einddatum: '2026-08-12'
+                    beoogdeStartdatum: '2026-01-12'
+                    beoogdeEinddatum: '2026-12-31'
+                    gewijzigdOp: '2026-02-03T10:15:00Z'
+                    tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                    zaken:
+                    - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                    contactmomenten:
+                    - urn: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                    eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                    redenWijziging: ''
+                    toelichtingReden: ''
+                  summary: plan response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Plan'
@@ -1903,6 +3122,21 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PatchedPlan'
+            examples:
+              PlanRequest:
+                value:
+                  naam: Werkplan 2026
+                  omschrijving: Begeleiding naar betaald werk.
+                  status: concept
+                  beoogdeStartdatum: '2026-01-12'
+                  beoogdeEinddatum: '2026-12-31'
+                  tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                  zaken:
+                  - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                  contactmomenten:
+                  - urn: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                  eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                summary: plan request
       security:
       - tokenAuth: []
       responses:
@@ -1917,6 +3151,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Plan'
+              examples:
+                PlanResponse:
+                  value:
+                    uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                    naam: Werkplan 2026
+                    omschrijving: Begeleiding naar betaald werk.
+                    status: vastgesteld
+                    startdatum: '2026-01-12'
+                    einddatum: '2026-08-12'
+                    beoogdeStartdatum: '2026-01-12'
+                    beoogdeEinddatum: '2026-12-31'
+                    gewijzigdOp: '2026-02-03T10:15:00Z'
+                    tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                    zaken:
+                    - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                    contactmomenten:
+                    - urn: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                    eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                    redenWijziging: ''
+                    toelichtingReden: ''
+                  summary: plan response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Plan'
@@ -1976,6 +3231,76 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PlanInzage'
+              examples:
+                PlanInzageResponse:
+                  value:
+                    uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                    naam: Werkplan 2026
+                    omschrijving: Begeleiding naar betaald werk.
+                    status: vastgesteld
+                    startdatum: '2026-01-12'
+                    einddatum: '2026-08-12'
+                    beoogdeStartdatum: '2026-01-12'
+                    beoogdeEinddatum: '2026-12-31'
+                    gewijzigdOp: '2026-02-03T10:15:00Z'
+                    tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                    zaken:
+                    - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                    contactmomenten:
+                    - urn: urn:nld:gemeente:contactmoment:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d
+                    eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                    redenWijziging: ''
+                    toelichtingReden: ''
+                    subjecten:
+                    - uuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                      profiel: ''
+                      klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                      bsn: '111222333'
+                      ruimtelijkObject: ''
+                      posities:
+                      - uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                        algoritme: ''
+                        naam: Werkzoekend
+                        omschrijving: ''
+                        gewijzigdOp: '2026-01-12T09:00:00Z'
+                        redenWijziging: registreren
+                        toelichtingReden: ''
+                        positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                        doelen:
+                        - uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                          status: gestart
+                          naam: Werk vinden
+                          omschrijving: Binnen een jaar een betaalde baan.
+                          notitieIntern: ''
+                          notitieExtern: ''
+                          startdatum: '2026-01-19'
+                          einddatum: '2026-07-12'
+                          beoogdeStartdatum: '2026-01-19'
+                          beoogdeEinddatum: '2026-12-31'
+                          gewijzigdOp: '2026-02-03T10:15:00Z'
+                          voortgang: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                          redenWijziging: registreren
+                          toelichtingReden: ''
+                          doeltype: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                          subdoelen:
+                          - uuid: 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                            status: gepland
+                            naam: CV maken
+                            omschrijving: ''
+                            notitieIntern: ''
+                            notitieExtern: ''
+                            startdatum: '2026-01-12'
+                            einddatum: '2026-08-12'
+                            beoogdeStartdatum: '2026-02-01'
+                            beoogdeEinddatum: '2026-02-28'
+                            gewijzigdOp: '2026-01-19T14:30:00Z'
+                            voortgang: null
+                            producten:
+                            - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                            redenWijziging: registreren
+                            toelichtingReden: ''
+                            subdoeltype: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                  summary: plan inzage response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PlanInzage'
@@ -2048,6 +3373,43 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedPositieList'
+              examples:
+                PositieResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                      subject:
+                        uuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                        profiel: ''
+                        klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                        bsn: '111222333'
+                        ruimtelijkObject: ''
+                      positietype:
+                        uuid: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                        naam: Werkzoekend
+                        omschrijving: De inwoner zoekt actief naar betaald werk.
+                        status: actief
+                        startpositie: Geen betaald werk, wel beschikbaar voor de arbeidsmarkt.
+                        eindpositie: Duurzaam aan het werk.
+                        toelichtingInwoner: Je zoekt werk en wij helpen je daarbij.
+                        toelichtingMedewerker: Voor inwoners die direct bemiddelbaar
+                          zijn.
+                        doelpositie: null
+                      domein:
+                        uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                        naam: Werk
+                        omschrijving: Begeleiding naar werk en dagbesteding.
+                        status: actief
+                      algoritme: ''
+                      naam: Werkzoekend
+                      omschrijving: Zoekt een baan in de zorg.
+                      gewijzigdOp: '2026-01-12T09:00:00Z'
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                  summary: positie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedPositieList'
@@ -2063,6 +3425,17 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Positie'
+            examples:
+              PositieRequest:
+                value:
+                  subjectUuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                  positietypeUuid: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                  algoritme: ''
+                  naam: Werkzoekend
+                  omschrijving: Zoekt een baan in de zorg.
+                  redenWijziging: registreren
+                  toelichtingReden: ''
+                summary: positie request
         required: true
       security:
       - tokenAuth: []
@@ -2078,6 +3451,39 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Positie'
+              examples:
+                PositieResponse:
+                  value:
+                    uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                    subject:
+                      uuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                      profiel: ''
+                      klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                      bsn: '111222333'
+                      ruimtelijkObject: ''
+                    positietype:
+                      uuid: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      naam: Werkzoekend
+                      omschrijving: De inwoner zoekt actief naar betaald werk.
+                      status: actief
+                      startpositie: Geen betaald werk, wel beschikbaar voor de arbeidsmarkt.
+                      eindpositie: Duurzaam aan het werk.
+                      toelichtingInwoner: Je zoekt werk en wij helpen je daarbij.
+                      toelichtingMedewerker: Voor inwoners die direct bemiddelbaar
+                        zijn.
+                      doelpositie: null
+                    domein:
+                      uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                      naam: Werk
+                      omschrijving: Begeleiding naar werk en dagbesteding.
+                      status: actief
+                    algoritme: ''
+                    naam: Werkzoekend
+                    omschrijving: Zoekt een baan in de zorg.
+                    gewijzigdOp: '2026-01-12T09:00:00Z'
+                    redenWijziging: registreren
+                    toelichtingReden: ''
+                  summary: positie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Positie'
@@ -2111,6 +3517,39 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Positie'
+              examples:
+                PositieResponse:
+                  value:
+                    uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                    subject:
+                      uuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                      profiel: ''
+                      klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                      bsn: '111222333'
+                      ruimtelijkObject: ''
+                    positietype:
+                      uuid: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      naam: Werkzoekend
+                      omschrijving: De inwoner zoekt actief naar betaald werk.
+                      status: actief
+                      startpositie: Geen betaald werk, wel beschikbaar voor de arbeidsmarkt.
+                      eindpositie: Duurzaam aan het werk.
+                      toelichtingInwoner: Je zoekt werk en wij helpen je daarbij.
+                      toelichtingMedewerker: Voor inwoners die direct bemiddelbaar
+                        zijn.
+                      doelpositie: null
+                    domein:
+                      uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                      naam: Werk
+                      omschrijving: Begeleiding naar werk en dagbesteding.
+                      status: actief
+                    algoritme: ''
+                    naam: Werkzoekend
+                    omschrijving: Zoekt een baan in de zorg.
+                    gewijzigdOp: '2026-01-12T09:00:00Z'
+                    redenWijziging: registreren
+                    toelichtingReden: ''
+                  summary: positie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Positie'
@@ -2134,6 +3573,17 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PositieUpdate'
+            examples:
+              PositieRequest:
+                value:
+                  subjectUuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                  positietypeUuid: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                  algoritme: ''
+                  naam: Werkzoekend
+                  omschrijving: Zoekt een baan in de zorg.
+                  redenWijziging: registreren
+                  toelichtingReden: ''
+                summary: positie request
         required: true
       security:
       - tokenAuth: []
@@ -2149,6 +3599,39 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PositieUpdate'
+              examples:
+                PositieResponse:
+                  value:
+                    uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                    subject:
+                      uuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                      profiel: ''
+                      klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                      bsn: '111222333'
+                      ruimtelijkObject: ''
+                    positietype:
+                      uuid: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      naam: Werkzoekend
+                      omschrijving: De inwoner zoekt actief naar betaald werk.
+                      status: actief
+                      startpositie: Geen betaald werk, wel beschikbaar voor de arbeidsmarkt.
+                      eindpositie: Duurzaam aan het werk.
+                      toelichtingInwoner: Je zoekt werk en wij helpen je daarbij.
+                      toelichtingMedewerker: Voor inwoners die direct bemiddelbaar
+                        zijn.
+                      doelpositie: null
+                    domein:
+                      uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                      naam: Werk
+                      omschrijving: Begeleiding naar werk en dagbesteding.
+                      status: actief
+                    algoritme: ''
+                    naam: Werkzoekend
+                    omschrijving: Zoekt een baan in de zorg.
+                    gewijzigdOp: '2026-01-12T09:00:00Z'
+                    redenWijziging: registreren
+                    toelichtingReden: ''
+                  summary: positie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PositieUpdate'
@@ -2172,6 +3655,17 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PatchedPositieUpdate'
+            examples:
+              PositieRequest:
+                value:
+                  subjectUuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                  positietypeUuid: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                  algoritme: ''
+                  naam: Werkzoekend
+                  omschrijving: Zoekt een baan in de zorg.
+                  redenWijziging: registreren
+                  toelichtingReden: ''
+                summary: positie request
       security:
       - tokenAuth: []
       responses:
@@ -2186,6 +3680,39 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PositieUpdate'
+              examples:
+                PositieResponse:
+                  value:
+                    uuid: 9d4a2e7c-1b6f-4c3a-8e5d-7f0a1b2c3d4e
+                    subject:
+                      uuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                      profiel: ''
+                      klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                      bsn: '111222333'
+                      ruimtelijkObject: ''
+                    positietype:
+                      uuid: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      naam: Werkzoekend
+                      omschrijving: De inwoner zoekt actief naar betaald werk.
+                      status: actief
+                      startpositie: Geen betaald werk, wel beschikbaar voor de arbeidsmarkt.
+                      eindpositie: Duurzaam aan het werk.
+                      toelichtingInwoner: Je zoekt werk en wij helpen je daarbij.
+                      toelichtingMedewerker: Voor inwoners die direct bemiddelbaar
+                        zijn.
+                      doelpositie: null
+                    domein:
+                      uuid: 8e2b5d1a-3c7f-4e9a-b6d2-0f4a8c1e3b5d
+                      naam: Werk
+                      omschrijving: Begeleiding naar werk en dagbesteding.
+                      status: actief
+                    algoritme: ''
+                    naam: Werkzoekend
+                    omschrijving: Zoekt een baan in de zorg.
+                    gewijzigdOp: '2026-01-12T09:00:00Z'
+                    redenWijziging: registreren
+                    toelichtingReden: ''
+                  summary: positie response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PositieUpdate'
@@ -2283,6 +3810,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedPositietypeList'
+              examples:
+                PositietypeResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - uuid: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      configuraties:
+                      - 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      - 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                      naam: Werkzoekend
+                      omschrijving: De inwoner zoekt actief naar betaald werk.
+                      status: actief
+                      startpositie: Geen betaald werk, wel beschikbaar voor de arbeidsmarkt.
+                      eindpositie: Duurzaam aan het werk.
+                      toelichtingInwoner: Je zoekt werk en wij helpen je daarbij.
+                      toelichtingMedewerker: Voor inwoners die direct bemiddelbaar
+                        zijn.
+                      doelpositie: a1c3e5b7-9d2f-4a4c-8e6b-0d2f4a6c8e1b
+                  summary: positietype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedPositietypeList'
@@ -2298,6 +3846,18 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Positietype'
+            examples:
+              PositietypeRequest:
+                value:
+                  naam: Werkzoekend
+                  omschrijving: De inwoner zoekt actief naar betaald werk.
+                  status: actief
+                  startpositie: Geen betaald werk, wel beschikbaar voor de arbeidsmarkt.
+                  eindpositie: Duurzaam aan het werk.
+                  toelichtingInwoner: Je zoekt werk en wij helpen je daarbij.
+                  toelichtingMedewerker: Voor inwoners die direct bemiddelbaar zijn.
+                  doelpositie: a1c3e5b7-9d2f-4a4c-8e6b-0d2f4a6c8e1b
+                summary: positietype request
         required: true
       security:
       - tokenAuth: []
@@ -2313,6 +3873,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Positietype'
+              examples:
+                PositietypeResponse:
+                  value:
+                    uuid: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                    configuraties:
+                    - 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                    - 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                    naam: Werkzoekend
+                    omschrijving: De inwoner zoekt actief naar betaald werk.
+                    status: actief
+                    startpositie: Geen betaald werk, wel beschikbaar voor de arbeidsmarkt.
+                    eindpositie: Duurzaam aan het werk.
+                    toelichtingInwoner: Je zoekt werk en wij helpen je daarbij.
+                    toelichtingMedewerker: Voor inwoners die direct bemiddelbaar zijn.
+                    doelpositie: a1c3e5b7-9d2f-4a4c-8e6b-0d2f4a6c8e1b
+                  summary: positietype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Positietype'
@@ -2346,6 +3922,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Positietype'
+              examples:
+                PositietypeResponse:
+                  value:
+                    uuid: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                    configuraties:
+                    - 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                    - 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                    naam: Werkzoekend
+                    omschrijving: De inwoner zoekt actief naar betaald werk.
+                    status: actief
+                    startpositie: Geen betaald werk, wel beschikbaar voor de arbeidsmarkt.
+                    eindpositie: Duurzaam aan het werk.
+                    toelichtingInwoner: Je zoekt werk en wij helpen je daarbij.
+                    toelichtingMedewerker: Voor inwoners die direct bemiddelbaar zijn.
+                    doelpositie: a1c3e5b7-9d2f-4a4c-8e6b-0d2f4a6c8e1b
+                  summary: positietype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Positietype'
@@ -2369,6 +3961,18 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Positietype'
+            examples:
+              PositietypeRequest:
+                value:
+                  naam: Werkzoekend
+                  omschrijving: De inwoner zoekt actief naar betaald werk.
+                  status: actief
+                  startpositie: Geen betaald werk, wel beschikbaar voor de arbeidsmarkt.
+                  eindpositie: Duurzaam aan het werk.
+                  toelichtingInwoner: Je zoekt werk en wij helpen je daarbij.
+                  toelichtingMedewerker: Voor inwoners die direct bemiddelbaar zijn.
+                  doelpositie: a1c3e5b7-9d2f-4a4c-8e6b-0d2f4a6c8e1b
+                summary: positietype request
         required: true
       security:
       - tokenAuth: []
@@ -2384,6 +3988,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Positietype'
+              examples:
+                PositietypeResponse:
+                  value:
+                    uuid: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                    configuraties:
+                    - 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                    - 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                    naam: Werkzoekend
+                    omschrijving: De inwoner zoekt actief naar betaald werk.
+                    status: actief
+                    startpositie: Geen betaald werk, wel beschikbaar voor de arbeidsmarkt.
+                    eindpositie: Duurzaam aan het werk.
+                    toelichtingInwoner: Je zoekt werk en wij helpen je daarbij.
+                    toelichtingMedewerker: Voor inwoners die direct bemiddelbaar zijn.
+                    doelpositie: a1c3e5b7-9d2f-4a4c-8e6b-0d2f4a6c8e1b
+                  summary: positietype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Positietype'
@@ -2407,6 +4027,18 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PatchedPositietype'
+            examples:
+              PositietypeRequest:
+                value:
+                  naam: Werkzoekend
+                  omschrijving: De inwoner zoekt actief naar betaald werk.
+                  status: actief
+                  startpositie: Geen betaald werk, wel beschikbaar voor de arbeidsmarkt.
+                  eindpositie: Duurzaam aan het werk.
+                  toelichtingInwoner: Je zoekt werk en wij helpen je daarbij.
+                  toelichtingMedewerker: Voor inwoners die direct bemiddelbaar zijn.
+                  doelpositie: a1c3e5b7-9d2f-4a4c-8e6b-0d2f4a6c8e1b
+                summary: positietype request
       security:
       - tokenAuth: []
       responses:
@@ -2421,6 +4053,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Positietype'
+              examples:
+                PositietypeResponse:
+                  value:
+                    uuid: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                    configuraties:
+                    - 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                    - 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                    naam: Werkzoekend
+                    omschrijving: De inwoner zoekt actief naar betaald werk.
+                    status: actief
+                    startpositie: Geen betaald werk, wel beschikbaar voor de arbeidsmarkt.
+                    eindpositie: Duurzaam aan het werk.
+                    toelichtingInwoner: Je zoekt werk en wij helpen je daarbij.
+                    toelichtingMedewerker: Voor inwoners die direct bemiddelbaar zijn.
+                    doelpositie: a1c3e5b7-9d2f-4a4c-8e6b-0d2f4a6c8e1b
+                  summary: positietype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Positietype'
@@ -2612,6 +4260,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedSubdoelList'
+              examples:
+                SubdoelResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - uuid: 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                      doel:
+                        uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                        status: gestart
+                        naam: Werk vinden
+                        omschrijving: Binnen een jaar een betaalde baan.
+                        notitieIntern: ''
+                        notitieExtern: ''
+                        startdatum: '2026-01-19'
+                        einddatum: null
+                        beoogdeStartdatum: '2026-01-19'
+                        beoogdeEinddatum: '2026-12-31'
+                        gewijzigdOp: '2026-02-03T10:15:00Z'
+                        voortgang: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                        redenWijziging: registreren
+                        toelichtingReden: ''
+                      subdoeltype:
+                        uuid: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                        facetten:
+                        - urn: urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                        naam: CV maken
+                        omschrijving: Een actueel cv opstellen.
+                        status: actief
+                        gewenstResultaat: De inwoner heeft een cv dat hij kan versturen.
+                        toelichtingInwoner: Samen maken we een cv dat bij je past.
+                        toelichtingMedewerker: Gebruik het cv-sjabloon van de gemeente.
+                      voortgang: 8e2a4c6d-3b1f-4a3e-8d5c-0f2a4b6c8e1d
+                      producten:
+                      - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                      naam: CV maken
+                      omschrijving: ''
+                      status: gepland
+                      notitieIntern: ''
+                      notitieExtern: Neem je diploma's mee naar de afspraak.
+                      startdatum: '2026-02-01'
+                      einddatum: '2026-08-01'
+                      beoogdeStartdatum: '2026-02-01'
+                      beoogdeEinddatum: '2026-02-28'
+                      gewijzigdOp: '2026-01-19T14:30:00Z'
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                  summary: subdoel response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedSubdoelList'
@@ -2627,6 +4324,24 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Subdoel'
+            examples:
+              SubdoelRequest:
+                value:
+                  doelUuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                  subdoeltypeUuid: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                  voortgangUuid: 8e2a4c6d-2b1f-4a3e-8d5c-0f2a4b6c8e1d
+                  producten:
+                  - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                  naam: CV maken
+                  omschrijving: ''
+                  status: gepland
+                  notitieIntern: ''
+                  notitieExtern: Neem je diploma's mee naar de afspraak.
+                  beoogdeStartdatum: '2026-02-01'
+                  beoogdeEinddatum: '2026-02-28'
+                  redenWijziging: registreren
+                  toelichtingReden: ''
+                summary: subdoel request
         required: true
       security:
       - tokenAuth: []
@@ -2642,6 +4357,51 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Subdoel'
+              examples:
+                SubdoelResponse:
+                  value:
+                    uuid: 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                    doel:
+                      uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                      status: gestart
+                      naam: Werk vinden
+                      omschrijving: Binnen een jaar een betaalde baan.
+                      notitieIntern: ''
+                      notitieExtern: ''
+                      startdatum: '2026-01-19'
+                      einddatum: null
+                      beoogdeStartdatum: '2026-01-19'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      voortgang: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    subdoeltype:
+                      uuid: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                      facetten:
+                      - urn: urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      naam: CV maken
+                      omschrijving: Een actueel cv opstellen.
+                      status: actief
+                      gewenstResultaat: De inwoner heeft een cv dat hij kan versturen.
+                      toelichtingInwoner: Samen maken we een cv dat bij je past.
+                      toelichtingMedewerker: Gebruik het cv-sjabloon van de gemeente.
+                    voortgang: 8e2a4c6d-3b1f-4a3e-8d5c-0f2a4b6c8e1d
+                    producten:
+                    - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                    naam: CV maken
+                    omschrijving: ''
+                    status: gepland
+                    notitieIntern: ''
+                    notitieExtern: Neem je diploma's mee naar de afspraak.
+                    startdatum: '2026-02-01'
+                    einddatum: '2026-08-01'
+                    beoogdeStartdatum: '2026-02-01'
+                    beoogdeEinddatum: '2026-02-28'
+                    gewijzigdOp: '2026-01-19T14:30:00Z'
+                    redenWijziging: registreren
+                    toelichtingReden: ''
+                  summary: subdoel response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Subdoel'
@@ -2675,6 +4435,51 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Subdoel'
+              examples:
+                SubdoelResponse:
+                  value:
+                    uuid: 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                    doel:
+                      uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                      status: gestart
+                      naam: Werk vinden
+                      omschrijving: Binnen een jaar een betaalde baan.
+                      notitieIntern: ''
+                      notitieExtern: ''
+                      startdatum: '2026-01-19'
+                      einddatum: null
+                      beoogdeStartdatum: '2026-01-19'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      voortgang: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    subdoeltype:
+                      uuid: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                      facetten:
+                      - urn: urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      naam: CV maken
+                      omschrijving: Een actueel cv opstellen.
+                      status: actief
+                      gewenstResultaat: De inwoner heeft een cv dat hij kan versturen.
+                      toelichtingInwoner: Samen maken we een cv dat bij je past.
+                      toelichtingMedewerker: Gebruik het cv-sjabloon van de gemeente.
+                    voortgang: 8e2a4c6d-3b1f-4a3e-8d5c-0f2a4b6c8e1d
+                    producten:
+                    - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                    naam: CV maken
+                    omschrijving: ''
+                    status: gepland
+                    notitieIntern: ''
+                    notitieExtern: Neem je diploma's mee naar de afspraak.
+                    startdatum: '2026-02-01'
+                    einddatum: '2026-08-01'
+                    beoogdeStartdatum: '2026-02-01'
+                    beoogdeEinddatum: '2026-02-28'
+                    gewijzigdOp: '2026-01-19T14:30:00Z'
+                    redenWijziging: registreren
+                    toelichtingReden: ''
+                  summary: subdoel response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Subdoel'
@@ -2698,6 +4503,24 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/SubdoelUpdate'
+            examples:
+              SubdoelRequest:
+                value:
+                  doelUuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                  subdoeltypeUuid: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                  voortgangUuid: 8e2a4c6d-2b1f-4a3e-8d5c-0f2a4b6c8e1d
+                  producten:
+                  - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                  naam: CV maken
+                  omschrijving: ''
+                  status: gepland
+                  notitieIntern: ''
+                  notitieExtern: Neem je diploma's mee naar de afspraak.
+                  beoogdeStartdatum: '2026-02-01'
+                  beoogdeEinddatum: '2026-02-28'
+                  redenWijziging: registreren
+                  toelichtingReden: ''
+                summary: subdoel request
         required: true
       security:
       - tokenAuth: []
@@ -2713,6 +4536,51 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SubdoelUpdate'
+              examples:
+                SubdoelResponse:
+                  value:
+                    uuid: 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                    doel:
+                      uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                      status: gestart
+                      naam: Werk vinden
+                      omschrijving: Binnen een jaar een betaalde baan.
+                      notitieIntern: ''
+                      notitieExtern: ''
+                      startdatum: '2026-01-19'
+                      einddatum: null
+                      beoogdeStartdatum: '2026-01-19'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      voortgang: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    subdoeltype:
+                      uuid: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                      facetten:
+                      - urn: urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      naam: CV maken
+                      omschrijving: Een actueel cv opstellen.
+                      status: actief
+                      gewenstResultaat: De inwoner heeft een cv dat hij kan versturen.
+                      toelichtingInwoner: Samen maken we een cv dat bij je past.
+                      toelichtingMedewerker: Gebruik het cv-sjabloon van de gemeente.
+                    voortgang: 8e2a4c6d-3b1f-4a3e-8d5c-0f2a4b6c8e1d
+                    producten:
+                    - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                    naam: CV maken
+                    omschrijving: ''
+                    status: gepland
+                    notitieIntern: ''
+                    notitieExtern: Neem je diploma's mee naar de afspraak.
+                    startdatum: '2026-02-01'
+                    einddatum: '2026-08-01'
+                    beoogdeStartdatum: '2026-02-01'
+                    beoogdeEinddatum: '2026-02-28'
+                    gewijzigdOp: '2026-01-19T14:30:00Z'
+                    redenWijziging: registreren
+                    toelichtingReden: ''
+                  summary: subdoel response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/SubdoelUpdate'
@@ -2736,6 +4604,24 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PatchedSubdoelUpdate'
+            examples:
+              SubdoelRequest:
+                value:
+                  doelUuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                  subdoeltypeUuid: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                  voortgangUuid: 8e2a4c6d-2b1f-4a3e-8d5c-0f2a4b6c8e1d
+                  producten:
+                  - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                  naam: CV maken
+                  omschrijving: ''
+                  status: gepland
+                  notitieIntern: ''
+                  notitieExtern: Neem je diploma's mee naar de afspraak.
+                  beoogdeStartdatum: '2026-02-01'
+                  beoogdeEinddatum: '2026-02-28'
+                  redenWijziging: registreren
+                  toelichtingReden: ''
+                summary: subdoel request
       security:
       - tokenAuth: []
       responses:
@@ -2750,6 +4636,51 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SubdoelUpdate'
+              examples:
+                SubdoelResponse:
+                  value:
+                    uuid: 6c3e8a1d-5b2f-4c7a-9e4d-1a3b5c7d9e0f
+                    doel:
+                      uuid: 2e6b9d1a-4c7f-4a3e-8b5d-1f3a5b7c9d0e
+                      status: gestart
+                      naam: Werk vinden
+                      omschrijving: Binnen een jaar een betaalde baan.
+                      notitieIntern: ''
+                      notitieExtern: ''
+                      startdatum: '2026-01-19'
+                      einddatum: null
+                      beoogdeStartdatum: '2026-01-19'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      voortgang: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                      redenWijziging: registreren
+                      toelichtingReden: ''
+                    subdoeltype:
+                      uuid: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                      facetten:
+                      - urn: urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      naam: CV maken
+                      omschrijving: Een actueel cv opstellen.
+                      status: actief
+                      gewenstResultaat: De inwoner heeft een cv dat hij kan versturen.
+                      toelichtingInwoner: Samen maken we een cv dat bij je past.
+                      toelichtingMedewerker: Gebruik het cv-sjabloon van de gemeente.
+                    voortgang: 8e2a4c6d-3b1f-4a3e-8d5c-0f2a4b6c8e1d
+                    producten:
+                    - urn: urn:nld:gemeente:product:uuid:da0df49a-cd71-4e24-9bae-5be8b01f2c36
+                    naam: CV maken
+                    omschrijving: ''
+                    status: gepland
+                    notitieIntern: ''
+                    notitieExtern: Neem je diploma's mee naar de afspraak.
+                    startdatum: '2026-02-01'
+                    einddatum: '2026-08-01'
+                    beoogdeStartdatum: '2026-02-01'
+                    beoogdeEinddatum: '2026-02-28'
+                    gewijzigdOp: '2026-01-19T14:30:00Z'
+                    redenWijziging: registreren
+                    toelichtingReden: ''
+                  summary: subdoel response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/SubdoelUpdate'
@@ -2868,6 +4799,30 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedSubdoeltypeList'
+              examples:
+                SubdoeltypeResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - uuid: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                      doeltypeConfiguraties:
+                      - configuratie: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                        positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                        doeltype: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                      - configuratie: 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                        positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                        doeltype: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                      facetten:
+                      - urn: urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      naam: CV maken
+                      omschrijving: Een actueel cv opstellen.
+                      status: actief
+                      gewenstResultaat: De inwoner heeft een cv dat hij kan versturen.
+                      toelichtingInwoner: Samen maken we een cv dat bij je past.
+                      toelichtingMedewerker: Gebruik het cv-sjabloon van de gemeente.
+                  summary: subdoeltype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedSubdoeltypeList'
@@ -2883,6 +4838,18 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Subdoeltype'
+            examples:
+              SubdoeltypeRequest:
+                value:
+                  facetten:
+                  - urn: urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                  naam: CV maken
+                  omschrijving: Een actueel cv opstellen.
+                  status: actief
+                  gewenstResultaat: De inwoner heeft een cv dat hij kan versturen.
+                  toelichtingInwoner: Samen maken we een cv dat bij je past.
+                  toelichtingMedewerker: Gebruik het cv-sjabloon van de gemeente.
+                summary: subdoeltype request
         required: true
       security:
       - tokenAuth: []
@@ -2898,6 +4865,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Subdoeltype'
+              examples:
+                SubdoeltypeResponse:
+                  value:
+                    uuid: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                    doeltypeConfiguraties:
+                    - configuratie: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      doeltype: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                    - configuratie: 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      doeltype: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                    facetten:
+                    - urn: urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                    naam: CV maken
+                    omschrijving: Een actueel cv opstellen.
+                    status: actief
+                    gewenstResultaat: De inwoner heeft een cv dat hij kan versturen.
+                    toelichtingInwoner: Samen maken we een cv dat bij je past.
+                    toelichtingMedewerker: Gebruik het cv-sjabloon van de gemeente.
+                  summary: subdoeltype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Subdoeltype'
@@ -2931,6 +4918,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Subdoeltype'
+              examples:
+                SubdoeltypeResponse:
+                  value:
+                    uuid: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                    doeltypeConfiguraties:
+                    - configuratie: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      doeltype: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                    - configuratie: 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      doeltype: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                    facetten:
+                    - urn: urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                    naam: CV maken
+                    omschrijving: Een actueel cv opstellen.
+                    status: actief
+                    gewenstResultaat: De inwoner heeft een cv dat hij kan versturen.
+                    toelichtingInwoner: Samen maken we een cv dat bij je past.
+                    toelichtingMedewerker: Gebruik het cv-sjabloon van de gemeente.
+                  summary: subdoeltype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Subdoeltype'
@@ -2954,6 +4961,18 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Subdoeltype'
+            examples:
+              SubdoeltypeRequest:
+                value:
+                  facetten:
+                  - urn: urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                  naam: CV maken
+                  omschrijving: Een actueel cv opstellen.
+                  status: actief
+                  gewenstResultaat: De inwoner heeft een cv dat hij kan versturen.
+                  toelichtingInwoner: Samen maken we een cv dat bij je past.
+                  toelichtingMedewerker: Gebruik het cv-sjabloon van de gemeente.
+                summary: subdoeltype request
         required: true
       security:
       - tokenAuth: []
@@ -2969,6 +4988,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Subdoeltype'
+              examples:
+                SubdoeltypeResponse:
+                  value:
+                    uuid: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                    doeltypeConfiguraties:
+                    - configuratie: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      doeltype: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                    - configuratie: 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      doeltype: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                    facetten:
+                    - urn: urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                    naam: CV maken
+                    omschrijving: Een actueel cv opstellen.
+                    status: actief
+                    gewenstResultaat: De inwoner heeft een cv dat hij kan versturen.
+                    toelichtingInwoner: Samen maken we een cv dat bij je past.
+                    toelichtingMedewerker: Gebruik het cv-sjabloon van de gemeente.
+                  summary: subdoeltype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Subdoeltype'
@@ -2992,6 +5031,18 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PatchedSubdoeltype'
+            examples:
+              SubdoeltypeRequest:
+                value:
+                  facetten:
+                  - urn: urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                  naam: CV maken
+                  omschrijving: Een actueel cv opstellen.
+                  status: actief
+                  gewenstResultaat: De inwoner heeft een cv dat hij kan versturen.
+                  toelichtingInwoner: Samen maken we een cv dat bij je past.
+                  toelichtingMedewerker: Gebruik het cv-sjabloon van de gemeente.
+                summary: subdoeltype request
       security:
       - tokenAuth: []
       responses:
@@ -3006,6 +5057,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Subdoeltype'
+              examples:
+                SubdoeltypeResponse:
+                  value:
+                    uuid: 7e2a4c6d-9b1f-4a3e-8d5c-0f2a4b6c8e1d
+                    doeltypeConfiguraties:
+                    - configuratie: 1c4e7a2d-9b3f-4a6e-8d1c-5f7a9b2c4d6e
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      doeltype: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                    - configuratie: 6d9f2b4e-1a3c-4e5b-8f7d-2c4e6a8b0d1f
+                      positietype: 5c8e1a3d-7b2f-4e6a-9d1c-3f5a7b9c1d2e
+                      doeltype: 4f7a2c9e-1d3b-4e5a-8c6f-2a4b6c8e0d1f
+                    facetten:
+                    - urn: urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                    naam: CV maken
+                    omschrijving: Een actueel cv opstellen.
+                    status: actief
+                    gewenstResultaat: De inwoner heeft een cv dat hij kan versturen.
+                    toelichtingInwoner: Samen maken we een cv dat bij je past.
+                    toelichtingMedewerker: Gebruik het cv-sjabloon van de gemeente.
+                  summary: subdoeltype response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Subdoeltype'
@@ -3113,6 +5184,37 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedSubjectList'
+              examples:
+                SubjectResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - uuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                      plan:
+                        uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                        naam: Werkplan 2026
+                        omschrijving: Begeleiding naar betaald werk.
+                        status: vastgesteld
+                        startdatum: '2026-01-12'
+                        einddatum: null
+                        beoogdeStartdatum: '2026-01-12'
+                        beoogdeEinddatum: '2026-12-31'
+                        gewijzigdOp: '2026-02-03T10:15:00Z'
+                        tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                        zaken:
+                        - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                        contactmomenten: []
+                        eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                        redenWijziging: ''
+                        toelichtingReden: ''
+                      subjecttype: persoon
+                      profiel: ''
+                      klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                      bsn: '111222333'
+                      ruimtelijkObject: ''
+                  summary: subject response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedSubjectList'
@@ -3128,6 +5230,22 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Subject'
+            examples:
+              SubjectRequest(persoon):
+                value:
+                  planUuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                  subjecttype: persoon
+                  klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                  bsn: '111222333'
+                summary: 'Een persoon: klant en/of BSN verplicht, geen ruimtelijk
+                  object'
+              SubjectRequest(fysiekObject):
+                value:
+                  planUuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                  subjecttype: fysiek_object
+                  ruimtelijkObject: urn:nld:gemeente:adres:uuid:2f4a6c8e-1b3d-4f5a-9c7e-0d2b4f6a8c1e
+                summary: 'Een fysiek object: ruimtelijk object verplicht, geen klant
+                  of BSN'
         required: true
       security:
       - tokenAuth: []
@@ -3143,6 +5261,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Subject'
+              examples:
+                SubjectResponse:
+                  value:
+                    uuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                    plan:
+                      uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                      naam: Werkplan 2026
+                      omschrijving: Begeleiding naar betaald werk.
+                      status: vastgesteld
+                      startdatum: '2026-01-12'
+                      einddatum: null
+                      beoogdeStartdatum: '2026-01-12'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                      zaken:
+                      - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      contactmomenten: []
+                      eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                      redenWijziging: ''
+                      toelichtingReden: ''
+                    subjecttype: persoon
+                    profiel: ''
+                    klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                    bsn: '111222333'
+                    ruimtelijkObject: ''
+                  summary: subject response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Subject'
@@ -3176,6 +5321,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Subject'
+              examples:
+                SubjectResponse:
+                  value:
+                    uuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                    plan:
+                      uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                      naam: Werkplan 2026
+                      omschrijving: Begeleiding naar betaald werk.
+                      status: vastgesteld
+                      startdatum: '2026-01-12'
+                      einddatum: null
+                      beoogdeStartdatum: '2026-01-12'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                      zaken:
+                      - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      contactmomenten: []
+                      eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                      redenWijziging: ''
+                      toelichtingReden: ''
+                    subjecttype: persoon
+                    profiel: ''
+                    klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                    bsn: '111222333'
+                    ruimtelijkObject: ''
+                  summary: subject response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Subject'
@@ -3199,6 +5371,22 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/SubjectUpdate'
+            examples:
+              SubjectRequest(persoon):
+                value:
+                  planUuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                  subjecttype: persoon
+                  klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                  bsn: '111222333'
+                summary: 'Een persoon: klant en/of BSN verplicht, geen ruimtelijk
+                  object'
+              SubjectRequest(fysiekObject):
+                value:
+                  planUuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                  subjecttype: fysiek_object
+                  ruimtelijkObject: urn:nld:gemeente:adres:uuid:2f4a6c8e-1b3d-4f5a-9c7e-0d2b4f6a8c1e
+                summary: 'Een fysiek object: ruimtelijk object verplicht, geen klant
+                  of BSN'
         required: true
       security:
       - tokenAuth: []
@@ -3214,6 +5402,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SubjectUpdate'
+              examples:
+                SubjectResponse:
+                  value:
+                    uuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                    plan:
+                      uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                      naam: Werkplan 2026
+                      omschrijving: Begeleiding naar betaald werk.
+                      status: vastgesteld
+                      startdatum: '2026-01-12'
+                      einddatum: null
+                      beoogdeStartdatum: '2026-01-12'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                      zaken:
+                      - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      contactmomenten: []
+                      eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                      redenWijziging: ''
+                      toelichtingReden: ''
+                    subjecttype: persoon
+                    profiel: ''
+                    klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                    bsn: '111222333'
+                    ruimtelijkObject: ''
+                  summary: subject response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/SubjectUpdate'
@@ -3237,6 +5452,22 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PatchedSubjectUpdate'
+            examples:
+              SubjectRequest(persoon):
+                value:
+                  planUuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                  subjecttype: persoon
+                  klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                  bsn: '111222333'
+                summary: 'Een persoon: klant en/of BSN verplicht, geen ruimtelijk
+                  object'
+              SubjectRequest(fysiekObject):
+                value:
+                  planUuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                  subjecttype: fysiek_object
+                  ruimtelijkObject: urn:nld:gemeente:adres:uuid:2f4a6c8e-1b3d-4f5a-9c7e-0d2b4f6a8c1e
+                summary: 'Een fysiek object: ruimtelijk object verplicht, geen klant
+                  of BSN'
       security:
       - tokenAuth: []
       responses:
@@ -3251,6 +5482,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SubjectUpdate'
+              examples:
+                SubjectResponse:
+                  value:
+                    uuid: 3b7e1c9a-5d2f-4a8b-8c6e-0f1a2b3c4d5e
+                    plan:
+                      uuid: 0f8c2b6e-3d1a-4e7b-9c5f-2a4b6c8d0e1f
+                      naam: Werkplan 2026
+                      omschrijving: Begeleiding naar betaald werk.
+                      status: vastgesteld
+                      startdatum: '2026-01-12'
+                      einddatum: null
+                      beoogdeStartdatum: '2026-01-12'
+                      beoogdeEinddatum: '2026-12-31'
+                      gewijzigdOp: '2026-02-03T10:15:00Z'
+                      tsaverwijzing: urn:nld:gemeente:tsa:dossier:uuid:7c1d9e2a-4b3f-4a6c-9d8e-1f2a3b4c5d6e
+                      zaken:
+                      - urn: urn:nld:gemeente:zaak:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3
+                      contactmomenten: []
+                      eigenaar: urn:nld:gemeente:medewerker:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5
+                      redenWijziging: ''
+                      toelichtingReden: ''
+                    subjecttype: persoon
+                    profiel: ''
+                    klant: urn:nld:gemeente:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c
+                    bsn: '111222333'
+                    ruimtelijkObject: ''
+                  summary: subject response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/SubjectUpdate'
@@ -3315,6 +5573,17 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaginatedVoortgangList'
+              examples:
+                VoortgangResponse:
+                  value:
+                    count: 123
+                    next: http://api.example.org/accounts/?page=4
+                    previous: http://api.example.org/accounts/?page=2
+                    results:
+                    - uuid: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                      naam: Op schema
+                      omschrijving: Het doel verloopt volgens planning.
+                  summary: voortgang response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/PaginatedVoortgangList'
@@ -3330,6 +5599,12 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Voortgang'
+            examples:
+              VoortgangRequest:
+                value:
+                  naam: Op schema
+                  omschrijving: Het doel verloopt volgens planning.
+                summary: voortgang request
         required: true
       security:
       - tokenAuth: []
@@ -3345,6 +5620,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Voortgang'
+              examples:
+                VoortgangResponse:
+                  value:
+                    uuid: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                    naam: Op schema
+                    omschrijving: Het doel verloopt volgens planning.
+                  summary: voortgang response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Voortgang'
@@ -3378,6 +5660,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Voortgang'
+              examples:
+                VoortgangResponse:
+                  value:
+                    uuid: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                    naam: Op schema
+                    omschrijving: Het doel verloopt volgens planning.
+                  summary: voortgang response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Voortgang'
@@ -3401,6 +5690,12 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Voortgang'
+            examples:
+              VoortgangRequest:
+                value:
+                  naam: Op schema
+                  omschrijving: Het doel verloopt volgens planning.
+                summary: voortgang request
         required: true
       security:
       - tokenAuth: []
@@ -3416,6 +5711,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Voortgang'
+              examples:
+                VoortgangResponse:
+                  value:
+                    uuid: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                    naam: Op schema
+                    omschrijving: Het doel verloopt volgens planning.
+                  summary: voortgang response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Voortgang'
@@ -3439,6 +5741,12 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PatchedVoortgang'
+            examples:
+              VoortgangRequest:
+                value:
+                  naam: Op schema
+                  omschrijving: Het doel verloopt volgens planning.
+                summary: voortgang request
       security:
       - tokenAuth: []
       responses:
@@ -3453,6 +5761,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Voortgang'
+              examples:
+                VoortgangResponse:
+                  value:
+                    uuid: 8a1c3e5d-2b4f-4a6c-9e7d-0f2a4b6c8d1e
+                    naam: Op schema
+                    omschrijving: Het doel verloopt volgens planning.
+                  summary: voortgang response
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Voortgang'
@@ -3500,7 +5815,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het gekoppelde domein.
+          description: UUID van het gekoppelde domein. Kan niet meer gewijzigd worden
+            zodra de configuratie aan een positietype is gekoppeld.
         naam:
           type: string
           description: Unieke naam van de configuratie, bijvoorbeeld 'Werk 2026'.
@@ -3539,7 +5855,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van de positie.
+          description: UUID van de positie waartoe het doel behoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         doeltype:
           allOf:
           - $ref: '#/components/schemas/NestedDoelType'
@@ -3548,7 +5865,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van de gekoppelde doeltype.
+          description: UUID van het gekoppelde doeltype. Moet actief zijn en kan na
+            aanmaken niet meer gewijzigd worden.
         voortgang:
           allOf:
           - $ref: '#/components/schemas/Voortgang'
@@ -3558,7 +5876,7 @@ components:
           format: uuid
           writeOnly: true
           nullable: true
-          description: UUID van de voortgang.
+          description: UUID van de voortgang (optioneel).
         naam:
           type: string
           description: Naam van het doel. Uniek binnen de positie.
@@ -3700,7 +6018,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van de positie.
+          description: UUID van de positie waartoe het doel behoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         doeltype:
           allOf:
           - $ref: '#/components/schemas/NestedDoelType'
@@ -3709,7 +6028,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van de gekoppelde doeltype.
+          description: UUID van het gekoppelde doeltype. Moet actief zijn en kan na
+            aanmaken niet meer gewijzigd worden.
         voortgang:
           allOf:
           - $ref: '#/components/schemas/Voortgang'
@@ -3719,7 +6039,7 @@ components:
           format: uuid
           writeOnly: true
           nullable: true
-          description: UUID van de voortgang.
+          description: UUID van de voortgang (optioneel).
         naam:
           type: string
           description: Naam van het doel. Uniek binnen de positie.
@@ -3868,7 +6188,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het plan waarbij deze evaluatie hoort.
+          description: UUID van het plan waarbij deze evaluatie hoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         evaluatietype:
           allOf:
           - $ref: '#/components/schemas/NestedEvaluatietype'
@@ -3877,7 +6198,7 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het type evaluatie.
+          description: UUID van het type evaluatie. Moet actief zijn bij koppelen.
         posities:
           type: array
           items:
@@ -3890,7 +6211,8 @@ components:
             format: uuid
             writeOnly: true
           writeOnly: true
-          description: UUID's van de posities die bij deze evaluatie horen.
+          description: UUID's van de posities uit het plan die in deze evaluatie besproken
+            zijn.
         doelen:
           type: array
           items:
@@ -3903,7 +6225,8 @@ components:
             format: uuid
             writeOnly: true
           writeOnly: true
-          description: UUID's van de doelen die bij deze evaluatie horen.
+          description: UUID's van de doelen uit het plan die in deze evaluatie besproken
+            zijn.
         subdoelen:
           type: array
           items:
@@ -3916,7 +6239,8 @@ components:
             format: uuid
             writeOnly: true
           writeOnly: true
-          description: UUID's van de subdoelen die bij deze evaluatie horen.
+          description: UUID's van de subdoelen uit het plan die in deze evaluatie
+            besproken zijn.
         naam:
           type: string
           description: Naam van de evaluatie.
@@ -3992,7 +6316,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het plan waarbij deze evaluatie hoort.
+          description: UUID van het plan waarbij deze evaluatie hoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         evaluatietype:
           allOf:
           - $ref: '#/components/schemas/NestedEvaluatietype'
@@ -4001,7 +6326,7 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het type evaluatie.
+          description: UUID van het type evaluatie. Moet actief zijn bij koppelen.
         posities:
           type: array
           items:
@@ -4014,7 +6339,8 @@ components:
             format: uuid
             writeOnly: true
           writeOnly: true
-          description: UUID's van de posities die bij deze evaluatie horen.
+          description: UUID's van de posities uit het plan die in deze evaluatie besproken
+            zijn.
         doelen:
           type: array
           items:
@@ -4027,7 +6353,8 @@ components:
             format: uuid
             writeOnly: true
           writeOnly: true
-          description: UUID's van de doelen die bij deze evaluatie horen.
+          description: UUID's van de doelen uit het plan die in deze evaluatie besproken
+            zijn.
         subdoelen:
           type: array
           items:
@@ -4040,7 +6367,8 @@ components:
             format: uuid
             writeOnly: true
           writeOnly: true
-          description: UUID's van de subdoelen die bij deze evaluatie horen.
+          description: UUID's van de subdoelen uit het plan die in deze evaluatie
+            besproken zijn.
         naam:
           type: string
           description: Naam van de evaluatie.
@@ -4119,7 +6447,8 @@ components:
             format: uuid
             writeOnly: true
           writeOnly: true
-          description: UUID's van de configuraties waarin dit evaluatietype is vastgelegd.
+          description: UUID's van de configuraties waarin dit evaluatietype gebruikt
+            kan worden.
         naam:
           type: string
           description: Unieke naam van het evaluatietype, bijvoorbeeld 'Tussenevaluatie'.
@@ -5259,7 +7588,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het gekoppelde domein.
+          description: UUID van het gekoppelde domein. Kan niet meer gewijzigd worden
+            zodra de configuratie aan een positietype is gekoppeld.
         naam:
           type: string
           description: Unieke naam van de configuratie, bijvoorbeeld 'Werk 2026'.
@@ -5336,7 +7666,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van de positie.
+          description: UUID van de positie waartoe het doel behoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         doeltype:
           allOf:
           - $ref: '#/components/schemas/NestedDoelType'
@@ -5345,7 +7676,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van de gekoppelde doeltype.
+          description: UUID van het gekoppelde doeltype. Moet actief zijn en kan na
+            aanmaken niet meer gewijzigd worden.
         voortgang:
           allOf:
           - $ref: '#/components/schemas/Voortgang'
@@ -5355,7 +7687,7 @@ components:
           format: uuid
           writeOnly: true
           nullable: true
-          description: UUID van de voortgang.
+          description: UUID van de voortgang (optioneel).
         naam:
           type: string
           description: Naam van het doel. Uniek binnen de positie.
@@ -5465,7 +7797,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het plan waarbij deze evaluatie hoort.
+          description: UUID van het plan waarbij deze evaluatie hoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         evaluatietype:
           allOf:
           - $ref: '#/components/schemas/NestedEvaluatietype'
@@ -5474,7 +7807,7 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het type evaluatie.
+          description: UUID van het type evaluatie. Moet actief zijn bij koppelen.
         posities:
           type: array
           items:
@@ -5487,7 +7820,8 @@ components:
             format: uuid
             writeOnly: true
           writeOnly: true
-          description: UUID's van de posities die bij deze evaluatie horen.
+          description: UUID's van de posities uit het plan die in deze evaluatie besproken
+            zijn.
         doelen:
           type: array
           items:
@@ -5500,7 +7834,8 @@ components:
             format: uuid
             writeOnly: true
           writeOnly: true
-          description: UUID's van de doelen die bij deze evaluatie horen.
+          description: UUID's van de doelen uit het plan die in deze evaluatie besproken
+            zijn.
         subdoelen:
           type: array
           items:
@@ -5513,7 +7848,8 @@ components:
             format: uuid
             writeOnly: true
           writeOnly: true
-          description: UUID's van de subdoelen die bij deze evaluatie horen.
+          description: UUID's van de subdoelen uit het plan die in deze evaluatie
+            besproken zijn.
         naam:
           type: string
           description: Naam van de evaluatie.
@@ -5582,7 +7918,8 @@ components:
             format: uuid
             writeOnly: true
           writeOnly: true
-          description: UUID's van de configuraties waarin dit evaluatietype is vastgelegd.
+          description: UUID's van de configuraties waarin dit evaluatietype gebruikt
+            kan worden.
         naam:
           type: string
           description: Unieke naam van het evaluatietype, bijvoorbeeld 'Tussenevaluatie'.
@@ -5711,7 +8048,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het subject.
+          description: UUID van het subject waartoe de positie behoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         positietype:
           allOf:
           - $ref: '#/components/schemas/NestedPositietype'
@@ -5720,12 +8058,14 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van de gekoppelde positietype.
+          description: UUID van het gekoppelde positietype. Moet actief zijn bij koppelen,
+            en mag alleen gewijzigd worden naar een positietype in hetzelfde domein.
         domein:
           allOf:
           - $ref: '#/components/schemas/Domein'
           readOnly: true
-          description: Het domein van de positie; volgt uit het positietype.
+          description: Het domein van de positie. Volgt bij aanmaken uit het positietype
+            en verandert daarna niet.
         algoritme:
           type: string
           description: Algoritme van de positie.
@@ -5812,7 +8152,8 @@ components:
           format: uuid
           nullable: true
           description: UUID van het positietype dat met de uitvoering van het plan
-            bereikt moet worden (optioneel).
+            bereikt moet worden (optioneel). Mag niet naar zichzelf verwijzen of een
+            kring vormen.
     PatchedSubdoelUpdate:
       type: object
       properties:
@@ -5829,7 +8170,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het doel.
+          description: UUID van het doel waartoe het subdoel behoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         subdoeltype:
           allOf:
           - $ref: '#/components/schemas/NestedSubdoeltype'
@@ -5838,7 +8180,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het gekoppelde subdoeltype.
+          description: UUID van het gekoppelde subdoeltype. Moet actief zijn en kan
+            na aanmaken niet meer gewijzigd worden.
         voortgang:
           allOf:
           - $ref: '#/components/schemas/Voortgang'
@@ -5848,12 +8191,13 @@ components:
           format: uuid
           writeOnly: true
           nullable: true
-          description: UUID van de voortgang.
+          description: UUID van de voortgang (optioneel).
         producten:
           type: array
           items:
             $ref: '#/components/schemas/URN'
-          description: 'Lijst met URN''s naar PRODUCTen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
+          description: 'Lijst met URN''s naar PRODUCTen. Elke URN mag maar één keer
+            voorkomen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
           description: Naam van het subdoel. Uniek binnen het doel.
@@ -5943,7 +8287,8 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/URN'
-          description: 'Lijst met URN''s naar FACETten. Bijvoorbeeld: `urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
+          description: 'Lijst met URN''s naar FACETten. Elke URN mag maar één keer
+            voorkomen. Bijvoorbeeld: `urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
           description: Unieke naam van het subdoeltype, bijvoorbeeld 'CV maken'.
@@ -5989,7 +8334,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het gekoppelde plan.
+          description: UUID van het plan waartoe het subject behoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         subjecttype:
           allOf:
           - $ref: '#/components/schemas/SubjecttypeEnum'
@@ -6264,7 +8610,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het subject.
+          description: UUID van het subject waartoe de positie behoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         positietype:
           allOf:
           - $ref: '#/components/schemas/NestedPositietype'
@@ -6273,12 +8620,14 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van de gekoppelde positietype.
+          description: UUID van het gekoppelde positietype. Moet actief zijn bij koppelen,
+            en mag alleen gewijzigd worden naar een positietype in hetzelfde domein.
         domein:
           allOf:
           - $ref: '#/components/schemas/Domein'
           readOnly: true
-          description: Het domein van de positie; volgt uit het positietype.
+          description: Het domein van de positie. Volgt bij aanmaken uit het positietype
+            en verandert daarna niet.
         algoritme:
           type: string
           description: Algoritme van de positie.
@@ -6339,7 +8688,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het subject.
+          description: UUID van het subject waartoe de positie behoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         positietype:
           allOf:
           - $ref: '#/components/schemas/NestedPositietype'
@@ -6348,12 +8698,14 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van de gekoppelde positietype.
+          description: UUID van het gekoppelde positietype. Moet actief zijn bij koppelen,
+            en mag alleen gewijzigd worden naar een positietype in hetzelfde domein.
         domein:
           allOf:
           - $ref: '#/components/schemas/Domein'
           readOnly: true
-          description: Het domein van de positie; volgt uit het positietype.
+          description: Het domein van de positie. Volgt bij aanmaken uit het positietype
+            en verandert daarna niet.
         algoritme:
           type: string
           description: Algoritme van de positie.
@@ -6448,7 +8800,8 @@ components:
           format: uuid
           nullable: true
           description: UUID van het positietype dat met de uitvoering van het plan
-            bereikt moet worden (optioneel).
+            bereikt moet worden (optioneel). Mag niet naar zichzelf verwijzen of een
+            kring vormen.
       required:
       - configuraties
       - naam
@@ -6507,7 +8860,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het doel.
+          description: UUID van het doel waartoe het subdoel behoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         subdoeltype:
           allOf:
           - $ref: '#/components/schemas/NestedSubdoeltype'
@@ -6516,7 +8870,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het gekoppelde subdoeltype.
+          description: UUID van het gekoppelde subdoeltype. Moet actief zijn en kan
+            na aanmaken niet meer gewijzigd worden.
         voortgang:
           allOf:
           - $ref: '#/components/schemas/Voortgang'
@@ -6526,12 +8881,13 @@ components:
           format: uuid
           writeOnly: true
           nullable: true
-          description: UUID van de voortgang.
+          description: UUID van de voortgang (optioneel).
         producten:
           type: array
           items:
             $ref: '#/components/schemas/URN'
-          description: 'Lijst met URN''s naar PRODUCTen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
+          description: 'Lijst met URN''s naar PRODUCTen. Elke URN mag maar één keer
+            voorkomen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
           description: Naam van het subdoel. Uniek binnen het doel.
@@ -6627,7 +8983,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het doel.
+          description: UUID van het doel waartoe het subdoel behoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         subdoeltype:
           allOf:
           - $ref: '#/components/schemas/NestedSubdoeltype'
@@ -6636,7 +8993,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het gekoppelde subdoeltype.
+          description: UUID van het gekoppelde subdoeltype. Moet actief zijn en kan
+            na aanmaken niet meer gewijzigd worden.
         voortgang:
           allOf:
           - $ref: '#/components/schemas/Voortgang'
@@ -6646,12 +9004,13 @@ components:
           format: uuid
           writeOnly: true
           nullable: true
-          description: UUID van de voortgang.
+          description: UUID van de voortgang (optioneel).
         producten:
           type: array
           items:
             $ref: '#/components/schemas/URN'
-          description: 'Lijst met URN''s naar PRODUCTen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
+          description: 'Lijst met URN''s naar PRODUCTen. Elke URN mag maar één keer
+            voorkomen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
           description: Naam van het subdoel. Uniek binnen het doel.
@@ -6748,7 +9107,8 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/URN'
-          description: 'Lijst met URN''s naar FACETten. Bijvoorbeeld: `urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
+          description: 'Lijst met URN''s naar FACETten. Elke URN mag maar één keer
+            voorkomen. Bijvoorbeeld: `urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
           description: Unieke naam van het subdoeltype, bijvoorbeeld 'CV maken'.
@@ -6822,7 +9182,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het gekoppelde plan.
+          description: UUID van het plan waartoe het subject behoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         subjecttype:
           allOf:
           - $ref: '#/components/schemas/SubjecttypeEnum'
@@ -6881,7 +9242,8 @@ components:
           type: string
           format: uuid
           writeOnly: true
-          description: UUID van het gekoppelde plan.
+          description: UUID van het plan waartoe het subject behoort. Kan na aanmaken
+            niet meer gewijzigd worden.
         subjecttype:
           allOf:
           - $ref: '#/components/schemas/SubjecttypeEnum'
