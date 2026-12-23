@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-02-13 20:35+0100\n"
+"POT-Creation-Date: 2026-12-23 14:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,45 +18,45 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: foobar/accounts/models.py:18
+#: accounts/models.py:19
 msgid "username"
 msgstr "gebruikersnaam"
 
-#: foobar/accounts/models.py:22
+#: accounts/models.py:23
 msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
 msgstr ""
 "Vereist. 150 tekens of minder. Alleen letters, cijfers en @/,/+/-/_ tekens "
 "zijn toegestaan."
 
-#: foobar/accounts/models.py:26
+#: accounts/models.py:27
 msgid "A user with that username already exists."
 msgstr "Een gebruiker met deze gebruikersnaam bestaat al."
 
-#: foobar/accounts/models.py:29
+#: accounts/models.py:30
 msgid "first name"
 msgstr "voornaam"
 
-#: foobar/accounts/models.py:30
+#: accounts/models.py:31
 msgid "last name"
 msgstr "achternaam"
 
-#: foobar/accounts/models.py:31
+#: accounts/models.py:32
 msgid "email address"
 msgstr "e-mailadres"
 
-#: foobar/accounts/models.py:33
+#: accounts/models.py:34
 msgid "staff status"
 msgstr "stafstatus"
 
-#: foobar/accounts/models.py:35
+#: accounts/models.py:36
 msgid "Designates whether the user can log into this admin site."
 msgstr "Bepaalt of de gebruiker zich op deze beheerwebsite kan aanmelden."
 
-#: foobar/accounts/models.py:38
+#: accounts/models.py:39
 msgid "active"
 msgstr "actief"
 
-#: foobar/accounts/models.py:41
+#: accounts/models.py:42
 msgid ""
 "Designates whether this user should be treated as active. Unselect this "
 "instead of deleting accounts."
@@ -64,83 +64,1326 @@ msgstr ""
 "Bepaalt of deze gebruiker als actief dient te worden behandeld. U kunt dit "
 "uitvinken in plaats van een gebruiker te verwijderen."
 
-#: foobar/accounts/models.py:45
+#: accounts/models.py:46
 msgid "date joined"
 msgstr "datum toegetreden"
 
-#: foobar/accounts/models.py:53
+#: accounts/models.py:54
 msgid "user"
 msgstr "gebruiker"
 
-#: foobar/accounts/models.py:54
+#: accounts/models.py:55
 msgid "users"
 msgstr "gebruikers"
 
-#: foobar/accounts/utils.py:18
+#: accounts/utils.py:18
 msgid "You need to be superuser to create other superusers."
 msgstr ""
 "U dient een supergebruiker te zijn om andere supergebruikers aan te maken."
 
-#: foobar/accounts/utils.py:44
+#: accounts/utils.py:44
 msgid "You cannot create or update a user with more permissions than yourself."
 msgstr "U kunt een gebruiker niet meer rechten geven dan u zelf heeft."
 
-#: foobar/templates/admin/base_site.html:5
-#: foobar/templates/admin/base_site.html:24
+#: plannen/api/filtersets/configuratie.py:12
+msgid "Alleen configuraties van dit domein."
+msgstr ""
+
+#: plannen/api/filtersets/doeltype.py:13
+msgid "Alleen doeltypen die in deze configuratie zitten."
+msgstr ""
+
+#: plannen/api/filtersets/doeltype.py:18
+msgid ""
+"Alleen doeltypen die bij dit positietype horen. Combineer met `configuratie` "
+"voor één configuratie."
+msgstr ""
+
+#: plannen/api/filtersets/evaluatie.py:13 plannen/api/filtersets/plan.py:13
+msgid ""
+"Filter op URN aanwezig in de lijst zaken. Exacte match op een volledig URN-"
+"segment (gescheiden door `:`)."
+msgstr ""
+
+#: plannen/api/filtersets/evaluatie.py:20 plannen/api/filtersets/plan.py:27
+msgid ""
+"Filtert op een exacte match van een volledig segment van de URN (gescheiden "
+"door `:`) in het veld `eigenaar`."
+msgstr ""
+
+#: plannen/api/filtersets/evaluatie.py:27
+msgid ""
+"Filtert op een exacte match van een volledig segment van de URN (gescheiden "
+"door `:`) in het veld `verslag`."
+msgstr ""
+
+#: plannen/api/filtersets/evaluatie.py:34
+msgid ""
+"Filtert op een exacte match van een volledig segment van de URN (gescheiden "
+"door `:`) in het veld `contactmoment`."
+msgstr ""
+
+#: plannen/api/filtersets/evaluatietype.py:13
+msgid "Lijst van configuratie uuids waarop kan worden gezocht."
+msgstr ""
+
+#: plannen/api/filtersets/plan.py:20
+msgid ""
+"Filter op URN aanwezig in de lijst contactmomenten. Exacte match op een "
+"volledig URN-segment (gescheiden door `:`)."
+msgstr ""
+
+#: plannen/api/filtersets/positietype.py:12
+msgid "Alleen positietypen die in deze configuratie zitten."
+msgstr ""
+
+#: plannen/api/filtersets/subdoel.py:13
+msgid ""
+"Filter op URN aanwezig in de lijst producten. Exacte match op een volledig "
+"URN-segment (gescheiden door `:`)."
+msgstr ""
+
+#: plannen/api/filtersets/subdoeltype.py:14
+msgid "Alleen subdoeltypen die in deze configuratie zitten."
+msgstr ""
+
+#: plannen/api/filtersets/subdoeltype.py:19
+msgid ""
+"Alleen subdoeltypen die onder dit positietype horen. Combineer met "
+"`configuratie` voor één configuratie."
+msgstr ""
+
+#: plannen/api/filtersets/subdoeltype.py:26
+msgid ""
+"Alleen subdoeltypen die onder dit doeltype hangen. Gebruik samen met "
+"`configuratie` en `positietype` voor de subdoeltypen van één positietype in "
+"één configuratie."
+msgstr ""
+
+#: plannen/api/filtersets/subdoeltype.py:34
+msgid ""
+"Filter op URN aanwezig in de lijst facetten. Exacte match op een volledig "
+"URN-segment (gescheiden door `:`)."
+msgstr ""
+
+#: plannen/api/filtersets/subject.py:13
+msgid ""
+"Filtert op een exacte match van een volledig segment van de URN (gescheiden "
+"door `:`) in het veld `profiel`."
+msgstr ""
+
+#: plannen/api/filtersets/subject.py:20
+msgid ""
+"Filtert op een exacte match van een volledig segment van de URN (gescheiden "
+"door `:`) in het veld `klant`."
+msgstr ""
+
+#: plannen/api/filtersets/subject.py:27
+msgid ""
+"Filtert op een exacte match van een volledig segment van de URN (gescheiden "
+"door `:`) in het veld `ruimtelijk_object`."
+msgstr ""
+
+#: plannen/api/schema.py:4
+msgid ""
+"\n"
+"Een API voor Plannen.\n"
+msgstr ""
+
+#: plannen/api/serializers/configuratie.py:70
+msgid ""
+"UUID van het gekoppelde domein. Kan niet meer gewijzigd worden zodra de "
+"configuratie aan een positietype is gekoppeld."
+msgstr ""
+
+#: plannen/api/serializers/configuratie.py:98
+msgid ""
+"Het domein kan niet gewijzigd worden, omdat deze configuratie aan een of "
+"meer positietypen is gekoppeld."
+msgstr ""
+
+#: plannen/api/serializers/configuratie.py:108
+msgid "UUID van het doeltype."
+msgstr ""
+
+#: plannen/api/serializers/configuratie.py:113
+msgid "UUID's van de subdoeltypen onder dit doeltype."
+msgstr ""
+
+#: plannen/api/serializers/configuratie.py:153
+#: plannen/api/viewsets/configuratie.py:119
+msgid "UUID van het positietype."
+msgstr ""
+
+#: plannen/api/serializers/configuratie.py:159
+msgid "De doeltypen van dit positietype, elk met hun subdoeltypen."
+msgstr ""
+
+#: plannen/api/serializers/doel.py:116
+msgid ""
+"UUID van het gekoppelde doeltype. Moet actief zijn en kan na aanmaken niet "
+"meer gewijzigd worden."
+msgstr ""
+
+#: plannen/api/serializers/doel.py:132
+msgid ""
+"UUID van de positie waartoe het doel behoort. Kan na aanmaken niet meer "
+"gewijzigd worden."
+msgstr ""
+
+#: plannen/api/serializers/doel.py:148 plannen/api/serializers/subdoel.py:181
+msgid "UUID van de voortgang (optioneel)."
+msgstr ""
+
+#: plannen/api/serializers/doel.py:184 plannen/models/doel.py:125
+msgid "Deze positie heeft al een doel met deze naam."
+msgstr ""
+
+#: plannen/api/serializers/doeltype.py:31
+#: plannen/api/serializers/subdoeltype.py:42
+msgid "UUID van de configuratie."
+msgstr ""
+
+#: plannen/api/serializers/doeltype.py:36
+#: plannen/api/serializers/subdoeltype.py:47
+msgid "UUID van het positietype binnen deze configuratie."
+msgstr ""
+
+#: plannen/api/serializers/doeltype.py:89
+msgid ""
+"De positietypen, per configuratie, waarbij dit doeltype kan horen. Wordt "
+"ingericht in de beheeromgeving (admin)."
+msgstr ""
+
+#: plannen/api/serializers/evaluatie.py:159
+msgid ""
+"UUID van het plan waarbij deze evaluatie hoort. Kan na aanmaken niet meer "
+"gewijzigd worden."
+msgstr ""
+
+#: plannen/api/serializers/evaluatie.py:172
+msgid "UUID van het type evaluatie. Moet actief zijn bij koppelen."
+msgstr ""
+
+#: plannen/api/serializers/evaluatie.py:188
+msgid ""
+"UUID's van de posities uit het plan die in deze evaluatie besproken zijn."
+msgstr ""
+
+#: plannen/api/serializers/evaluatie.py:202
+msgid "UUID's van de doelen uit het plan die in deze evaluatie besproken zijn."
+msgstr ""
+
+#: plannen/api/serializers/evaluatie.py:216
+msgid ""
+"UUID's van de subdoelen uit het plan die in deze evaluatie besproken zijn."
+msgstr ""
+
+#: plannen/api/serializers/evaluatie.py:224 plannen/api/serializers/plan.py:73
+#: plannen/api/serializers/plan_inzage.py:150
+msgid ""
+"Lijst met URN's naar ZAAKen. Bijvoorbeeld: `urn:nld:gemeente:zaak:"
+"uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`"
+msgstr ""
+
+#: plannen/api/serializers/evaluatietype.py:69
+msgid ""
+"UUID's van de configuraties waarin dit evaluatietype gebruikt kan worden."
+msgstr ""
+
+#: plannen/api/serializers/plan.py:81
+#: plannen/api/serializers/plan_inzage.py:158
+msgid ""
+"Lijst met URN's naar CONTACTMOMENTen. Bijvoorbeeld: `urn:nld:gemeente:"
+"contactmoment:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`"
+msgstr ""
+
+#: plannen/api/serializers/positie.py:98
+msgid ""
+"UUID van het subject waartoe de positie behoort. Kan na aanmaken niet meer "
+"gewijzigd worden."
+msgstr ""
+
+#: plannen/api/serializers/positie.py:111
+msgid ""
+"UUID van het gekoppelde positietype. Moet actief zijn bij koppelen, en mag "
+"alleen gewijzigd worden naar een positietype in hetzelfde domein."
+msgstr ""
+
+#: plannen/api/serializers/positie.py:122
+msgid ""
+"Het domein van de positie. Volgt bij aanmaken uit het positietype en "
+"verandert daarna niet."
+msgstr ""
+
+#: plannen/api/serializers/positie.py:152 plannen/models/positie.py:90
+msgid "Dit subject heeft al een positie met deze naam."
+msgstr ""
+
+#: plannen/api/serializers/positietype.py:75
+msgid ""
+"UUID van het positietype dat met de uitvoering van het plan bereikt moet "
+"worden (optioneel). Mag niet naar zichzelf verwijzen of een kring vormen."
+msgstr ""
+
+#: plannen/api/serializers/positietype.py:85
+msgid ""
+"UUID's van de configuraties waarin dit positietype zit. Wordt ingericht in "
+"de beheeromgeving (admin)."
+msgstr ""
+
+#: plannen/api/serializers/subdoel.py:28
+msgid ""
+"Lijst met URN's naar PRODUCTen. Bijvoorbeeld: `urn:nld:gemeente:product:"
+"uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`"
+msgstr ""
+
+#: plannen/api/serializers/subdoel.py:149
+msgid ""
+"UUID van het gekoppelde subdoeltype. Moet actief zijn en kan na aanmaken "
+"niet meer gewijzigd worden."
+msgstr ""
+
+#: plannen/api/serializers/subdoel.py:165
+msgid ""
+"UUID van het doel waartoe het subdoel behoort. Kan na aanmaken niet meer "
+"gewijzigd worden."
+msgstr ""
+
+#: plannen/api/serializers/subdoel.py:188
+msgid ""
+"Lijst met URN's naar PRODUCTen. Elke URN mag maar één keer voorkomen. "
+"Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-"
+"b27c7bf833c3`"
+msgstr ""
+
+#: plannen/api/serializers/subdoel.py:229 plannen/models/subdoel.py:134
+msgid "Dit doel heeft al een subdoel met deze naam."
+msgstr ""
+
+#: plannen/api/serializers/subdoeltype.py:17
+msgid ""
+"Lijst met URN's naar FACETten. Bijvoorbeeld: `urn:nld:gemeente:facet:"
+"uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`"
+msgstr ""
+
+#: plannen/api/serializers/subdoeltype.py:52
+msgid "UUID van het doeltype onder dit positietype."
+msgstr ""
+
+#: plannen/api/serializers/subdoeltype.py:117
+msgid ""
+"De doeltypen, per positietype en configuratie, waarbij dit subdoeltype kan "
+"horen. Wordt ingericht in de beheeromgeving (admin)."
+msgstr ""
+
+#: plannen/api/serializers/subdoeltype.py:125
+msgid ""
+"Lijst met URN's naar FACETten. Elke URN mag maar één keer voorkomen. "
+"Bijvoorbeeld: `urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-"
+"b27c7bf833c3`"
+msgstr ""
+
+#: plannen/api/serializers/subject.py:96
+msgid ""
+"UUID van het plan waartoe het subject behoort. Kan na aanmaken niet meer "
+"gewijzigd worden."
+msgstr ""
+
+#: plannen/api/serializers/validators.py:40
+msgid "De {} mag niet op een eerdere of dezelfde dag vallen als de {}."
+msgstr ""
+
+#: plannen/api/serializers/validators.py:93
+msgid "This field can't be changed"
+msgstr ""
+
+#: plannen/api/serializers/validators.py:115
+#: plannen/api/tests/test_subdoel.py:31
+#: plannen/api/tests/test_subdoeltype.py:28
+msgid "Elke URN mag maar één keer voorkomen in de lijst."
+msgstr ""
+
+#: plannen/api/tests/test_doel.py:28 plannen/api/tests/test_plan.py:33
+#: plannen/api/tests/test_subdoel.py:22
+msgid ""
+"De einddatum mag niet op een eerdere of dezelfde dag vallen als de "
+"startdatum."
+msgstr ""
+
+#: plannen/api/tests/test_doel.py:31 plannen/api/tests/test_plan.py:36
+#: plannen/api/tests/test_subdoel.py:25
+msgid ""
+"De beoogde_einddatum mag niet op een eerdere of dezelfde dag vallen als de "
+"beoogde_startdatum."
+msgstr ""
+
+#: plannen/api/tests/test_doel.py:34 plannen/api/tests/test_evaluatie.py:34
+#: plannen/api/tests/test_subdoel.py:28 plannen/models/validators.py:173
+msgid "Het gekozen type is niet actief. Kies een actief type."
+msgstr ""
+
+#: plannen/api/tests/test_subject.py:24 plannen/models/validators.py:112
+msgid "Bij subjecttype 'persoon' is een klant of BSN verplicht."
+msgstr ""
+
+#: plannen/api/tests/test_subject.py:26 plannen/models/validators.py:123
+msgid "Bij subjecttype 'fysiek_object' is een ruimtelijk object verplicht."
+msgstr ""
+
+#: plannen/api/tests/test_subject.py:29 plannen/models/validators.py:117
+msgid "Bij subjecttype 'persoon' mag geen ruimtelijk object worden opgegeven."
+msgstr ""
+
+#: plannen/api/tests/test_subject.py:32 plannen/models/validators.py:126
+msgid "Bij subjecttype 'fysiek_object' mag geen klant of BSN worden opgegeven."
+msgstr ""
+
+#: plannen/enums/status.py:6 plannen/enums/status.py:32
+msgid "Actief"
+msgstr ""
+
+#: plannen/enums/status.py:7
+msgid "Niet actief"
+msgstr ""
+
+#: plannen/enums/status.py:11
+msgid "Gepland"
+msgstr ""
+
+#: plannen/enums/status.py:12
+msgid "Gestart"
+msgstr ""
+
+#: plannen/enums/status.py:13 plannen/enums/status.py:31
+msgid "Behaald"
+msgstr ""
+
+#: plannen/enums/status.py:14 plannen/enums/status.py:22
+msgid "Afgebroken"
+msgstr ""
+
+#: plannen/enums/status.py:18
+msgid "Concept"
+msgstr ""
+
+#: plannen/enums/status.py:19
+msgid "Vastgesteld"
+msgstr ""
+
+#: plannen/enums/status.py:20
+msgid "Pauze"
+msgstr ""
+
+#: plannen/enums/status.py:21
+msgid "Afgerond"
+msgstr ""
+
+#: plannen/enums/status.py:26
+msgid "Persoon"
+msgstr ""
+
+#: plannen/enums/status.py:27
+msgid "Fysiek object"
+msgstr ""
+
+#: plannen/enums/status.py:33
+msgid "Niet behaald"
+msgstr ""
+
+#: plannen/enums/status.py:37
+msgid "Registreren"
+msgstr ""
+
+#: plannen/enums/status.py:38
+msgid "Wijzigen"
+msgstr ""
+
+#: plannen/enums/status.py:39
+msgid "Corrigeren"
+msgstr ""
+
+#: plannen/enums/status.py:40
+msgid "Herzien"
+msgstr ""
+
+#: plannen/enums/status.py:41
+msgid "Ongedaan maken"
+msgstr ""
+
+#: plannen/enums/status.py:42
+msgid "Vernietigen"
+msgstr ""
+
+#: plannen/enums/status.py:43
+msgid "Overbrengen depot"
+msgstr ""
+
+#: plannen/models/configuratie.py:16 plannen/models/doel.py:20
+#: plannen/models/doeltype.py:14 plannen/models/domein.py:14
+#: plannen/models/evaluatie.py:18 plannen/models/evaluatietype.py:14
+#: plannen/models/koppelingen.py:14 plannen/models/koppelingen.py:61
+#: plannen/models/koppelingen.py:96 plannen/models/plan.py:18
+#: plannen/models/positie.py:21 plannen/models/positietype.py:15
+#: plannen/models/subdoel.py:22 plannen/models/subdoeltype.py:16
+#: plannen/models/subject.py:17 plannen/models/voortgang.py:13
+msgid "Unieke resource identifier (UUID4)."
+msgstr ""
+
+#: plannen/models/configuratie.py:23
+msgid ""
+"Het domein waarvoor deze configuratie geldt, bijvoorbeeld Werk of Inkomen. "
+"Kan niet meer gewijzigd worden zodra er positietypen aan de configuratie "
+"gekoppeld zijn."
+msgstr ""
+
+#: plannen/models/configuratie.py:31
+msgid "Unieke naam van de configuratie, bijvoorbeeld 'Werk 2026'."
+msgstr ""
+
+#: plannen/models/configuratie.py:37
+msgid ""
+"Toelichting op de configuratie, bijvoorbeeld waarvoor deze versie geldt."
+msgstr ""
+
+#: plannen/models/configuratie.py:44
+msgid "Status van de configuratie."
+msgstr ""
+
+#: plannen/models/configuratie.py:48
+msgid "Configuratie"
+msgstr ""
+
+#: plannen/models/configuratie.py:49
+msgid "Configuraties"
+msgstr ""
+
+#: plannen/models/configuratie.py:66
+msgid ""
+"Het domein kan niet gewijzigd worden, deze configuratie is gekoppeld aan een "
+"positietypen."
+msgstr ""
+
+#: plannen/models/doel.py:27
+msgid ""
+"De positie waartoe dit doel behoort. Kan na het aanmaken niet meer gewijzigd "
+"worden."
+msgstr ""
+
+#: plannen/models/doel.py:36
+msgid ""
+"Het type van het doel. Moet bij het aanmaken actief zijn en kan daarna niet "
+"meer gewijzigd worden."
+msgstr ""
+
+#: plannen/models/doel.py:42
+msgid "Naam van het doel. Uniek binnen de positie."
+msgstr ""
+
+#: plannen/models/doel.py:46
+msgid "Omschrijving van het doel."
+msgstr ""
+
+#: plannen/models/doel.py:52
+msgid "Status van het doel."
+msgstr ""
+
+#: plannen/models/doel.py:57
+msgid "Datum waarop het doel daadwerkelijk is gestart."
+msgstr ""
+
+#: plannen/models/doel.py:64
+msgid ""
+"Datum waarop het doel daadwerkelijk is afgerond. Moet na de startdatum "
+"liggen."
+msgstr ""
+
+#: plannen/models/doel.py:71
+msgid "Datum waarop het doel gepland is te starten."
+msgstr ""
+
+#: plannen/models/doel.py:78
+msgid ""
+"Datum waarop het doel gepland is af te ronden. Moet na de beoogde startdatum "
+"liggen."
+msgstr ""
+
+#: plannen/models/doel.py:84
+msgid "Datum en tijd waarop het doel voor het laatst is gewijzigd."
+msgstr ""
+
+#: plannen/models/doel.py:89
+msgid "Notitie voor medewerkers, niet bedoeld voor de inwoner."
+msgstr ""
+
+#: plannen/models/doel.py:94 plannen/models/subdoel.py:97
+msgid "Notitie die met de inwoner gedeeld mag worden."
+msgstr ""
+
+#: plannen/models/doel.py:102
+msgid "De voortgang van het doel (optioneel)."
+msgstr ""
+
+#: plannen/models/doel.py:108
+msgid "Reden van de laatste wijziging van het doel."
+msgstr ""
+
+#: plannen/models/doel.py:113 plannen/models/plan.py:76
+#: plannen/models/positie.py:79 plannen/models/subdoel.py:116
+msgid "Toelichting op de reden van de laatste wijziging."
+msgstr ""
+
+#: plannen/models/doel.py:117
+msgid "Doel"
+msgstr ""
+
+#: plannen/models/doel.py:118
+msgid "Doelen"
+msgstr ""
+
+#: plannen/models/doel.py:141
+msgid "Het doeltype kan niet gewijzigd worden. Maak een nieuw doel aan."
+msgstr ""
+
+#: plannen/models/doel.py:146
+msgid "De positie kan niet gewijzigd worden. Maak een nieuw doel aan."
+msgstr ""
+
+#: plannen/models/doeltype.py:22
+msgid ""
+"De positietypen, per configuratie, waarbij dit doeltype gekozen kan worden. "
+"Wordt ingericht in de beheeromgeving (admin)."
+msgstr ""
+
+#: plannen/models/doeltype.py:29
+msgid "Unieke naam van het doeltype, bijvoorbeeld 'Werk vinden'."
+msgstr ""
+
+#: plannen/models/doeltype.py:34
+msgid "Omschrijving van het doeltype."
+msgstr ""
+
+#: plannen/models/doeltype.py:41
+msgid ""
+"Status van het doeltype. Alleen een actief doeltype kan aan een nieuw doel "
+"gekoppeld worden, bestaande doelen houden hun doeltype."
+msgstr ""
+
+#: plannen/models/doeltype.py:48
+msgid "Het resultaat dat met een doel van dit type bereikt moet worden."
+msgstr ""
+
+#: plannen/models/doeltype.py:53
+msgid "Uitleg over dit doeltype, bedoeld voor de inwoner."
+msgstr ""
+
+#: plannen/models/doeltype.py:58
+msgid "Uitleg over dit doeltype, bedoeld voor de medewerker."
+msgstr ""
+
+#: plannen/models/doeltype.py:62
+msgid "Doeltype"
+msgstr ""
+
+#: plannen/models/doeltype.py:63
+msgid "Doeltypen"
+msgstr ""
+
+#: plannen/models/domein.py:19
+msgid "Unieke naam van het domein, bijvoorbeeld 'Werk' of 'Inkomen'."
+msgstr ""
+
+#: plannen/models/domein.py:24
+msgid "Omschrijving van het domein."
+msgstr ""
+
+#: plannen/models/domein.py:30
+msgid "Status van het domein."
+msgstr ""
+
+#: plannen/models/domein.py:34
+msgid "Domein"
+msgstr ""
+
+#: plannen/models/domein.py:35
+msgid "Domeinen"
+msgstr ""
+
+#: plannen/models/evaluatie.py:25
+msgid ""
+"Het plan waarbij deze evaluatie hoort. Kan na aanmaken niet meer gewijzigd "
+"worden."
+msgstr ""
+
+#: plannen/models/evaluatie.py:33
+msgid "Het type van de evaluatie. Moet bij aanmaken actief zijn."
+msgstr ""
+
+#: plannen/models/evaluatie.py:39
+msgid "De posities uit het plan die in deze evaluatie besproken zijn."
+msgstr ""
+
+#: plannen/models/evaluatie.py:45
+msgid "De doelen uit het plan die in deze evaluatie besproken zijn."
+msgstr ""
+
+#: plannen/models/evaluatie.py:51
+msgid "De subdoelen uit het plan die in deze evaluatie besproken zijn."
+msgstr ""
+
+#: plannen/models/evaluatie.py:56
+msgid "Naam van de evaluatie."
+msgstr ""
+
+#: plannen/models/evaluatie.py:61
+msgid "Omschrijving van de evaluatie."
+msgstr ""
+
+#: plannen/models/evaluatie.py:67
+msgid "Status van de evaluatie."
+msgstr ""
+
+#: plannen/models/evaluatie.py:70
+msgid "Datum waarop de evaluatie plaatsvindt of heeft plaatsgevonden."
+msgstr ""
+
+#: plannen/models/evaluatie.py:75
+msgid "URN naar het contactmoment waarin de evaluatie is gehouden."
+msgstr ""
+
+#: plannen/models/evaluatie.py:80
+msgid "URN naar de medewerker die verantwoordelijk is voor de evaluatie."
+msgstr ""
+
+#: plannen/models/evaluatie.py:84 plannen/models/plan.py:86
+msgid "zaken"
+msgstr ""
+
+#: plannen/models/evaluatie.py:87 plannen/models/plan.py:89
+msgid "URN's naar de bijbehorende zaken in het zaaksysteem."
+msgstr ""
+
+#: plannen/models/evaluatie.py:90
+msgid "URN naar het verslag van de evaluatie in de Documenten API."
+msgstr ""
+
+#: plannen/models/evaluatie.py:95
+msgid "Evaluatie"
+msgstr ""
+
+#: plannen/models/evaluatie.py:96
+msgid "Evaluaties"
+msgstr ""
+
+#: plannen/models/evaluatie.py:108
+msgid "Het plan kan niet gewijzigd worden. Maak een nieuwe evaluatie aan."
+msgstr ""
+
+#: plannen/models/evaluatietype.py:20
+msgid "De configuraties waarin dit evaluatietype gebruikt kan worden."
+msgstr ""
+
+#: plannen/models/evaluatietype.py:26
+msgid "Unieke naam van het evaluatietype, bijvoorbeeld 'Tussenevaluatie'."
+msgstr ""
+
+#: plannen/models/evaluatietype.py:32
+msgid "Omschrijving van het evaluatietype."
+msgstr ""
+
+#: plannen/models/evaluatietype.py:39
+msgid ""
+"Status van het evaluatietype. Alleen een actief evaluatietype kan aan een "
+"nieuwe evaluatie gekoppeld worden; bestaande evaluaties houden hun "
+"evaluatietype."
+msgstr ""
+
+#: plannen/models/evaluatietype.py:47
+msgid "Uitleg over dit evaluatietype, bedoeld voor de inwoner."
+msgstr ""
+
+#: plannen/models/evaluatietype.py:52
+msgid "Uitleg over dit evaluatietype, bedoeld voor de medewerker."
+msgstr ""
+
+#: plannen/models/evaluatietype.py:56
+msgid "Evaluatietype"
+msgstr ""
+
+#: plannen/models/evaluatietype.py:57
+msgid "Evaluatietypen"
+msgstr ""
+
+#: plannen/models/koppelingen.py:20
+msgid "Het positietype."
+msgstr ""
+
+#: plannen/models/koppelingen.py:26
+msgid "De configuratie."
+msgstr ""
+
+#: plannen/models/koppelingen.py:30
+msgid "Positietype-configuratie koppeling"
+msgstr ""
+
+#: plannen/models/koppelingen.py:31
+msgid "Positietype-configuratie koppelingen"
+msgstr ""
+
+#: plannen/models/koppelingen.py:67
+msgid "De positietype-configuratie koppeling."
+msgstr ""
+
+#: plannen/models/koppelingen.py:73
+msgid "Het doeltype."
+msgstr ""
+
+#: plannen/models/koppelingen.py:77
+msgid "Doeltype-koppeling"
+msgstr ""
+
+#: plannen/models/koppelingen.py:78
+msgid "Doeltype-koppelingen"
+msgstr ""
+
+#: plannen/models/koppelingen.py:102
+msgid "De doeltype-koppeling."
+msgstr ""
+
+#: plannen/models/koppelingen.py:108
+msgid "Het subdoeltype."
+msgstr ""
+
+#: plannen/models/koppelingen.py:112
+msgid "Subdoeltype-koppeling"
+msgstr ""
+
+#: plannen/models/koppelingen.py:113
+msgid "Subdoeltype-koppelingen"
+msgstr ""
+
+#: plannen/models/plan.py:23
+msgid "Naam van het plan."
+msgstr ""
+
+#: plannen/models/plan.py:28
+msgid "Omschrijving van het plan."
+msgstr ""
+
+#: plannen/models/plan.py:34
+msgid "Status van het plan."
+msgstr ""
+
+#: plannen/models/plan.py:39
+msgid "Datum waarop het plan daadwerkelijk is gestart."
+msgstr ""
+
+#: plannen/models/plan.py:46
+msgid ""
+"Datum waarop het plan daadwerkelijk is afgerond. Moet na de startdatum "
+"liggen."
+msgstr ""
+
+#: plannen/models/plan.py:53
+msgid "Datum waarop het plan gepland is te starten."
+msgstr ""
+
+#: plannen/models/plan.py:60
+msgid ""
+"Datum waarop het plan gepland is af te ronden. Moet na de beoogde startdatum "
+"liggen."
+msgstr ""
+
+#: plannen/models/plan.py:66
+msgid "Datum en tijd waarop het plan voor het laatst is gewijzigd."
+msgstr ""
+
+#: plannen/models/plan.py:71
+msgid "Reden van de laatste wijziging van het plan."
+msgstr ""
+
+#: plannen/models/plan.py:80
+msgid ""
+"URN-verwijzing naar het dossier van de ZAAK in een taakspecifieke applicatie "
+"(TSA)."
+msgstr ""
+
+#: plannen/models/plan.py:92
+msgid "contactmomenten"
+msgstr ""
+
+#: plannen/models/plan.py:95
+msgid "URN's naar de bijbehorende contactmomenten in Open Klant."
+msgstr ""
+
+#: plannen/models/plan.py:99
+msgid "URN naar de medewerker die eigenaar is van het plan, in het HR-systeem."
+msgstr ""
+
+#: plannen/models/plan.py:105
+msgid "Plan"
+msgstr ""
+
+#: plannen/models/plan.py:106
+msgid "Plannen"
+msgstr ""
+
+#: plannen/models/positie.py:28
+msgid ""
+"Het subject waartoe de positie behoort. Kan na aanmaken niet meer gewijzigd "
+"worden."
+msgstr ""
+
+#: plannen/models/positie.py:37
+msgid ""
+"Het type van de positie. Moet actief zijn op het moment van koppelen en mag "
+"alleen gewijzigd worden naar een positietype in hetzelfde domein."
+msgstr ""
+
+#: plannen/models/positie.py:47
+msgid ""
+"Het domein van de positie. Volgt uit het positietype bij aanmaken en "
+"verandert daarna niet."
+msgstr ""
+
+#: plannen/models/positie.py:55
+msgid "Algoritme van de positie."
+msgstr ""
+
+#: plannen/models/positie.py:59
+msgid "Naam van de positie. Uniek binnen het subject."
+msgstr ""
+
+#: plannen/models/positie.py:64
+msgid "Omschrijving van de positie."
+msgstr ""
+
+#: plannen/models/positie.py:68
+msgid "Datum en tijd waarop de positie voor het laatst is gewijzigd."
+msgstr ""
+
+#: plannen/models/positie.py:74
+msgid "Reden van de laatste wijziging van de positie."
+msgstr ""
+
+#: plannen/models/positie.py:83
+msgid "Positie"
+msgstr ""
+
+#: plannen/models/positie.py:84
+msgid "Posities"
+msgstr ""
+
+#: plannen/models/positie.py:97 plannen/models/validators.py:237
+msgid "Dit subject heeft al een positie in dit domein."
+msgstr ""
+
+#: plannen/models/positie.py:111
+msgid "Het subject kan niet worden gewijzigd. Maak een nieuwe positie aan."
+msgstr ""
+
+#: plannen/models/positietype.py:23
+msgid ""
+"De configuraties waarin dit positietype zit. Alle configuraties moeten bij "
+"hetzelfde domein horen. Wordt ingericht in de beheeromgeving (admin)."
+msgstr ""
+
+#: plannen/models/positietype.py:31
+msgid "Unieke naam van het positietype, bijvoorbeeld 'Werkzoekend'."
+msgstr ""
+
+#: plannen/models/positietype.py:36
+msgid "Omschrijving van het positietype."
+msgstr ""
+
+#: plannen/models/positietype.py:43
+msgid ""
+"Status van het positietype. Alleen een actief positietype kan aan een "
+"positie gekoppeld worden; bestaande posities houden hun positietype."
+msgstr ""
+
+#: plannen/models/positietype.py:51
+msgid "Beschrijving van de situatie van de inwoner aan het begin."
+msgstr ""
+
+#: plannen/models/positietype.py:56
+msgid "Beschrijving van de situatie die de inwoner wil bereiken."
+msgstr ""
+
+#: plannen/models/positietype.py:60
+msgid "Uitleg over dit positietype, bedoeld voor de inwoner."
+msgstr ""
+
+#: plannen/models/positietype.py:64
+msgid "Uitleg over dit positietype, bedoeld voor de medewerker."
+msgstr ""
+
+#: plannen/models/positietype.py:72
+msgid ""
+"Het positietype dat met de uitvoering van het plan bereikt moet worden "
+"(optioneel)."
+msgstr ""
+
+#: plannen/models/positietype.py:78
+msgid "Positietype"
+msgstr ""
+
+#: plannen/models/positietype.py:79
+msgid "Positietypen"
+msgstr ""
+
+#: plannen/models/subdoel.py:29
+msgid ""
+"Het doel waartoe dit subdoel behoort. Kan na aanmaken niet meer gewijzigd "
+"worden."
+msgstr ""
+
+#: plannen/models/subdoel.py:38
+msgid ""
+"Het type van het subdoel. Moet bij aanmaken actief zijn en kan daarna niet "
+"meer gewijzigd worden."
+msgstr ""
+
+#: plannen/models/subdoel.py:44
+msgid "Naam van het subdoel. Uniek binnen het doel."
+msgstr ""
+
+#: plannen/models/subdoel.py:49
+msgid "Omschrijving van het subdoel."
+msgstr ""
+
+#: plannen/models/subdoel.py:55
+msgid "Status van het subdoel."
+msgstr ""
+
+#: plannen/models/subdoel.py:60
+msgid "Datum waarop het subdoel daadwerkelijk is gestart."
+msgstr ""
+
+#: plannen/models/subdoel.py:67
+msgid ""
+"Datum waarop het subdoel daadwerkelijk is afgerond. Moet na de startdatum "
+"liggen."
+msgstr ""
+
+#: plannen/models/subdoel.py:74
+msgid "Datum waarop het subdoel gepland is te starten."
+msgstr ""
+
+#: plannen/models/subdoel.py:81
+msgid ""
+"Datum waarop het subdoel gepland is af te ronden. Moet na de beoogde "
+"startdatum liggen."
+msgstr ""
+
+#: plannen/models/subdoel.py:87
+msgid "Datum en tijd waarop het subdoel voor het laatst is gewijzigd."
+msgstr ""
+
+#: plannen/models/subdoel.py:92
+msgid "Notitie voor medewerkers; niet bedoeld voor de inwoner."
+msgstr ""
+
+#: plannen/models/subdoel.py:105
+msgid "De voortgang van het subdoel (optioneel)."
+msgstr ""
+
+#: plannen/models/subdoel.py:111
+msgid "Reden van de laatste wijziging van het subdoel."
+msgstr ""
+
+#: plannen/models/subdoel.py:119
+msgid "producten"
+msgstr ""
+
+#: plannen/models/subdoel.py:122
+msgid "URN's naar de producten die voor dit subdoel zijn ingezet."
+msgstr ""
+
+#: plannen/models/subdoel.py:126
+msgid "Subdoel"
+msgstr ""
+
+#: plannen/models/subdoel.py:127
+msgid "Subdoelen"
+msgstr ""
+
+#: plannen/models/subdoel.py:150
+msgid "Het subdoeltype kan niet gewijzigd worden. Maak een nieuw subdoel aan."
+msgstr ""
+
+#: plannen/models/subdoel.py:155
+msgid "Het doel kan niet gewijzigd worden. Maak een nieuw subdoel aan."
+msgstr ""
+
+#: plannen/models/subdoeltype.py:24
+msgid ""
+"De doeltypen, per positietype en configuratie, waarbij dit subdoeltype "
+"gekozen kan worden. Wordt ingericht in de beheeromgeving (admin)."
+msgstr ""
+
+#: plannen/models/subdoeltype.py:32
+msgid "Unieke naam van het subdoeltype, bijvoorbeeld 'CV maken'."
+msgstr ""
+
+#: plannen/models/subdoeltype.py:37
+msgid "Omschrijving van het subdoeltype."
+msgstr ""
+
+#: plannen/models/subdoeltype.py:44
+msgid ""
+"Status van het subdoeltype. Alleen een actief subdoeltype kan aan een nieuw "
+"subdoel gekoppeld worden; bestaande subdoelen houden hun subdoeltype."
+msgstr ""
+
+#: plannen/models/subdoeltype.py:53
+msgid "Het resultaat dat met een subdoel van dit type bereikt moet worden."
+msgstr ""
+
+#: plannen/models/subdoeltype.py:59
+msgid "Uitleg over dit subdoeltype, bedoeld voor de inwoner."
+msgstr ""
+
+#: plannen/models/subdoeltype.py:64
+msgid "Uitleg over dit subdoeltype, bedoeld voor de medewerker."
+msgstr ""
+
+#: plannen/models/subdoeltype.py:67
+msgid "facetten"
+msgstr ""
+
+#: plannen/models/subdoeltype.py:70
+msgid "URN's naar de facetten die bij dit subdoeltype horen."
+msgstr ""
+
+#: plannen/models/subdoeltype.py:74
+msgid "Subdoeltype"
+msgstr ""
+
+#: plannen/models/subdoeltype.py:75
+msgid "Subdoeltypen"
+msgstr ""
+
+#: plannen/models/subject.py:23
+msgid "Het plan waartoe dit subject behoort."
+msgstr ""
+
+#: plannen/models/subject.py:28
+msgid ""
+"Het type subject. Bij `persoon` is `klant` en/of `bsn` verplicht en mag "
+"`ruimtelijk_object` niet worden opgegeven. Bij `fysiek_object` is "
+"`ruimtelijk_object` verplicht en mogen `klant` en `bsn` niet worden "
+"opgegeven."
+msgstr ""
+
+#: plannen/models/subject.py:36
+msgid "URN naar het profiel."
+msgstr ""
+
+#: plannen/models/subject.py:41
+msgid ""
+"URN naar de Klant. Verplicht bij subjecttype `persoon` als er geen `bsn` is "
+"opgegeven. Niet toegestaan bij subjecttype `fysiek_object`."
+msgstr ""
+
+#: plannen/models/subject.py:48
+msgid ""
+"BSN voor BRP-koppeling. Verplicht bij subjecttype `persoon` als er geen "
+"`klant` is opgegeven. Niet toegestaan bij subjecttype `fysiek_object`."
+msgstr ""
+
+#: plannen/models/subject.py:56
+msgid ""
+"URN naar een ruimtelijk object. Verplicht bij subjecttype `fysiek_object`. "
+"Niet toegestaan bij subjecttype `persoon`."
+msgstr ""
+
+#: plannen/models/subject.py:62
+msgid "Subject"
+msgstr ""
+
+#: plannen/models/subject.py:63
+msgid "Subjecten"
+msgstr ""
+
+#: plannen/models/subject.py:79
+msgid "Het plan kan niet gewijzigd worden. Maak een nieuw subject aan."
+msgstr ""
+
+#: plannen/models/validators.py:39
+msgid ""
+"Een positietype kan niet (via andere positietypen) naar zichzelf verwijzen."
+msgstr ""
+
+#: plannen/models/validators.py:70
+#, python-brace-format
+msgid ""
+"{eind_datum} mag niet op een eerdere of dezelfde dag vallen als de "
+"{start_datum}."
+msgstr ""
+
+#: plannen/models/validators.py:210
+msgid ""
+"Dit positietype hoort niet bij één domein: koppel configuraties uit precies "
+"één domein."
+msgstr ""
+
+#: plannen/models/validators.py:221
+msgid ""
+"Het domein van een positie kan niet veranderen; kies een positietype in "
+"hetzelfde domein."
+msgstr ""
+
+#: plannen/models/validators.py:251
+msgid ""
+"Alle configuraties van een positietype moeten bij hetzelfde domein horen."
+msgstr ""
+
+#: plannen/models/validators.py:264
+msgid "Dit positietype heeft posities en moet daarom een configuratie houden."
+msgstr ""
+
+#: plannen/models/validators.py:276
+msgid "Dit positietype heeft al posities in een ander domein."
+msgstr ""
+
+#: plannen/models/validators.py:284
+msgid "Dit veld mag alleen nummers bevatten."
+msgstr ""
+
+#: plannen/models/voortgang.py:19
+msgid ""
+"Naam van de voortgang, bijvoorbeeld: 'Op koers', 'Loopt achter' of 'Aandacht "
+"nodig'."
+msgstr ""
+
+#: plannen/models/voortgang.py:25
+msgid "Omschrijving van de voortgang."
+msgstr ""
+
+#: plannen/models/voortgang.py:29
+msgid "Voortgang"
+msgstr ""
+
+#: plannen/models/voortgang.py:30
+msgid "Voortgangen"
+msgstr ""
+
+#: templates/admin/base_site.html:5 templates/admin/base_site.html:24
 msgid "Administration"
 msgstr "Beheer"
 
-#: foobar/templates/admin/base_site.html:41
-msgid "View 2fa profile"
-msgstr "Tweestapsauthenticatie beheren"
+#: templates/admin/base_site.html:39
+msgid "View site"
+msgstr ""
 
-#: foobar/templates/admin/base_site.html:44
+#: templates/admin/base_site.html:45
+msgid "Account security"
+msgstr ""
+
+#: templates/admin/base_site.html:48
 msgid "Change password"
 msgstr "Wachtwoord wijzigen"
 
-#: foobar/templates/admin/base_site.html:46
+#: templates/admin/base_site.html:53
 msgid "Log out"
 msgstr "Afmelden"
 
-#: foobar/templates/admin/base_site__admintools.html:4
-msgid "admin"
-msgstr "beheer"
-
-#: foobar/templates/admin/base_site__admintools.html:17
-msgid "administration"
-msgstr "beheer"
-
-#: foobar/templates/hijack/contrib/admin/button.html:6
+#: templates/hijack/contrib/admin/button.html:6
 msgid "hijack"
 msgstr "overnemen"
 
-#: foobar/templates/hijack/contrib/admin/button.html:8
+#: templates/hijack/contrib/admin/button.html:8
 #, python-format
 msgid "Hijack %(username)s"
 msgstr "Inloggen als %(username)s"
 
-#: foobar/templates/samples/pager.html:8 foobar/templates/samples/pager.html:10
+#: templates/includes/footer.html:17
+msgid "Documentation"
+msgstr ""
+
+#: templates/includes/footer.html:22
+msgid "Docker image"
+msgstr ""
+
+#: templates/includes/footer.html:27
+msgid "Code on Github"
+msgstr ""
+
+#: templates/index.html:36
+msgid "Plannen API specification"
+msgstr ""
+
+#: templates/index.html:44
+msgid "Notifications"
+msgstr ""
+
+#: templates/maykin_2fa/login.html:13
+msgid "or"
+msgstr ""
+
+#: templates/maykin_2fa/login.html:16
+msgid "Login with organization account"
+msgstr ""
+
+#: templates/maykin_2fa/login.html:25
+msgid "Contact support"
+msgstr ""
+
+#: templates/samples/pager.html:8 templates/samples/pager.html:10
 msgid "Previous"
 msgstr "Vorige"
 
-#: foobar/templates/samples/pager.html:16
-#: foobar/templates/samples/pager.html:18
+#: templates/samples/pager.html:16 templates/samples/pager.html:18
 msgid "Next"
 msgstr "Volgende"
 
-#: foobar/utils/management/commands/clear_cache.py:10
-msgid "Clear given cache only"
-msgstr "Leeg alleen de opgegeven cache"
+#: utils/fields.py:18
+#, python-brace-format
+msgid "Object with uuid={value} does not exist."
+msgstr ""
 
-#: foobar/utils/validators.py:22
+#: utils/fields.py:19
+#, fuzzy
+#| msgid "Invalid postal code."
+msgid "Invalid value."
+msgstr "Ongeldige postcode."
+
+#: utils/mixins.py:15
+msgid "Dit object is nog in gebruik en kan niet verwijderd worden."
+msgstr ""
+
+#: utils/schema.py:32
+msgid ""
+"Geeft een specifieke API-versie aan in de context van een specifieke "
+"aanroep. Voorbeeld: 1.2.1."
+msgstr ""
+
+#: utils/serializers.py:10
+msgid "URN naar de gerelateerde resource."
+msgstr ""
+
+#: utils/tests/test_validators.py:24 utils/validators.py:23
 #, python-format
 msgid "The provided value contains an invalid character: %s"
 msgstr "Uw invoer bevat een ongeldig teken: %s"
 
-#: foobar/utils/validators.py:30
+#: utils/tests/test_validators.py:61 utils/validators.py:52
+msgid "Invalid postal code."
+msgstr "Ongeldige postcode."
+
+#: utils/tests/test_validators.py:85 utils/validators.py:32
 msgid "Invalid mobile phonenumber."
 msgstr "Ongeldig mobiel telefoonnumer."
 
-#: foobar/utils/validators.py:50
-msgid "Invalid postal code."
-msgstr "Ongeldige postcode."
+#~ msgid "View 2fa profile"
+#~ msgstr "Tweestapsauthenticatie beheren"
+
+#~ msgid "admin"
+#~ msgstr "beheer"
+
+#~ msgid "administration"
+#~ msgstr "beheer"
+
+#~ msgid "Clear given cache only"
+#~ msgstr "Leeg alleen de opgegeven cache"
