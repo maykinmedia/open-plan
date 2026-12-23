@@ -20,12 +20,16 @@ class SubdoelType(models.Model):
         through="plannen.SubdoeltypeConfiguratie",
         blank=True,
         related_name="subdoeltypen",
-        help_text=_("Doeltype-koppelingen waarbinnen dit subdoeltype valt."),
+        help_text=_(
+            "De doeltypen, per positietype en configuratie, waarbij dit "
+            "subdoeltype gekozen kan worden. Wordt ingericht in de "
+            "beheeromgeving (admin)."
+        ),
     )
     naam = models.CharField(
         max_length=255,
         unique=True,
-        help_text=_("Naam van het subdoeltype."),
+        help_text=_("Unieke naam van het subdoeltype, bijvoorbeeld 'CV maken'."),
     )
     omschrijving = models.TextField(
         blank=True,
@@ -36,28 +40,34 @@ class SubdoelType(models.Model):
         max_length=20,
         choices=Typestatus.choices,
         default=Typestatus.ACTIEF,
-        help_text=_("Status van het subdoeltype."),
+        help_text=_(
+            "Status van het subdoeltype. Alleen een actief subdoeltype kan aan "
+            "een nieuw subdoel gekoppeld worden; bestaande subdoelen houden hun "
+            "subdoeltype."
+        ),
     )
     gewenst_resultaat = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Gewenst resultaat van het subdoeltype."),
+        help_text=_(
+            "Het resultaat dat met een subdoel van dit type bereikt moet worden."
+        ),
     )
     toelichting_inwoner = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Toelichting inwoner van het subdoeltype."),
+        help_text=_("Uitleg over dit subdoeltype, bedoeld voor de inwoner."),
     )
     toelichting_medewerker = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Toelichting medewerker van het subdoeltype."),
+        help_text=_("Uitleg over dit subdoeltype, bedoeld voor de medewerker."),
     )
     facetten = models.JSONField(
         _("facetten"),
         default=list,
         blank=True,
-        help_text=_("Lijst met URN's naar facetten."),
+        help_text=_("URN's naar de facetten die bij dit subdoeltype horen."),
     )
 
     class Meta:

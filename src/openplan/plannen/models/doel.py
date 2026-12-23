@@ -23,21 +23,27 @@ class Doel(models.Model):
         "plannen.Positie",
         on_delete=models.CASCADE,
         related_name="doelen",
-        help_text=_("De positie waartoe dit doel behoort."),
+        help_text=_(
+            "De positie waartoe dit doel behoort. Kan na het aanmaken niet meer "
+            "gewijzigd worden."
+        ),
     )
     doeltype = models.ForeignKey(
         "plannen.Doeltype",
         on_delete=models.PROTECT,
         related_name="doelen",
-        help_text=_("Type van het doel"),
+        help_text=_(
+            "Het type van het doel. Moet bij het aanmaken actief zijn en kan daarna "
+            "niet meer gewijzigd worden."
+        ),
     )
     naam = models.CharField(
         max_length=255,
-        help_text=_("Naam van het doel."),
+        help_text=_("Naam van het doel. Uniek binnen de positie."),
     )
     omschrijving = models.TextField(
         blank=True,
-        help_text=_("omschrijving van het doel."),
+        help_text=_("Omschrijving van het doel."),
     )
     status = models.CharField(
         max_length=20,
@@ -48,24 +54,30 @@ class Doel(models.Model):
     startdatum = models.DateField(
         null=True,
         blank=True,
-        help_text=_("Startdatum van het doel."),
+        help_text=_("Datum waarop het doel daadwerkelijk is gestart."),
         db_index=True,
     )
     einddatum = models.DateField(
         null=True,
         blank=True,
-        help_text=_("Einddatum van het doel."),
+        help_text=_(
+            "Datum waarop het doel daadwerkelijk is afgerond. Moet na de "
+            "startdatum liggen."
+        ),
     )
     beoogde_startdatum = models.DateField(
         null=True,
         blank=True,
-        help_text=_("Beoogde startdatum van het doel."),
+        help_text=_("Datum waarop het doel gepland is te starten."),
         db_index=True,
     )
     beoogde_einddatum = models.DateField(
         null=True,
         blank=True,
-        help_text=_("Beoogde einddatum van het doel."),
+        help_text=_(
+            "Datum waarop het doel gepland is af te ronden. Moet na de beoogde "
+            "startdatum liggen."
+        ),
     )
     gewijzigd_op = models.DateTimeField(
         auto_now=True,
@@ -74,12 +86,12 @@ class Doel(models.Model):
     notitie_intern = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Notitie intern."),
+        help_text=_("Notitie voor medewerkers, niet bedoeld voor de inwoner."),
     )
     notitie_extern = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Notitie extern."),
+        help_text=_("Notitie die met de inwoner gedeeld mag worden."),
     )
     voortgang = models.ForeignKey(
         "plannen.Voortgang",
@@ -87,18 +99,18 @@ class Doel(models.Model):
         null=True,
         blank=True,
         related_name="doelen",
-        help_text=_("Voortgang van het doel."),
+        help_text=_("De voortgang van het doel (optioneel)."),
     )
     reden_wijziging = models.CharField(
         max_length=30,
         choices=RedenWijziging.choices,
         default=RedenWijziging.REGISTREREN,
-        help_text=_("Reden waarom het gewijzigd is."),
+        help_text=_("Reden van de laatste wijziging van het doel."),
     )
     toelichting_reden = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Toelichting reden wijziging van het doel."),
+        help_text=_("Toelichting op de reden van de laatste wijziging."),
     )
 
     class Meta:

@@ -17,33 +17,39 @@ class Evaluatietype(models.Model):
         "plannen.Configuratie",
         blank=True,
         related_name="evaluatietypen",
-        help_text=_("Configuraties gekoppeld aan deze evaluatietypen."),
+        help_text=_("De configuraties waarin dit evaluatietype gebruikt kan worden."),
     )
     naam = models.CharField(
         max_length=255,
         unique=True,
-        help_text=_("Naam van het evaluatie type."),
+        help_text=_(
+            "Unieke naam van het evaluatietype, bijvoorbeeld 'Tussenevaluatie'."
+        ),
     )
     omschrijving = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Omschrijving van het evaluatie type."),
+        help_text=_("Omschrijving van het evaluatietype."),
     )
     status = models.CharField(
         max_length=20,
         choices=Typestatus.choices,
         default=Typestatus.ACTIEF,
-        help_text=_("Status van het evaluatie type."),
+        help_text=_(
+            "Status van het evaluatietype. Alleen een actief evaluatietype kan "
+            "aan een nieuwe evaluatie gekoppeld worden; bestaande evaluaties "
+            "houden hun evaluatietype."
+        ),
     )
     toelichting_inwoner = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Toelichting inwoner van het evaluatietype."),
+        help_text=_("Uitleg over dit evaluatietype, bedoeld voor de inwoner."),
     )
     toelichting_medewerker = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Toelichting medewerker van het evaluatietype."),
+        help_text=_("Uitleg over dit evaluatietype, bedoeld voor de medewerker."),
     )
 
     class Meta:

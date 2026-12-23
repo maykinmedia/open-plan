@@ -21,31 +21,34 @@ class Evaluatie(models.Model):
         "plannen.Plan",
         on_delete=models.CASCADE,
         related_name="evaluaties",
-        help_text=_("Het plan waarbij deze evaluatie hoort."),
+        help_text=_(
+            "Het plan waarbij deze evaluatie hoort. Kan na aanmaken niet meer "
+            "gewijzigd worden."
+        ),
     )
     evaluatietype = models.ForeignKey(
         "plannen.Evaluatietype",
         on_delete=models.PROTECT,
         related_name="evaluaties",
-        help_text=_("Het type evaluatie."),
+        help_text=_("Het type van de evaluatie. Moet bij aanmaken actief zijn."),
     )
     posities = models.ManyToManyField(
         "plannen.Positie",
         related_name="evaluaties",
         blank=True,
-        help_text=_("De posities die bij deze evaluatie horen."),
+        help_text=_("De posities uit het plan die in deze evaluatie besproken zijn."),
     )
     doelen = models.ManyToManyField(
         "plannen.Doel",
         related_name="evaluaties",
         blank=True,
-        help_text=_("De doelen die bij deze evaluatie horen."),
+        help_text=_("De doelen uit het plan die in deze evaluatie besproken zijn."),
     )
     subdoelen = models.ManyToManyField(
         "plannen.Subdoel",
         related_name="evaluaties",
         blank=True,
-        help_text=_("De subdoelen die bij deze evaluatie horen."),
+        help_text=_("De subdoelen uit het plan die in deze evaluatie besproken zijn."),
     )
     naam = models.CharField(
         max_length=255,
@@ -64,25 +67,27 @@ class Evaluatie(models.Model):
         help_text=_("Status van de evaluatie."),
     )
     datum = models.DateField(
-        help_text=_("Datum van de evaluatie."),
+        help_text=_("Datum waarop de evaluatie plaatsvindt of heeft plaatsgevonden."),
         db_index=True,
     )
     contactmoment = URNField(
         blank=True,
-        help_text=_("URN naar het contactmoment."),
+        help_text=_("URN naar het contactmoment waarin de evaluatie is gehouden."),
     )
     eigenaar = URNField(
         blank=True,
-        help_text=_("URN naar de eigenaar."),
+        help_text=_(
+            "URN naar de medewerker die verantwoordelijk is voor de evaluatie."
+        ),
     )
     zaken = models.JSONField(
         _("zaken"),
         default=list,
         blank=True,
-        help_text=_("URN's naar de bijbehorende zaak in het zaaksysteem."),
+        help_text=_("URN's naar de bijbehorende zaken in het zaaksysteem."),
     )
     verslag = URNField(
-        help_text=_("URN naar een bijbehorende document in een DRC."),
+        help_text=_("URN naar het verslag van de evaluatie in de Documenten API."),
         blank=True,
     )
 

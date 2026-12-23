@@ -24,20 +24,29 @@ class Positie(models.Model):
         "plannen.Subject",
         on_delete=models.CASCADE,
         related_name="posities",
-        help_text=_("Het subject waartoe de positie behoort."),
+        help_text=_(
+            "Het subject waartoe de positie behoort. Kan na aanmaken niet meer "
+            "gewijzigd worden."
+        ),
     )
     positietype = models.ForeignKey(
         "plannen.PositieType",
         on_delete=models.PROTECT,
         related_name="posities",
-        help_text=_("Het type van de positie."),
+        help_text=_(
+            "Het type van de positie. Moet actief zijn op het moment van koppelen "
+            "en mag alleen gewijzigd worden naar een positietype in hetzelfde domein."
+        ),
     )
     domein = models.ForeignKey(
         "plannen.Domein",
         on_delete=models.PROTECT,
         related_name="+",
         editable=False,
-        help_text=_("Het domein van de positie; volgt uit het positietype."),
+        help_text=_(
+            "Het domein van de positie. Volgt uit het positietype bij aanmaken en "
+            "verandert daarna niet."
+        ),
     )
     algoritme = models.CharField(
         max_length=20,
@@ -47,7 +56,7 @@ class Positie(models.Model):
     )
     naam = models.CharField(
         max_length=255,
-        help_text=_("Naam van de positie."),
+        help_text=_("Naam van de positie. Uniek binnen het subject."),
     )
     omschrijving = models.TextField(
         blank=True,
@@ -62,12 +71,12 @@ class Positie(models.Model):
         max_length=30,
         choices=RedenWijziging.choices,
         default=RedenWijziging.REGISTREREN,
-        help_text=_("Reden waarom de positie gewijzigd is."),
+        help_text=_("Reden van de laatste wijziging van de positie."),
     )
     toelichting_reden = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Toelichting reden wijziging van de positie."),
+        help_text=_("Toelichting op de reden van de laatste wijziging."),
     )
 
     class Meta:
@@ -84,6 +93,9 @@ class Positie(models.Model):
             models.UniqueConstraint(
                 fields=["subject", "domein"],
                 name="max_een_positie_per_subject_per_domein",
+                violation_error_message=_(
+                    "Dit subject heeft al een positie in dit domein."
+                ),
             ),
         ]
 
