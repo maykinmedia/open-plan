@@ -31,6 +31,12 @@ class SubjectAPITests(APITestCase):
     FYSIEK_OBJECT_KLANT_BSN_ERROR = _(
         "Bij subjecttype 'fysiek_object' mag geen klant of BSN worden opgegeven."
     )
+    KLANT_URN_1 = "urn:example:klant:uuid:a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c"
+    KLANT_URN_2 = "urn:example:klant:uuid:b8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c"
+    PROFIEL_URN_1 = "urn:example:persoon:uuid:3f1e9c2a-7b4d-4e8a-9c1f-2a6b5d8e0f17"
+    PROFIEL_URN_2 = "urn:example:persoon:uuid:4f1e9c2a-7b4d-4e8a-9c1f-2a6b5d8e0f17"
+    OBJECT_URN_1 = "urn:example:object:uuid:1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"
+    OBJECT_URN_2 = "urn:example:object:uuid:6f5e4d3c-2b1a-4c9d-8e7f-a0b1c2d3e4f5"
 
     def setUp(self):
         super().setUp()
@@ -333,6 +339,129 @@ class SubjectAPITests(APITestCase):
         self.assertEqual(error["reason"], self.FYSIEK_OBJECT_KLANT_BSN_ERROR)
         subject.refresh_from_db()
         self.assertEqual(subject.bsn, "")
+
+    def test_filter_plan_uuid(self):
+        subject1 = SubjectFactory.create(plan=self.plan)
+        SubjectFactory.create(plan=PlanFactory.create())
+
+        url = reverse("plannen:subject-list")
+        response = self.client.get(url, {"plan__uuid": str(self.plan.uuid)})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subject1.uuid))
+
+    def test_filter_invalid_plan_uuid(self):
+        SubjectFactory.create(plan=self.plan)
+
+        url = reverse("plannen:subject-list")
+        response = self.client.get(url, {"plan__uuid": "geen-uuid"})
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "plan__uuid")
+        self.assertIsNotNone(error)
+        self.assertEqual(error["code"], "invalid")
+
+    def test_filter_bsn(self):
+        subject1 = SubjectFactory.create(bsn="963773215")
+        SubjectFactory.create(bsn="111222333")
+
+        url = reverse("plannen:subject-list")
+        response = self.client.get(url, {"bsn": "963773215"})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subject1.uuid))
+
+    def test_filter_subjecttype(self):
+        subject1 = SubjectFactory.create(
+            subjecttype=SubjectType.PERSOON, bsn="963773215"
+        )
+        SubjectFactory.create(
+            subjecttype=SubjectType.FYSIEK_OBJECT,
+            ruimtelijk_object=self.OBJECT_URN_1,
+            klant="",
+            bsn="",
+        )
+
+        url = reverse("plannen:subject-list")
+        response = self.client.get(url, {"subjecttype": SubjectType.PERSOON})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subject1.uuid))
+
+    def test_filter_invalid_subjecttype(self):
+        SubjectFactory.create()
+
+        url = reverse("plannen:subject-list")
+        response = self.client.get(url, {"subjecttype": "onbekend"})
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        error = get_validation_errors(response, "subjecttype")
+        self.assertEqual(error["code"], "invalid_choice")
+
+    def test_filter_klant(self):
+        subject1 = SubjectFactory.create(klant=self.KLANT_URN_1)
+        SubjectFactory.create(klant=self.KLANT_URN_2)
+
+        url = reverse("plannen:subject-list")
+        response = self.client.get(url, {"klant": self.KLANT_URN_1})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subject1.uuid))
+
+    def test_filter_klant_on_urn_segment(self):
+        subject1 = SubjectFactory.create(klant=self.KLANT_URN_1)
+        SubjectFactory.create(klant=self.KLANT_URN_2)
+
+        url = reverse("plannen:subject-list")
+
+        with self.subTest("full segment"):
+            response = self.client.get(
+                url, {"klant": "a8d2f4b6-1c3e-4f5a-8b7c-9d0e1f2a3b4c"}
+            )
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 1)
+            self.assertEqual(response.data["results"][0]["uuid"], str(subject1.uuid))
+
+        with self.subTest("partial segment"):
+            response = self.client.get(url, {"klant": "a8d2f4b6"})
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["count"], 0)
+
+    def test_filter_profiel(self):
+        subject1 = SubjectFactory.create(profiel=self.PROFIEL_URN_1)
+        SubjectFactory.create(profiel=self.PROFIEL_URN_2)
+
+        url = reverse("plannen:subject-list")
+        response = self.client.get(url, {"profiel": self.PROFIEL_URN_1})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subject1.uuid))
+
+    def test_filter_ruimtelijk_object(self):
+        subject1 = SubjectFactory.create(
+            subjecttype=SubjectType.FYSIEK_OBJECT,
+            ruimtelijk_object=self.OBJECT_URN_1,
+            klant="",
+            bsn="",
+        )
+        SubjectFactory.create(
+            subjecttype=SubjectType.FYSIEK_OBJECT,
+            ruimtelijk_object=self.OBJECT_URN_2,
+            klant="",
+            bsn="",
+        )
+
+        url = reverse("plannen:subject-list")
+        response = self.client.get(url, {"ruimtelijk_object": self.OBJECT_URN_1})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["uuid"], str(subject1.uuid))
 
     @patch.object(subjecten_create_counter, "add", wraps=subjecten_create_counter.add)
     def test_create_subject_increments_metric(self, mock_add: MagicMock):
