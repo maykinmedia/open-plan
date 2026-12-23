@@ -38,7 +38,7 @@ Version         Release date    API specification
 latest          n/a             `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-plan/main/src/plan-openapi.yaml>`_,
                                 `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-plan/main/src/plan-openapi.yaml>`_,
                                 (`diff <https://github.com/maykinmedia/open-plan/compare/0.1.0..main#diff-b9c28fec6c3f3fa5cff870d24601d6ab7027520f3b084cc767aefd258cb8c40a>`_)
-0.1.0           YYYY-MM-DD      `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-plan/0.1.0/src/plan-openapi.yaml>`_,
+0.1.0           2026-12-23      `ReDoc <https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-plan/0.1.0/src/plan-openapi.yaml>`_,
                                 `Swagger <https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-plan/0.1.0/src/plan-openapi.yaml>`_
 ==============  ==============  =============================
 
