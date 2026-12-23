@@ -16,7 +16,7 @@ class Domein(models.Model):
     naam = models.CharField(
         max_length=255,
         unique=True,
-        help_text=_("Naam van het domein."),
+        help_text=_("Unieke naam van het domein, bijvoorbeeld 'Werk' of 'Inkomen'."),
     )
     omschrijving = models.TextField(
         blank=True,

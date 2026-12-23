@@ -19,12 +19,16 @@ class PositieType(models.Model):
         through="plannen.PositietypeConfiguratie",
         blank=True,
         related_name="positietypen",
-        help_text=_("Configuraties gekoppeld aan dit positietypen."),
+        help_text=_(
+            "De configuraties waarin dit positietype zit. Alle configuraties "
+            "moeten bij hetzelfde domein horen. Wordt ingericht in de "
+            "beheeromgeving (admin)."
+        ),
     )
     naam = models.CharField(
         max_length=255,
         unique=True,
-        help_text=_("Naam van het positietype."),
+        help_text=_("Unieke naam van het positietype, bijvoorbeeld 'Werkzoekend'."),
     )
     omschrijving = models.TextField(
         blank=True,
@@ -35,32 +39,39 @@ class PositieType(models.Model):
         max_length=20,
         choices=Typestatus.choices,
         default=Typestatus.ACTIEF,
-        help_text=_("Status van het positietype."),
+        help_text=_(
+            "Status van het positietype. Alleen een actief positietype kan aan "
+            "een positie gekoppeld worden; bestaande posities houden hun "
+            "positietype."
+        ),
     )
     startpositie = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Startpositie van het positietype."),
+        help_text=_("Beschrijving van de situatie van de inwoner aan het begin."),
     )
     eindpositie = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Eindpositie van het positietype."),
+        help_text=_("Beschrijving van de situatie die de inwoner wil bereiken."),
     )
     toelichting_inwoner = models.TextField(
         blank=True,
-        help_text=_("Toelichting inwoner van het positietype."),
+        help_text=_("Uitleg over dit positietype, bedoeld voor de inwoner."),
     )
     toelichting_medewerker = models.TextField(
         blank=True,
-        help_text=_("Toelichting medewerker van het positietype."),
+        help_text=_("Uitleg over dit positietype, bedoeld voor de medewerker."),
     )
     doelpositie = models.ForeignKey(
         "self",
         on_delete=models.SET_NULL,
         blank=True,
         null=True,
-        help_text=_("Doelpositie van het positietype."),
+        help_text=_(
+            "Het positietype dat met de uitvoering van het plan bereikt moet "
+            "worden (optioneel)."
+        ),
     )
 
     class Meta:

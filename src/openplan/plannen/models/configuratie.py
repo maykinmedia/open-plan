@@ -19,17 +19,23 @@ class Configuratie(models.Model):
         "plannen.Domein",
         on_delete=models.CASCADE,
         related_name="configuraties",
-        help_text=_("De domein waar deze configuratie toe behoort."),
+        help_text=_(
+            "Het domein waarvoor deze configuratie geldt, bijvoorbeeld Werk of "
+            "Inkomen. Kan niet meer gewijzigd worden zodra er positietypen aan "
+            "de configuratie gekoppeld zijn."
+        ),
     )
     naam = models.CharField(
         max_length=255,
         unique=True,
-        help_text=_("Naam van de configuratie."),
+        help_text=_("Unieke naam van de configuratie, bijvoorbeeld 'Werk 2026'."),
     )
     omschrijving = models.TextField(
         blank=True,
         max_length=1000,
-        help_text=_("Omschrijving van de configuratie."),
+        help_text=_(
+            "Toelichting op de configuratie, bijvoorbeeld waarvoor deze versie geldt."
+        ),
     )
     status = models.CharField(
         max_length=20,

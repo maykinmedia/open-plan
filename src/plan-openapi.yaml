@@ -29,17 +29,18 @@ paths:
         name: naam
         schema:
           type: string
-        description: Naam van de configuratie.
+        description: Unieke naam van de configuratie, bijvoorbeeld 'Werk 2026'.
       - in: query
         name: naam__icontains
         schema:
           type: string
-        description: Naam van de configuratie.
+        description: Unieke naam van de configuratie, bijvoorbeeld 'Werk 2026'.
       - in: query
         name: omschrijving__icontains
         schema:
           type: string
-        description: Omschrijving van de configuratie.
+        description: Toelichting op de configuratie, bijvoorbeeld waarvoor deze versie
+          geldt.
       - name: page
         required: false
         in: query
@@ -349,70 +350,76 @@ paths:
         schema:
           type: string
           format: date
-        description: Beoogde einddatum van het doel.
+        description: Datum waarop het doel gepland is af te ronden. Moet na de beoogde
+          startdatum liggen.
       - in: query
         name: beoogdeEinddatum__gte
         schema:
           type: string
           format: date
-        description: Beoogde einddatum van het doel.
+        description: Datum waarop het doel gepland is af te ronden. Moet na de beoogde
+          startdatum liggen.
       - in: query
         name: beoogdeEinddatum__lte
         schema:
           type: string
           format: date
-        description: Beoogde einddatum van het doel.
+        description: Datum waarop het doel gepland is af te ronden. Moet na de beoogde
+          startdatum liggen.
       - in: query
         name: beoogdeStartdatum
         schema:
           type: string
           format: date
-        description: Beoogde startdatum van het doel.
+        description: Datum waarop het doel gepland is te starten.
       - in: query
         name: beoogdeStartdatum__gte
         schema:
           type: string
           format: date
-        description: Beoogde startdatum van het doel.
+        description: Datum waarop het doel gepland is te starten.
       - in: query
         name: beoogdeStartdatum__lte
         schema:
           type: string
           format: date
-        description: Beoogde startdatum van het doel.
+        description: Datum waarop het doel gepland is te starten.
       - in: query
         name: einddatum
         schema:
           type: string
           format: date
-        description: Einddatum van het doel.
+        description: Datum waarop het doel daadwerkelijk is afgerond. Moet na de startdatum
+          liggen.
       - in: query
         name: einddatum__gte
         schema:
           type: string
           format: date
-        description: Einddatum van het doel.
+        description: Datum waarop het doel daadwerkelijk is afgerond. Moet na de startdatum
+          liggen.
       - in: query
         name: einddatum__lte
         schema:
           type: string
           format: date
-        description: Einddatum van het doel.
+        description: Datum waarop het doel daadwerkelijk is afgerond. Moet na de startdatum
+          liggen.
       - in: query
         name: naam
         schema:
           type: string
-        description: Naam van het doel.
+        description: Naam van het doel. Uniek binnen de positie.
       - in: query
         name: naam__icontains
         schema:
           type: string
-        description: Naam van het doel.
+        description: Naam van het doel. Uniek binnen de positie.
       - in: query
         name: omschrijving__icontains
         schema:
           type: string
-        description: omschrijving van het doel.
+        description: Omschrijving van het doel.
       - name: page
         required: false
         in: query
@@ -437,19 +444,19 @@ paths:
         schema:
           type: string
           format: date
-        description: Startdatum van het doel.
+        description: Datum waarop het doel daadwerkelijk is gestart.
       - in: query
         name: startdatum__gte
         schema:
           type: string
           format: date
-        description: Startdatum van het doel.
+        description: Datum waarop het doel daadwerkelijk is gestart.
       - in: query
         name: startdatum__lte
         schema:
           type: string
           format: date
-        description: Startdatum van het doel.
+        description: Datum waarop het doel daadwerkelijk is gestart.
       - in: query
         name: status
         schema:
@@ -671,12 +678,12 @@ paths:
         name: naam
         schema:
           type: string
-        description: Naam van het doeltype.
+        description: Unieke naam van het doeltype, bijvoorbeeld 'Werk vinden'.
       - in: query
         name: naam__icontains
         schema:
           type: string
-        description: Naam van het doeltype.
+        description: Unieke naam van het doeltype, bijvoorbeeld 'Werk vinden'.
       - in: query
         name: omschrijving__icontains
         schema:
@@ -710,7 +717,7 @@ paths:
           - actief
           - niet_actief
         description: |-
-          Status van het doeltype.
+          Status van het doeltype. Alleen een actief doeltype kan aan een nieuw doel gekoppeld worden, bestaande doelen houden hun doeltype.
 
           * `actief` - Actief
           * `niet_actief` - Niet actief
@@ -907,12 +914,12 @@ paths:
         name: naam
         schema:
           type: string
-        description: Naam van het domein.
+        description: Unieke naam van het domein, bijvoorbeeld 'Werk' of 'Inkomen'.
       - in: query
         name: naam__icontains
         schema:
           type: string
-        description: Naam van het domein.
+        description: Unieke naam van het domein, bijvoorbeeld 'Werk' of 'Inkomen'.
       - in: query
         name: omschrijving__icontains
         schema:
@@ -1143,19 +1150,19 @@ paths:
         schema:
           type: string
           format: date
-        description: Datum van de evaluatie.
+        description: Datum waarop de evaluatie plaatsvindt of heeft plaatsgevonden.
       - in: query
         name: datum__gte
         schema:
           type: string
           format: date
-        description: Datum van de evaluatie.
+        description: Datum waarop de evaluatie plaatsvindt of heeft plaatsgevonden.
       - in: query
         name: datum__lte
         schema:
           type: string
           format: date
-        description: Datum van de evaluatie.
+        description: Datum waarop de evaluatie plaatsvindt of heeft plaatsgevonden.
       - in: query
         name: eigenaar
         schema:
@@ -1433,17 +1440,17 @@ paths:
         name: naam
         schema:
           type: string
-        description: Naam van het evaluatie type.
+        description: Unieke naam van het evaluatietype, bijvoorbeeld 'Tussenevaluatie'.
       - in: query
         name: naam__icontains
         schema:
           type: string
-        description: Naam van het evaluatie type.
+        description: Unieke naam van het evaluatietype, bijvoorbeeld 'Tussenevaluatie'.
       - in: query
         name: omschrijving__icontains
         schema:
           type: string
-        description: Omschrijving van het evaluatie type.
+        description: Omschrijving van het evaluatietype.
       - name: page
         required: false
         in: query
@@ -1465,7 +1472,7 @@ paths:
           - actief
           - niet_actief
         description: |-
-          Status van het evaluatie type.
+          Status van het evaluatietype. Alleen een actief evaluatietype kan aan een nieuwe evaluatie gekoppeld worden; bestaande evaluaties houden hun evaluatietype.
 
           * `actief` - Actief
           * `niet_actief` - Niet actief
@@ -1675,19 +1682,22 @@ paths:
         schema:
           type: string
           format: date
-        description: Einddatum van het plan.
+        description: Datum waarop het plan daadwerkelijk is afgerond. Moet na de startdatum
+          liggen.
       - in: query
         name: einddatum__gte
         schema:
           type: string
           format: date
-        description: Einddatum van het plan.
+        description: Datum waarop het plan daadwerkelijk is afgerond. Moet na de startdatum
+          liggen.
       - in: query
         name: einddatum__lte
         schema:
           type: string
           format: date
-        description: Einddatum van het plan.
+        description: Datum waarop het plan daadwerkelijk is afgerond. Moet na de startdatum
+          liggen.
       - in: query
         name: naam
         schema:
@@ -1716,19 +1726,19 @@ paths:
         schema:
           type: string
           format: date
-        description: Startdatum van het plan.
+        description: Datum waarop het plan daadwerkelijk is gestart.
       - in: query
         name: startdatum__gte
         schema:
           type: string
           format: date
-        description: Startdatum van het plan.
+        description: Datum waarop het plan daadwerkelijk is gestart.
       - in: query
         name: startdatum__lte
         schema:
           type: string
           format: date
-        description: Startdatum van het plan.
+        description: Datum waarop het plan daadwerkelijk is gestart.
       - in: query
         name: status
         schema:
@@ -1986,12 +1996,12 @@ paths:
         name: naam
         schema:
           type: string
-        description: Naam van de positie.
+        description: Naam van de positie. Uniek binnen het subject.
       - in: query
         name: naam__icontains
         schema:
           type: string
-        description: Naam van de positie.
+        description: Naam van de positie. Uniek binnen het subject.
       - in: query
         name: omschrijving__icontains
         schema:
@@ -2221,12 +2231,12 @@ paths:
         name: naam
         schema:
           type: string
-        description: Naam van het positietype.
+        description: Unieke naam van het positietype, bijvoorbeeld 'Werkzoekend'.
       - in: query
         name: naam__icontains
         schema:
           type: string
-        description: Naam van het positietype.
+        description: Unieke naam van het positietype, bijvoorbeeld 'Werkzoekend'.
       - in: query
         name: omschrijving__icontains
         schema:
@@ -2253,7 +2263,7 @@ paths:
           - actief
           - niet_actief
         description: |-
-          Status van het positietype.
+          Status van het positietype. Alleen een actief positietype kan aan een positie gekoppeld worden; bestaande posities houden hun positietype.
 
           * `actief` - Actief
           * `niet_actief` - Niet actief
@@ -2451,37 +2461,40 @@ paths:
         schema:
           type: string
           format: date
-        description: Beoogde einddatum van het subdoel.
+        description: Datum waarop het subdoel gepland is af te ronden. Moet na de
+          beoogde startdatum liggen.
       - in: query
         name: beoogdeEinddatum__gte
         schema:
           type: string
           format: date
-        description: Beoogde einddatum van het subdoel.
+        description: Datum waarop het subdoel gepland is af te ronden. Moet na de
+          beoogde startdatum liggen.
       - in: query
         name: beoogdeEinddatum__lte
         schema:
           type: string
           format: date
-        description: Beoogde einddatum van het subdoel.
+        description: Datum waarop het subdoel gepland is af te ronden. Moet na de
+          beoogde startdatum liggen.
       - in: query
         name: beoogdeStartdatum
         schema:
           type: string
           format: date
-        description: Beoogde startdatum van het subdoel.
+        description: Datum waarop het subdoel gepland is te starten.
       - in: query
         name: beoogdeStartdatum__gte
         schema:
           type: string
           format: date
-        description: Beoogde startdatum van het subdoel.
+        description: Datum waarop het subdoel gepland is te starten.
       - in: query
         name: beoogdeStartdatum__lte
         schema:
           type: string
           format: date
-        description: Beoogde startdatum van het subdoel.
+        description: Datum waarop het subdoel gepland is te starten.
       - in: query
         name: doel__uuid
         schema:
@@ -2493,29 +2506,32 @@ paths:
         schema:
           type: string
           format: date
-        description: Einddatum van het subdoel.
+        description: Datum waarop het subdoel daadwerkelijk is afgerond. Moet na de
+          startdatum liggen.
       - in: query
         name: einddatum__gte
         schema:
           type: string
           format: date
-        description: Einddatum van het subdoel.
+        description: Datum waarop het subdoel daadwerkelijk is afgerond. Moet na de
+          startdatum liggen.
       - in: query
         name: einddatum__lte
         schema:
           type: string
           format: date
-        description: Einddatum van het subdoel.
+        description: Datum waarop het subdoel daadwerkelijk is afgerond. Moet na de
+          startdatum liggen.
       - in: query
         name: naam
         schema:
           type: string
-        description: Naam van het subdoel.
+        description: Naam van het subdoel. Uniek binnen het doel.
       - in: query
         name: naam__icontains
         schema:
           type: string
-        description: Naam van het subdoel.
+        description: Naam van het subdoel. Uniek binnen het doel.
       - in: query
         name: omschrijving__icontains
         schema:
@@ -2545,19 +2561,19 @@ paths:
         schema:
           type: string
           format: date
-        description: Startdatum van het subdoel.
+        description: Datum waarop het subdoel daadwerkelijk is gestart.
       - in: query
         name: startdatum__gte
         schema:
           type: string
           format: date
-        description: Startdatum van het subdoel.
+        description: Datum waarop het subdoel daadwerkelijk is gestart.
       - in: query
         name: startdatum__lte
         schema:
           type: string
           format: date
-        description: Startdatum van het subdoel.
+        description: Datum waarop het subdoel daadwerkelijk is gestart.
       - in: query
         name: status
         schema:
@@ -2793,12 +2809,12 @@ paths:
         name: naam
         schema:
           type: string
-        description: Naam van het subdoeltype.
+        description: Unieke naam van het subdoeltype, bijvoorbeeld 'CV maken'.
       - in: query
         name: naam__icontains
         schema:
           type: string
-        description: Naam van het subdoeltype.
+        description: Unieke naam van het subdoeltype, bijvoorbeeld 'CV maken'.
       - in: query
         name: omschrijving__icontains
         schema:
@@ -2832,7 +2848,7 @@ paths:
           - actief
           - niet_actief
         description: |-
-          Status van het subdoeltype.
+          Status van het subdoeltype. Alleen een actief subdoeltype kan aan een nieuw subdoel gekoppeld worden; bestaande subdoelen houden hun subdoeltype.
 
           * `actief` - Actief
           * `niet_actief` - Niet actief
@@ -3487,11 +3503,12 @@ components:
           description: UUID van het gekoppelde domein.
         naam:
           type: string
-          description: Naam van de configuratie.
+          description: Unieke naam van de configuratie, bijvoorbeeld 'Werk 2026'.
           maxLength: 255
         omschrijving:
           type: string
-          description: Omschrijving van de configuratie.
+          description: Toelichting op de configuratie, bijvoorbeeld waarvoor deze
+            versie geldt.
           maxLength: 1000
         status:
           allOf:
@@ -3544,11 +3561,11 @@ components:
           description: UUID van de voortgang.
         naam:
           type: string
-          description: Naam van het doel.
+          description: Naam van het doel. Uniek binnen de positie.
           maxLength: 255
         omschrijving:
           type: string
-          description: omschrijving van het doel.
+          description: Omschrijving van het doel.
         status:
           allOf:
           - $ref: '#/components/schemas/Doelstatus'
@@ -3561,32 +3578,34 @@ components:
             * `afgebroken` - Afgebroken
         notitieIntern:
           type: string
-          description: Notitie intern.
+          description: Notitie voor medewerkers, niet bedoeld voor de inwoner.
           maxLength: 1000
         notitieExtern:
           type: string
-          description: Notitie extern.
+          description: Notitie die met de inwoner gedeeld mag worden.
           maxLength: 1000
         startdatum:
           type: string
           format: date
           nullable: true
-          description: Startdatum van het doel.
+          description: Datum waarop het doel daadwerkelijk is gestart.
         einddatum:
           type: string
           format: date
           nullable: true
-          description: Einddatum van het doel.
+          description: Datum waarop het doel daadwerkelijk is afgerond. Moet na de
+            startdatum liggen.
         beoogdeStartdatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde startdatum van het doel.
+          description: Datum waarop het doel gepland is te starten.
         beoogdeEinddatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde einddatum van het doel.
+          description: Datum waarop het doel gepland is af te ronden. Moet na de beoogde
+            startdatum liggen.
         gewijzigdOp:
           type: string
           format: date-time
@@ -3596,7 +3615,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom het gewijzigd is.
+            Reden van de laatste wijziging van het doel.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -3607,7 +3626,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van het doel.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
       required:
       - doeltype
@@ -3635,7 +3654,7 @@ components:
             horen. Wordt ingericht in de beheeromgeving (admin).
         naam:
           type: string
-          description: Naam van het doeltype.
+          description: Unieke naam van het doeltype, bijvoorbeeld 'Werk vinden'.
           maxLength: 255
         omschrijving:
           type: string
@@ -3645,21 +3664,21 @@ components:
           allOf:
           - $ref: '#/components/schemas/Typestatus'
           description: |-
-            Status van het doeltype.
+            Status van het doeltype. Alleen een actief doeltype kan aan een nieuw doel gekoppeld worden, bestaande doelen houden hun doeltype.
 
             * `actief` - Actief
             * `niet_actief` - Niet actief
         gewenstResultaat:
           type: string
-          description: Gewenst resultaat van het doeltype.
+          description: Het resultaat dat met een doel van dit type bereikt moet worden.
           maxLength: 1000
         toelichtingInwoner:
           type: string
-          description: Toelichting inwoner van het doeltype.
+          description: Uitleg over dit doeltype, bedoeld voor de inwoner.
           maxLength: 1000
         toelichtingMedewerker:
           type: string
-          description: Toelichting medewerker van het doeltype.
+          description: Uitleg over dit doeltype, bedoeld voor de medewerker.
           maxLength: 1000
       required:
       - naam
@@ -3703,11 +3722,11 @@ components:
           description: UUID van de voortgang.
         naam:
           type: string
-          description: Naam van het doel.
+          description: Naam van het doel. Uniek binnen de positie.
           maxLength: 255
         omschrijving:
           type: string
-          description: omschrijving van het doel.
+          description: Omschrijving van het doel.
         status:
           allOf:
           - $ref: '#/components/schemas/Doelstatus'
@@ -3720,32 +3739,34 @@ components:
             * `afgebroken` - Afgebroken
         notitieIntern:
           type: string
-          description: Notitie intern.
+          description: Notitie voor medewerkers, niet bedoeld voor de inwoner.
           maxLength: 1000
         notitieExtern:
           type: string
-          description: Notitie extern.
+          description: Notitie die met de inwoner gedeeld mag worden.
           maxLength: 1000
         startdatum:
           type: string
           format: date
           nullable: true
-          description: Startdatum van het doel.
+          description: Datum waarop het doel daadwerkelijk is gestart.
         einddatum:
           type: string
           format: date
           nullable: true
-          description: Einddatum van het doel.
+          description: Datum waarop het doel daadwerkelijk is afgerond. Moet na de
+            startdatum liggen.
         beoogdeStartdatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde startdatum van het doel.
+          description: Datum waarop het doel gepland is te starten.
         beoogdeEinddatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde einddatum van het doel.
+          description: Datum waarop het doel gepland is af te ronden. Moet na de beoogde
+            startdatum liggen.
         gewijzigdOp:
           type: string
           format: date-time
@@ -3755,7 +3776,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom het gewijzigd is.
+            Reden van de laatste wijziging van het doel.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -3766,7 +3787,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van het doel.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
       required:
       - doeltype
@@ -3814,7 +3835,7 @@ components:
           description: Unieke resource identifier (UUID4).
         naam:
           type: string
-          description: Naam van het domein.
+          description: Unieke naam van het domein, bijvoorbeeld 'Werk' of 'Inkomen'.
           maxLength: 255
         omschrijving:
           type: string
@@ -3917,19 +3938,19 @@ components:
         datum:
           type: string
           format: date
-          description: Datum van de evaluatie.
+          description: Datum waarop de evaluatie plaatsvindt of heeft plaatsgevonden.
         contactmoment:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN naar het contactmoment.
+          description: URN naar het contactmoment waarin de evaluatie is gehouden.
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
         eigenaar:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN naar de eigenaar.
+          description: URN naar de medewerker die verantwoordelijk is voor de evaluatie.
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
         zaken:
@@ -3941,7 +3962,7 @@ components:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN naar een bijbehorende document in een DRC.
+          description: URN naar het verslag van de evaluatie in de Documenten API.
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
       required:
@@ -4041,19 +4062,19 @@ components:
         datum:
           type: string
           format: date
-          description: Datum van de evaluatie.
+          description: Datum waarop de evaluatie plaatsvindt of heeft plaatsgevonden.
         contactmoment:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN naar het contactmoment.
+          description: URN naar het contactmoment waarin de evaluatie is gehouden.
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
         eigenaar:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN naar de eigenaar.
+          description: URN naar de medewerker die verantwoordelijk is voor de evaluatie.
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
         zaken:
@@ -4065,7 +4086,7 @@ components:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN naar een bijbehorende document in een DRC.
+          description: URN naar het verslag van de evaluatie in de Documenten API.
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
       required:
@@ -4101,27 +4122,27 @@ components:
           description: UUID's van de configuraties waarin dit evaluatietype is vastgelegd.
         naam:
           type: string
-          description: Naam van het evaluatie type.
+          description: Unieke naam van het evaluatietype, bijvoorbeeld 'Tussenevaluatie'.
           maxLength: 255
         omschrijving:
           type: string
-          description: Omschrijving van het evaluatie type.
+          description: Omschrijving van het evaluatietype.
           maxLength: 1000
         status:
           allOf:
           - $ref: '#/components/schemas/Typestatus'
           description: |-
-            Status van het evaluatie type.
+            Status van het evaluatietype. Alleen een actief evaluatietype kan aan een nieuwe evaluatie gekoppeld worden; bestaande evaluaties houden hun evaluatietype.
 
             * `actief` - Actief
             * `niet_actief` - Niet actief
         toelichtingInwoner:
           type: string
-          description: Toelichting inwoner van het evaluatietype.
+          description: Uitleg over dit evaluatietype, bedoeld voor de inwoner.
           maxLength: 1000
         toelichtingMedewerker:
           type: string
-          description: Toelichting medewerker van het evaluatietype.
+          description: Uitleg over dit evaluatietype, bedoeld voor de medewerker.
           maxLength: 1000
       required:
       - configuraties
@@ -4165,39 +4186,41 @@ components:
             * `afgebroken` - Afgebroken
         naam:
           type: string
-          description: Naam van het doel.
+          description: Naam van het doel. Uniek binnen de positie.
           maxLength: 255
         omschrijving:
           type: string
-          description: omschrijving van het doel.
+          description: Omschrijving van het doel.
         notitieIntern:
           type: string
-          description: Notitie intern.
+          description: Notitie voor medewerkers, niet bedoeld voor de inwoner.
           maxLength: 1000
         notitieExtern:
           type: string
-          description: Notitie extern.
+          description: Notitie die met de inwoner gedeeld mag worden.
           maxLength: 1000
         startdatum:
           type: string
           format: date
           nullable: true
-          description: Startdatum van het doel.
+          description: Datum waarop het doel daadwerkelijk is gestart.
         einddatum:
           type: string
           format: date
           nullable: true
-          description: Einddatum van het doel.
+          description: Datum waarop het doel daadwerkelijk is afgerond. Moet na de
+            startdatum liggen.
         beoogdeStartdatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde startdatum van het doel.
+          description: Datum waarop het doel gepland is te starten.
         beoogdeEinddatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde einddatum van het doel.
+          description: Datum waarop het doel gepland is af te ronden. Moet na de beoogde
+            startdatum liggen.
         gewijzigdOp:
           type: string
           format: date-time
@@ -4211,7 +4234,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom het gewijzigd is.
+            Reden van de laatste wijziging van het doel.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -4222,7 +4245,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van het doel.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
         doeltype:
           type: string
@@ -4255,7 +4278,7 @@ components:
           maxLength: 20
         naam:
           type: string
-          description: Naam van de positie.
+          description: Naam van de positie. Uniek binnen het subject.
           maxLength: 255
         omschrijving:
           type: string
@@ -4270,7 +4293,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom de positie gewijzigd is.
+            Reden van de laatste wijziging van de positie.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -4281,7 +4304,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van de positie.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
         positietype:
           type: string
@@ -4318,7 +4341,7 @@ components:
             * `afgebroken` - Afgebroken
         naam:
           type: string
-          description: Naam van het subdoel.
+          description: Naam van het subdoel. Uniek binnen het doel.
           maxLength: 255
         omschrijving:
           type: string
@@ -4326,32 +4349,34 @@ components:
           maxLength: 1000
         notitieIntern:
           type: string
-          description: Notitie intern.
+          description: Notitie voor medewerkers; niet bedoeld voor de inwoner.
           maxLength: 1000
         notitieExtern:
           type: string
-          description: Notitie extern.
+          description: Notitie die met de inwoner gedeeld mag worden.
           maxLength: 1000
         startdatum:
           type: string
           format: date
           nullable: true
-          description: Startdatum van het subdoel.
+          description: Datum waarop het subdoel daadwerkelijk is gestart.
         einddatum:
           type: string
           format: date
           nullable: true
-          description: Einddatum van het subdoel.
+          description: Datum waarop het subdoel daadwerkelijk is afgerond. Moet na
+            de startdatum liggen.
         beoogdeStartdatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde startdatum van het subdoel.
+          description: Datum waarop het subdoel gepland is te starten.
         beoogdeEinddatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde einddatum van het subdoel.
+          description: Datum waarop het subdoel gepland is af te ronden. Moet na de
+            beoogde startdatum liggen.
         gewijzigdOp:
           type: string
           format: date-time
@@ -4370,7 +4395,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom het gewijzigd is.
+            Reden van de laatste wijziging van het subdoel.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -4381,7 +4406,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van het subdoel.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
         subdoeltype:
           type: string
@@ -4448,11 +4473,12 @@ components:
           description: Unieke resource identifier (UUID4).
         naam:
           type: string
-          description: Naam van de configuratie.
+          description: Unieke naam van de configuratie, bijvoorbeeld 'Werk 2026'.
           maxLength: 255
         omschrijving:
           type: string
-          description: Omschrijving van de configuratie.
+          description: Toelichting op de configuratie, bijvoorbeeld waarvoor deze
+            versie geldt.
           maxLength: 1000
         status:
           allOf:
@@ -4485,39 +4511,41 @@ components:
             * `afgebroken` - Afgebroken
         naam:
           type: string
-          description: Naam van het doel.
+          description: Naam van het doel. Uniek binnen de positie.
           maxLength: 255
         omschrijving:
           type: string
-          description: omschrijving van het doel.
+          description: Omschrijving van het doel.
         notitieIntern:
           type: string
-          description: Notitie intern.
+          description: Notitie voor medewerkers, niet bedoeld voor de inwoner.
           maxLength: 1000
         notitieExtern:
           type: string
-          description: Notitie extern.
+          description: Notitie die met de inwoner gedeeld mag worden.
           maxLength: 1000
         startdatum:
           type: string
           format: date
           nullable: true
-          description: Startdatum van het doel.
+          description: Datum waarop het doel daadwerkelijk is gestart.
         einddatum:
           type: string
           format: date
           nullable: true
-          description: Einddatum van het doel.
+          description: Datum waarop het doel daadwerkelijk is afgerond. Moet na de
+            startdatum liggen.
         beoogdeStartdatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde startdatum van het doel.
+          description: Datum waarop het doel gepland is te starten.
         beoogdeEinddatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde einddatum van het doel.
+          description: Datum waarop het doel gepland is af te ronden. Moet na de beoogde
+            startdatum liggen.
         gewijzigdOp:
           type: string
           format: date-time
@@ -4526,13 +4554,13 @@ components:
         voortgang:
           type: string
           format: uuid
-          description: Voortgang van het doel.
+          description: De voortgang van het doel (optioneel).
           nullable: true
         redenWijziging:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom het gewijzigd is.
+            Reden van de laatste wijziging van het doel.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -4543,7 +4571,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van het doel.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
       required:
       - gewijzigdOp
@@ -4559,7 +4587,7 @@ components:
           description: Unieke resource identifier (UUID4).
         naam:
           type: string
-          description: Naam van het doeltype.
+          description: Unieke naam van het doeltype, bijvoorbeeld 'Werk vinden'.
           maxLength: 255
         omschrijving:
           type: string
@@ -4569,21 +4597,21 @@ components:
           allOf:
           - $ref: '#/components/schemas/Typestatus'
           description: |-
-            Status van het doeltype.
+            Status van het doeltype. Alleen een actief doeltype kan aan een nieuw doel gekoppeld worden, bestaande doelen houden hun doeltype.
 
             * `actief` - Actief
             * `niet_actief` - Niet actief
         gewenstResultaat:
           type: string
-          description: Gewenst resultaat van het doeltype.
+          description: Het resultaat dat met een doel van dit type bereikt moet worden.
           maxLength: 1000
         toelichtingInwoner:
           type: string
-          description: Toelichting inwoner van het doeltype.
+          description: Uitleg over dit doeltype, bedoeld voor de inwoner.
           maxLength: 1000
         toelichtingMedewerker:
           type: string
-          description: Toelichting medewerker van het doeltype.
+          description: Uitleg over dit doeltype, bedoeld voor de medewerker.
           maxLength: 1000
       required:
       - naam
@@ -4598,27 +4626,27 @@ components:
           description: Unieke resource identifier (UUID4).
         naam:
           type: string
-          description: Naam van het evaluatie type.
+          description: Unieke naam van het evaluatietype, bijvoorbeeld 'Tussenevaluatie'.
           maxLength: 255
         omschrijving:
           type: string
-          description: Omschrijving van het evaluatie type.
+          description: Omschrijving van het evaluatietype.
           maxLength: 1000
         status:
           allOf:
           - $ref: '#/components/schemas/Typestatus'
           description: |-
-            Status van het evaluatie type.
+            Status van het evaluatietype. Alleen een actief evaluatietype kan aan een nieuwe evaluatie gekoppeld worden; bestaande evaluaties houden hun evaluatietype.
 
             * `actief` - Actief
             * `niet_actief` - Niet actief
         toelichtingInwoner:
           type: string
-          description: Toelichting inwoner van het evaluatietype.
+          description: Uitleg over dit evaluatietype, bedoeld voor de inwoner.
           maxLength: 1000
         toelichtingMedewerker:
           type: string
-          description: Toelichting medewerker van het evaluatietype.
+          description: Uitleg over dit evaluatietype, bedoeld voor de medewerker.
           maxLength: 1000
       required:
       - naam
@@ -4638,7 +4666,7 @@ components:
           maxLength: 20
         naam:
           type: string
-          description: Naam van de positie.
+          description: Naam van de positie. Uniek binnen het subject.
           maxLength: 255
         omschrijving:
           type: string
@@ -4653,7 +4681,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom de positie gewijzigd is.
+            Reden van de laatste wijziging van de positie.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -4664,7 +4692,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van de positie.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
       required:
       - gewijzigdOp
@@ -4680,7 +4708,7 @@ components:
           description: Unieke resource identifier (UUID4).
         naam:
           type: string
-          description: Naam van het positietype.
+          description: Unieke naam van het positietype, bijvoorbeeld 'Werkzoekend'.
           maxLength: 255
         omschrijving:
           type: string
@@ -4690,28 +4718,29 @@ components:
           allOf:
           - $ref: '#/components/schemas/Typestatus'
           description: |-
-            Status van het positietype.
+            Status van het positietype. Alleen een actief positietype kan aan een positie gekoppeld worden; bestaande posities houden hun positietype.
 
             * `actief` - Actief
             * `niet_actief` - Niet actief
         startpositie:
           type: string
-          description: Startpositie van het positietype.
+          description: Beschrijving van de situatie van de inwoner aan het begin.
           maxLength: 1000
         eindpositie:
           type: string
-          description: Eindpositie van het positietype.
+          description: Beschrijving van de situatie die de inwoner wil bereiken.
           maxLength: 1000
         toelichtingInwoner:
           type: string
-          description: Toelichting inwoner van het positietype.
+          description: Uitleg over dit positietype, bedoeld voor de inwoner.
         toelichtingMedewerker:
           type: string
-          description: Toelichting medewerker van het positietype.
+          description: Uitleg over dit positietype, bedoeld voor de medewerker.
         doelpositie:
           type: string
           format: uuid
-          description: Doelpositie van het positietype.
+          description: Het positietype dat met de uitvoering van het plan bereikt
+            moet worden (optioneel).
           nullable: true
       required:
       - naam
@@ -4736,7 +4765,7 @@ components:
             * `afgebroken` - Afgebroken
         naam:
           type: string
-          description: Naam van het subdoel.
+          description: Naam van het subdoel. Uniek binnen het doel.
           maxLength: 255
         omschrijving:
           type: string
@@ -4744,32 +4773,34 @@ components:
           maxLength: 1000
         notitieIntern:
           type: string
-          description: Notitie intern.
+          description: Notitie voor medewerkers; niet bedoeld voor de inwoner.
           maxLength: 1000
         notitieExtern:
           type: string
-          description: Notitie extern.
+          description: Notitie die met de inwoner gedeeld mag worden.
           maxLength: 1000
         startdatum:
           type: string
           format: date
           nullable: true
-          description: Startdatum van het subdoel.
+          description: Datum waarop het subdoel daadwerkelijk is gestart.
         einddatum:
           type: string
           format: date
           nullable: true
-          description: Einddatum van het subdoel.
+          description: Datum waarop het subdoel daadwerkelijk is afgerond. Moet na
+            de startdatum liggen.
         beoogdeStartdatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde startdatum van het subdoel.
+          description: Datum waarop het subdoel gepland is te starten.
         beoogdeEinddatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde einddatum van het subdoel.
+          description: Datum waarop het subdoel gepland is af te ronden. Moet na de
+            beoogde startdatum liggen.
         gewijzigdOp:
           type: string
           format: date-time
@@ -4778,7 +4809,7 @@ components:
         voortgang:
           type: string
           format: uuid
-          description: Voortgang van het subdoel.
+          description: De voortgang van het subdoel (optioneel).
           nullable: true
         producten:
           type: array
@@ -4789,7 +4820,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom het gewijzigd is.
+            Reden van de laatste wijziging van het subdoel.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -4800,7 +4831,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van het subdoel.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
       required:
       - gewijzigdOp
@@ -4821,7 +4852,7 @@ components:
           description: 'Lijst met URN''s naar FACETten. Bijvoorbeeld: `urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
-          description: Naam van het subdoeltype.
+          description: Unieke naam van het subdoeltype, bijvoorbeeld 'CV maken'.
           maxLength: 255
         omschrijving:
           type: string
@@ -4831,21 +4862,22 @@ components:
           allOf:
           - $ref: '#/components/schemas/Typestatus'
           description: |-
-            Status van het subdoeltype.
+            Status van het subdoeltype. Alleen een actief subdoeltype kan aan een nieuw subdoel gekoppeld worden; bestaande subdoelen houden hun subdoeltype.
 
             * `actief` - Actief
             * `niet_actief` - Niet actief
         gewenstResultaat:
           type: string
-          description: Gewenst resultaat van het subdoeltype.
+          description: Het resultaat dat met een subdoel van dit type bereikt moet
+            worden.
           maxLength: 1000
         toelichtingInwoner:
           type: string
-          description: Toelichting inwoner van het subdoeltype.
+          description: Uitleg over dit subdoeltype, bedoeld voor de inwoner.
           maxLength: 1000
         toelichtingMedewerker:
           type: string
-          description: Toelichting medewerker van het subdoeltype.
+          description: Uitleg over dit subdoeltype, bedoeld voor de medewerker.
           maxLength: 1000
       required:
       - naam
@@ -5230,11 +5262,12 @@ components:
           description: UUID van het gekoppelde domein.
         naam:
           type: string
-          description: Naam van de configuratie.
+          description: Unieke naam van de configuratie, bijvoorbeeld 'Werk 2026'.
           maxLength: 255
         omschrijving:
           type: string
-          description: Omschrijving van de configuratie.
+          description: Toelichting op de configuratie, bijvoorbeeld waarvoor deze
+            versie geldt.
           maxLength: 1000
         status:
           allOf:
@@ -5261,7 +5294,7 @@ components:
             horen. Wordt ingericht in de beheeromgeving (admin).
         naam:
           type: string
-          description: Naam van het doeltype.
+          description: Unieke naam van het doeltype, bijvoorbeeld 'Werk vinden'.
           maxLength: 255
         omschrijving:
           type: string
@@ -5271,21 +5304,21 @@ components:
           allOf:
           - $ref: '#/components/schemas/Typestatus'
           description: |-
-            Status van het doeltype.
+            Status van het doeltype. Alleen een actief doeltype kan aan een nieuw doel gekoppeld worden, bestaande doelen houden hun doeltype.
 
             * `actief` - Actief
             * `niet_actief` - Niet actief
         gewenstResultaat:
           type: string
-          description: Gewenst resultaat van het doeltype.
+          description: Het resultaat dat met een doel van dit type bereikt moet worden.
           maxLength: 1000
         toelichtingInwoner:
           type: string
-          description: Toelichting inwoner van het doeltype.
+          description: Uitleg over dit doeltype, bedoeld voor de inwoner.
           maxLength: 1000
         toelichtingMedewerker:
           type: string
-          description: Toelichting medewerker van het doeltype.
+          description: Uitleg over dit doeltype, bedoeld voor de medewerker.
           maxLength: 1000
     PatchedDoelUpdate:
       type: object
@@ -5325,11 +5358,11 @@ components:
           description: UUID van de voortgang.
         naam:
           type: string
-          description: Naam van het doel.
+          description: Naam van het doel. Uniek binnen de positie.
           maxLength: 255
         omschrijving:
           type: string
-          description: omschrijving van het doel.
+          description: Omschrijving van het doel.
         status:
           allOf:
           - $ref: '#/components/schemas/Doelstatus'
@@ -5342,32 +5375,34 @@ components:
             * `afgebroken` - Afgebroken
         notitieIntern:
           type: string
-          description: Notitie intern.
+          description: Notitie voor medewerkers, niet bedoeld voor de inwoner.
           maxLength: 1000
         notitieExtern:
           type: string
-          description: Notitie extern.
+          description: Notitie die met de inwoner gedeeld mag worden.
           maxLength: 1000
         startdatum:
           type: string
           format: date
           nullable: true
-          description: Startdatum van het doel.
+          description: Datum waarop het doel daadwerkelijk is gestart.
         einddatum:
           type: string
           format: date
           nullable: true
-          description: Einddatum van het doel.
+          description: Datum waarop het doel daadwerkelijk is afgerond. Moet na de
+            startdatum liggen.
         beoogdeStartdatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde startdatum van het doel.
+          description: Datum waarop het doel gepland is te starten.
         beoogdeEinddatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde einddatum van het doel.
+          description: Datum waarop het doel gepland is af te ronden. Moet na de beoogde
+            startdatum liggen.
         gewijzigdOp:
           type: string
           format: date-time
@@ -5377,7 +5412,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom het gewijzigd is.
+            Reden van de laatste wijziging van het doel.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -5388,7 +5423,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van het doel.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
     PatchedDomein:
       type: object
@@ -5400,7 +5435,7 @@ components:
           description: Unieke resource identifier (UUID4).
         naam:
           type: string
-          description: Naam van het domein.
+          description: Unieke naam van het domein, bijvoorbeeld 'Werk' of 'Inkomen'.
           maxLength: 255
         omschrijving:
           type: string
@@ -5500,19 +5535,19 @@ components:
         datum:
           type: string
           format: date
-          description: Datum van de evaluatie.
+          description: Datum waarop de evaluatie plaatsvindt of heeft plaatsgevonden.
         contactmoment:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN naar het contactmoment.
+          description: URN naar het contactmoment waarin de evaluatie is gehouden.
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
         eigenaar:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN naar de eigenaar.
+          description: URN naar de medewerker die verantwoordelijk is voor de evaluatie.
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
         zaken:
@@ -5524,7 +5559,7 @@ components:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN naar een bijbehorende document in een DRC.
+          description: URN naar het verslag van de evaluatie in de Documenten API.
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
     PatchedEvaluatietype:
@@ -5550,27 +5585,27 @@ components:
           description: UUID's van de configuraties waarin dit evaluatietype is vastgelegd.
         naam:
           type: string
-          description: Naam van het evaluatie type.
+          description: Unieke naam van het evaluatietype, bijvoorbeeld 'Tussenevaluatie'.
           maxLength: 255
         omschrijving:
           type: string
-          description: Omschrijving van het evaluatie type.
+          description: Omschrijving van het evaluatietype.
           maxLength: 1000
         status:
           allOf:
           - $ref: '#/components/schemas/Typestatus'
           description: |-
-            Status van het evaluatie type.
+            Status van het evaluatietype. Alleen een actief evaluatietype kan aan een nieuwe evaluatie gekoppeld worden; bestaande evaluaties houden hun evaluatietype.
 
             * `actief` - Actief
             * `niet_actief` - Niet actief
         toelichtingInwoner:
           type: string
-          description: Toelichting inwoner van het evaluatietype.
+          description: Uitleg over dit evaluatietype, bedoeld voor de inwoner.
           maxLength: 1000
         toelichtingMedewerker:
           type: string
-          description: Toelichting medewerker van het evaluatietype.
+          description: Uitleg over dit evaluatietype, bedoeld voor de medewerker.
           maxLength: 1000
     PatchedPlan:
       type: object
@@ -5603,22 +5638,24 @@ components:
           type: string
           format: date
           nullable: true
-          description: Startdatum van het plan.
+          description: Datum waarop het plan daadwerkelijk is gestart.
         einddatum:
           type: string
           format: date
           nullable: true
-          description: Einddatum van het plan.
+          description: Datum waarop het plan daadwerkelijk is afgerond. Moet na de
+            startdatum liggen.
         beoogdeStartdatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde startdatum van het plan.
+          description: Datum waarop het plan gepland is te starten.
         beoogdeEinddatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde einddatum van het plan.
+          description: Datum waarop het plan gepland is af te ronden. Moet na de beoogde
+            startdatum liggen.
         gewijzigdOp:
           type: string
           format: date-time
@@ -5628,7 +5665,7 @@ components:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN-verwijzing naar het dossier van de ZAAK in een taak specifieke
+          description: URN-verwijzing naar het dossier van de ZAAK in een taakspecifieke
             applicatie (TSA).
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
@@ -5646,16 +5683,17 @@ components:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN naar de eigenaar in het HR-systeem.
+          description: URN naar de medewerker die eigenaar is van het plan, in het
+            HR-systeem.
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
         redenWijziging:
           type: string
-          description: Reden waarom het plan is gewijzigd.
+          description: Reden van de laatste wijziging van het plan.
           maxLength: 1000
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van het plan.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
     PatchedPositieUpdate:
       type: object
@@ -5695,7 +5733,7 @@ components:
           maxLength: 20
         naam:
           type: string
-          description: Naam van de positie.
+          description: Naam van de positie. Uniek binnen het subject.
           maxLength: 255
         omschrijving:
           type: string
@@ -5710,7 +5748,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom de positie gewijzigd is.
+            Reden van de laatste wijziging van de positie.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -5721,7 +5759,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van de positie.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
     PatchedPositietype:
       type: object
@@ -5741,7 +5779,7 @@ components:
             ingericht in de beheeromgeving (admin).
         naam:
           type: string
-          description: Naam van het positietype.
+          description: Unieke naam van het positietype, bijvoorbeeld 'Werkzoekend'.
           maxLength: 255
         omschrijving:
           type: string
@@ -5751,24 +5789,24 @@ components:
           allOf:
           - $ref: '#/components/schemas/Typestatus'
           description: |-
-            Status van het positietype.
+            Status van het positietype. Alleen een actief positietype kan aan een positie gekoppeld worden; bestaande posities houden hun positietype.
 
             * `actief` - Actief
             * `niet_actief` - Niet actief
         startpositie:
           type: string
-          description: Startpositie van het positietype.
+          description: Beschrijving van de situatie van de inwoner aan het begin.
           maxLength: 1000
         eindpositie:
           type: string
-          description: Eindpositie van het positietype.
+          description: Beschrijving van de situatie die de inwoner wil bereiken.
           maxLength: 1000
         toelichtingInwoner:
           type: string
-          description: Toelichting inwoner van het positietype.
+          description: Uitleg over dit positietype, bedoeld voor de inwoner.
         toelichtingMedewerker:
           type: string
-          description: Toelichting medewerker van het positietype.
+          description: Uitleg over dit positietype, bedoeld voor de medewerker.
         doelpositie:
           type: string
           format: uuid
@@ -5818,7 +5856,7 @@ components:
           description: 'Lijst met URN''s naar PRODUCTen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
-          description: Naam van het subdoel.
+          description: Naam van het subdoel. Uniek binnen het doel.
           maxLength: 255
         omschrijving:
           type: string
@@ -5836,32 +5874,34 @@ components:
             * `afgebroken` - Afgebroken
         notitieIntern:
           type: string
-          description: Notitie intern.
+          description: Notitie voor medewerkers; niet bedoeld voor de inwoner.
           maxLength: 1000
         notitieExtern:
           type: string
-          description: Notitie extern.
+          description: Notitie die met de inwoner gedeeld mag worden.
           maxLength: 1000
         startdatum:
           type: string
           format: date
           nullable: true
-          description: Startdatum van het subdoel.
+          description: Datum waarop het subdoel daadwerkelijk is gestart.
         einddatum:
           type: string
           format: date
           nullable: true
-          description: Einddatum van het subdoel.
+          description: Datum waarop het subdoel daadwerkelijk is afgerond. Moet na
+            de startdatum liggen.
         beoogdeStartdatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde startdatum van het subdoel.
+          description: Datum waarop het subdoel gepland is te starten.
         beoogdeEinddatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde einddatum van het subdoel.
+          description: Datum waarop het subdoel gepland is af te ronden. Moet na de
+            beoogde startdatum liggen.
         gewijzigdOp:
           type: string
           format: date-time
@@ -5871,7 +5911,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom het gewijzigd is.
+            Reden van de laatste wijziging van het subdoel.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -5882,7 +5922,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van het subdoel.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
     PatchedSubdoeltype:
       type: object
@@ -5906,7 +5946,7 @@ components:
           description: 'Lijst met URN''s naar FACETten. Bijvoorbeeld: `urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
-          description: Naam van het subdoeltype.
+          description: Unieke naam van het subdoeltype, bijvoorbeeld 'CV maken'.
           maxLength: 255
         omschrijving:
           type: string
@@ -5916,21 +5956,22 @@ components:
           allOf:
           - $ref: '#/components/schemas/Typestatus'
           description: |-
-            Status van het subdoeltype.
+            Status van het subdoeltype. Alleen een actief subdoeltype kan aan een nieuw subdoel gekoppeld worden; bestaande subdoelen houden hun subdoeltype.
 
             * `actief` - Actief
             * `niet_actief` - Niet actief
         gewenstResultaat:
           type: string
-          description: Gewenst resultaat van het subdoeltype.
+          description: Het resultaat dat met een subdoel van dit type bereikt moet
+            worden.
           maxLength: 1000
         toelichtingInwoner:
           type: string
-          description: Toelichting inwoner van het subdoeltype.
+          description: Uitleg over dit subdoeltype, bedoeld voor de inwoner.
           maxLength: 1000
         toelichtingMedewerker:
           type: string
-          description: Toelichting medewerker van het subdoeltype.
+          description: Uitleg over dit subdoeltype, bedoeld voor de medewerker.
           maxLength: 1000
     PatchedSubjectUpdate:
       type: object
@@ -6034,22 +6075,24 @@ components:
           type: string
           format: date
           nullable: true
-          description: Startdatum van het plan.
+          description: Datum waarop het plan daadwerkelijk is gestart.
         einddatum:
           type: string
           format: date
           nullable: true
-          description: Einddatum van het plan.
+          description: Datum waarop het plan daadwerkelijk is afgerond. Moet na de
+            startdatum liggen.
         beoogdeStartdatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde startdatum van het plan.
+          description: Datum waarop het plan gepland is te starten.
         beoogdeEinddatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde einddatum van het plan.
+          description: Datum waarop het plan gepland is af te ronden. Moet na de beoogde
+            startdatum liggen.
         gewijzigdOp:
           type: string
           format: date-time
@@ -6059,7 +6102,7 @@ components:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN-verwijzing naar het dossier van de ZAAK in een taak specifieke
+          description: URN-verwijzing naar het dossier van de ZAAK in een taakspecifieke
             applicatie (TSA).
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
@@ -6077,16 +6120,17 @@ components:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN naar de eigenaar in het HR-systeem.
+          description: URN naar de medewerker die eigenaar is van het plan, in het
+            HR-systeem.
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
         redenWijziging:
           type: string
-          description: Reden waarom het plan is gewijzigd.
+          description: Reden van de laatste wijziging van het plan.
           maxLength: 1000
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van het plan.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
       required:
       - gewijzigdOp
@@ -6123,22 +6167,24 @@ components:
           type: string
           format: date
           nullable: true
-          description: Startdatum van het plan.
+          description: Datum waarop het plan daadwerkelijk is gestart.
         einddatum:
           type: string
           format: date
           nullable: true
-          description: Einddatum van het plan.
+          description: Datum waarop het plan daadwerkelijk is afgerond. Moet na de
+            startdatum liggen.
         beoogdeStartdatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde startdatum van het plan.
+          description: Datum waarop het plan gepland is te starten.
         beoogdeEinddatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde einddatum van het plan.
+          description: Datum waarop het plan gepland is af te ronden. Moet na de beoogde
+            startdatum liggen.
         gewijzigdOp:
           type: string
           format: date-time
@@ -6148,7 +6194,7 @@ components:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN-verwijzing naar het dossier van de ZAAK in een taak specifieke
+          description: URN-verwijzing naar het dossier van de ZAAK in een taakspecifieke
             applicatie (TSA).
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
@@ -6166,16 +6212,17 @@ components:
           type: string
           format: urn
           example: urn:namespace:component:resource:uuid
-          description: URN naar de eigenaar in het HR-systeem.
+          description: URN naar de medewerker die eigenaar is van het plan, in het
+            HR-systeem.
           pattern: ^urn:[A-Za-z0-9](?:[A-Za-z0-9]|-){0,30}[A-Za-z0-9]:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/)*(?:\?\+(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:\?=(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?(?:#(?:(?:[A-Za-z0-9]|[-._~]|%[0-9A-Fa-f][0-9A-Fa-f]|[!$&'()*+,;=]|[:@])|/|\?)*)?$
           maxLength: 255
         redenWijziging:
           type: string
-          description: Reden waarom het plan is gewijzigd.
+          description: Reden van de laatste wijziging van het plan.
           maxLength: 1000
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van het plan.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
         subjecten:
           type: array
@@ -6239,7 +6286,7 @@ components:
           maxLength: 20
         naam:
           type: string
-          description: Naam van de positie.
+          description: Naam van de positie. Uniek binnen het subject.
           maxLength: 255
         omschrijving:
           type: string
@@ -6254,7 +6301,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom de positie gewijzigd is.
+            Reden van de laatste wijziging van de positie.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -6265,7 +6312,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van de positie.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
       required:
       - domein
@@ -6314,7 +6361,7 @@ components:
           maxLength: 20
         naam:
           type: string
-          description: Naam van de positie.
+          description: Naam van de positie. Uniek binnen het subject.
           maxLength: 255
         omschrijving:
           type: string
@@ -6329,7 +6376,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom de positie gewijzigd is.
+            Reden van de laatste wijziging van de positie.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -6340,7 +6387,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van de positie.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
       required:
       - domein
@@ -6368,7 +6415,7 @@ components:
             ingericht in de beheeromgeving (admin).
         naam:
           type: string
-          description: Naam van het positietype.
+          description: Unieke naam van het positietype, bijvoorbeeld 'Werkzoekend'.
           maxLength: 255
         omschrijving:
           type: string
@@ -6378,24 +6425,24 @@ components:
           allOf:
           - $ref: '#/components/schemas/Typestatus'
           description: |-
-            Status van het positietype.
+            Status van het positietype. Alleen een actief positietype kan aan een positie gekoppeld worden; bestaande posities houden hun positietype.
 
             * `actief` - Actief
             * `niet_actief` - Niet actief
         startpositie:
           type: string
-          description: Startpositie van het positietype.
+          description: Beschrijving van de situatie van de inwoner aan het begin.
           maxLength: 1000
         eindpositie:
           type: string
-          description: Eindpositie van het positietype.
+          description: Beschrijving van de situatie die de inwoner wil bereiken.
           maxLength: 1000
         toelichtingInwoner:
           type: string
-          description: Toelichting inwoner van het positietype.
+          description: Uitleg over dit positietype, bedoeld voor de inwoner.
         toelichtingMedewerker:
           type: string
-          description: Toelichting medewerker van het positietype.
+          description: Uitleg over dit positietype, bedoeld voor de medewerker.
         doelpositie:
           type: string
           format: uuid
@@ -6487,7 +6534,7 @@ components:
           description: 'Lijst met URN''s naar PRODUCTen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
-          description: Naam van het subdoel.
+          description: Naam van het subdoel. Uniek binnen het doel.
           maxLength: 255
         omschrijving:
           type: string
@@ -6505,32 +6552,34 @@ components:
             * `afgebroken` - Afgebroken
         notitieIntern:
           type: string
-          description: Notitie intern.
+          description: Notitie voor medewerkers; niet bedoeld voor de inwoner.
           maxLength: 1000
         notitieExtern:
           type: string
-          description: Notitie extern.
+          description: Notitie die met de inwoner gedeeld mag worden.
           maxLength: 1000
         startdatum:
           type: string
           format: date
           nullable: true
-          description: Startdatum van het subdoel.
+          description: Datum waarop het subdoel daadwerkelijk is gestart.
         einddatum:
           type: string
           format: date
           nullable: true
-          description: Einddatum van het subdoel.
+          description: Datum waarop het subdoel daadwerkelijk is afgerond. Moet na
+            de startdatum liggen.
         beoogdeStartdatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde startdatum van het subdoel.
+          description: Datum waarop het subdoel gepland is te starten.
         beoogdeEinddatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde einddatum van het subdoel.
+          description: Datum waarop het subdoel gepland is af te ronden. Moet na de
+            beoogde startdatum liggen.
         gewijzigdOp:
           type: string
           format: date-time
@@ -6540,7 +6589,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom het gewijzigd is.
+            Reden van de laatste wijziging van het subdoel.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -6551,7 +6600,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van het subdoel.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
       required:
       - doel
@@ -6605,7 +6654,7 @@ components:
           description: 'Lijst met URN''s naar PRODUCTen. Bijvoorbeeld: `urn:nld:gemeente:product:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
-          description: Naam van het subdoel.
+          description: Naam van het subdoel. Uniek binnen het doel.
           maxLength: 255
         omschrijving:
           type: string
@@ -6623,32 +6672,34 @@ components:
             * `afgebroken` - Afgebroken
         notitieIntern:
           type: string
-          description: Notitie intern.
+          description: Notitie voor medewerkers; niet bedoeld voor de inwoner.
           maxLength: 1000
         notitieExtern:
           type: string
-          description: Notitie extern.
+          description: Notitie die met de inwoner gedeeld mag worden.
           maxLength: 1000
         startdatum:
           type: string
           format: date
           nullable: true
-          description: Startdatum van het subdoel.
+          description: Datum waarop het subdoel daadwerkelijk is gestart.
         einddatum:
           type: string
           format: date
           nullable: true
-          description: Einddatum van het subdoel.
+          description: Datum waarop het subdoel daadwerkelijk is afgerond. Moet na
+            de startdatum liggen.
         beoogdeStartdatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde startdatum van het subdoel.
+          description: Datum waarop het subdoel gepland is te starten.
         beoogdeEinddatum:
           type: string
           format: date
           nullable: true
-          description: Beoogde einddatum van het subdoel.
+          description: Datum waarop het subdoel gepland is af te ronden. Moet na de
+            beoogde startdatum liggen.
         gewijzigdOp:
           type: string
           format: date-time
@@ -6658,7 +6709,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/RedenWijzigingEnum'
           description: |-
-            Reden waarom het gewijzigd is.
+            Reden van de laatste wijziging van het subdoel.
 
             * `registreren` - Registreren
             * `wijzigen` - Wijzigen
@@ -6669,7 +6720,7 @@ components:
             * `overbrengen_depot` - Overbrengen depot
         toelichtingReden:
           type: string
-          description: Toelichting reden wijziging van het subdoel.
+          description: Toelichting op de reden van de laatste wijziging.
           maxLength: 1000
       required:
       - doel
@@ -6700,7 +6751,7 @@ components:
           description: 'Lijst met URN''s naar FACETten. Bijvoorbeeld: `urn:nld:gemeente:facet:uuid:45c8e3f0-5d4f-46e4-a5da-b27c7bf833c3`'
         naam:
           type: string
-          description: Naam van het subdoeltype.
+          description: Unieke naam van het subdoeltype, bijvoorbeeld 'CV maken'.
           maxLength: 255
         omschrijving:
           type: string
@@ -6710,21 +6761,22 @@ components:
           allOf:
           - $ref: '#/components/schemas/Typestatus'
           description: |-
-            Status van het subdoeltype.
+            Status van het subdoeltype. Alleen een actief subdoeltype kan aan een nieuw subdoel gekoppeld worden; bestaande subdoelen houden hun subdoeltype.
 
             * `actief` - Actief
             * `niet_actief` - Niet actief
         gewenstResultaat:
           type: string
-          description: Gewenst resultaat van het subdoeltype.
+          description: Het resultaat dat met een subdoel van dit type bereikt moet
+            worden.
           maxLength: 1000
         toelichtingInwoner:
           type: string
-          description: Toelichting inwoner van het subdoeltype.
+          description: Uitleg over dit subdoeltype, bedoeld voor de inwoner.
           maxLength: 1000
         toelichtingMedewerker:
           type: string
-          description: Toelichting medewerker van het subdoeltype.
+          description: Uitleg over dit subdoeltype, bedoeld voor de medewerker.
           maxLength: 1000
       required:
       - doeltypeConfiguraties
